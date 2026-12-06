@@ -345,6 +345,20 @@
     </div>
   </section>
 
+  {{/* ================= 9. THE JOURNEY FILM =================
+       The animated journey film (static page at /journey/, assets
+       externalised) closes the page as a living footer. Lazy-loaded,
+       so it costs nothing until a visitor scrolls near it. */}}
+  <section class="v4-section v4-journey">
+    <div class="v4-wrap">
+      <header class="v4-sec-head v4-reveal">
+        <p class="v4-kicker">{{ i18n "site_kicker_journey" }}</p>
+        <p class="v4-prose">{{ i18n "site_journey_intro" }}</p>
+      </header>
+      <iframe class="v4-film-frame" src="{{ "/journey/" | relURL }}" title="{{ i18n "site_kicker_journey" }}" loading="lazy" allowfullscreen></iframe>
+    </div>
+  </section>
+
 </div>
 {{- else -}}
   {{ partial "landing_page.html" . }}

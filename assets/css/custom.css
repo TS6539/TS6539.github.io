@@ -1150,3 +1150,20 @@ img[src$="tools-banner.svg"] { object-fit: contain; }
 .hb-lang-links .hb-lang-cur{ font-weight:700; }
 .hb-lang-links .hb-lang-sep{ opacity:.35; }
 .dark .hb-lang-links{ border-color:rgba(200,212,226,.45); }
+
+/* Journey film embed (homepage closing section): the film page carries
+   its own dark stage, so the frame is a plain full-width band with the
+   site's one small radius and a hairline rule. */
+.v4-home .v4-film-frame {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1280 / 563;
+  border: 1px solid var(--v3-line);
+  border-radius: var(--v3-radius);
+  background: #201f23;
+}
+/* On phones the film's own framing is a taller window (its stage has a
+   250px floor), so give the frame the same proportion. */
+@media (max-width: 640px) {
+  .v4-home .v4-film-frame { aspect-ratio: 39 / 25; }
+}
