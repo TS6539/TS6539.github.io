@@ -1167,3 +1167,27 @@ img[src$="tools-banner.svg"] { object-fit: contain; }
 @media (max-width: 640px) {
   .v4-home .v4-film-frame { aspect-ratio: 39 / 25; }
 }
+
+/* Journey entry effect (Hao, 2026-11-26): when a visitor reaches the
+   film at the bottom of the homepage, the rest of the page dims, a
+   spotlight settles on the film, and the film starts playing. The
+   frame also parallaxes in (rises and settles) as it enters. Leaving
+   the film undims the page. */
+.v4-home .v4-journey { position: relative; z-index: 50; }
+.v4-dim {
+  position: fixed; inset: 0; z-index: 40;
+  background: rgba(8, 8, 14, 0.72);
+  opacity: 0; pointer-events: none;
+  transition: opacity 1.1s ease;
+}
+body.journey-lit .v4-dim { opacity: 1; }
+.v4-home .v4-film-frame {
+  transition: transform 1.2s cubic-bezier(.22,.8,.3,1), box-shadow 1.2s ease;
+}
+body.journey-lit .v4-home .v4-film-frame {
+  box-shadow: 0 0 0 1px rgba(255,255,255,.14), 0 24px 90px 30px rgba(0,0,0,.55);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .v4-home .v4-journey .v4-film-frame { transform: translateY(26px) scale(.985); }
+  body.journey-lit .v4-home .v4-journey .v4-film-frame { transform: translateY(0) scale(1); }
+}

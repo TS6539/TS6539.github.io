@@ -349,15 +349,51 @@
        The animated journey film (static page at /journey/, assets
        externalised) closes the page as a living footer. Lazy-loaded,
        so it costs nothing until a visitor scrolls near it. */}}
-  <section class="v4-section v4-journey">
+  <section class="v4-section v4-journey" id="journeyFilmSection">
     <div class="v4-wrap">
       <header class="v4-sec-head v4-reveal">
         <p class="v4-kicker">{{ i18n "site_kicker_journey" }}</p>
         <p class="v4-prose">{{ i18n "site_journey_intro" }}</p>
       </header>
-      <iframe class="v4-film-frame" src="{{ "/journey/" | relURL }}" title="{{ i18n "site_kicker_journey" }}" loading="lazy" allowfullscreen></iframe>
+      <iframe class="v4-film-frame" id="journeyFilmFrame" src="{{ "/journey/" | relURL }}" title="{{ i18n "site_kicker_journey" }}" loading="lazy" allowfullscreen></iframe>
     </div>
   </section>
+  <div class="v4-dim" aria-hidden="true"></div>
+  <script>
+  (function () {
+    var section = document.getElementById('journeyFilmSection');
+    var frame = document.getElementById('journeyFilmFrame');
+    if (!section || !frame || !('IntersectionObserver' in window)) return;
+    var played = false;
+    function tryPlay() {
+      try {
+        var w = frame.contentWindow;
+        if (w && w.JourneyFilm && typeof w.JourneyFilm.play === 'function') {
+          w.JourneyFilm.play(); played = true; return true;
+        }
+      } catch (e) {}
+      return false;
+    }
+    frame.addEventListener('load', function () {
+      if (document.body.classList.contains('journey-lit')) tryPlay();
+    });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.intersectionRatio >= 0.45) {
+          document.body.classList.add('journey-lit');
+          if (!played && !tryPlay()) {
+            var n = 0, t = setInterval(function () {
+              if (tryPlay() || ++n > 40) clearInterval(t);
+            }, 300);
+          }
+        } else if (en.intersectionRatio < 0.12) {
+          document.body.classList.remove('journey-lit');
+        }
+      });
+    }, { threshold: [0, 0.12, 0.45, 0.7] });
+    io.observe(section);
+  })();
+  </script>
 
 </div>
 {{- else -}}
