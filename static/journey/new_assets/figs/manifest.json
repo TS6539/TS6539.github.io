@@ -1,0 +1,107 @@
+{
+ "boy_stand": {
+  "file": "figs/fig_boy_stand.png",
+  "w": 122,
+  "h": 409
+ },
+ "boy_walk1": {
+  "file": "figs/fig_boy_walk1.png",
+  "w": 259,
+  "h": 409
+ },
+ "boy_walk2": {
+  "file": "figs/fig_boy_walk2.png",
+  "w": 254,
+  "h": 409
+ },
+ "boy_wave": {
+  "file": "figs/fig_boy_wave.png",
+  "w": 169,
+  "h": 409
+ },
+ "hao_stand": {
+  "file": "figs/fig_hao_stand.png",
+  "w": 157,
+  "h": 546
+ },
+ "hao_walk1": {
+  "file": "figs/fig_hao_walk1.png",
+  "w": 311,
+  "h": 546
+ },
+ "hao_walk2": {
+  "file": "figs/fig_hao_walk2.png",
+  "w": 316,
+  "h": 546
+ },
+ "hao_box": {
+  "file": "figs/fig_hao_box.png",
+  "w": 301,
+  "h": 546
+ },
+ "hao_suitcase": {
+  "file": "figs/fig_hao_suitcase.png",
+  "w": 411,
+  "h": 546
+ },
+ "father_stand": {
+  "file": "figs/fig_father_stand.png",
+  "w": 126,
+  "h": 528
+ },
+ "father_walk1": {
+  "file": "figs/fig_father_walk1.png",
+  "w": 284,
+  "h": 528
+ },
+ "father_walk2": {
+  "file": "figs/fig_father_walk2.png",
+  "w": 318,
+  "h": 528
+ },
+ "father_wave": {
+  "file": "figs/fig_father_wave.png",
+  "w": 181,
+  "h": 528
+ },
+ "mother_stand": {
+  "file": "figs/fig_mother_stand.png",
+  "w": 101,
+  "h": 483
+ },
+ "mother_walk1": {
+  "file": "figs/fig_mother_walk1.png",
+  "w": 252,
+  "h": 483
+ },
+ "mother_walk2": {
+  "file": "figs/fig_mother_walk2.png",
+  "w": 272,
+  "h": 483
+ },
+ "mother_wave": {
+  "file": "figs/fig_mother_wave.png",
+  "w": 154,
+  "h": 483
+ },
+ "xinyu_stand": {
+  "file": "figs/fig_xinyu_stand.png",
+  "w": 124,
+  "h": 517
+ },
+ "xinyu_walk1": {
+  "file": "figs/fig_xinyu_walk1.png",
+  "w": 270,
+  "h": 517
+ },
+ "xinyu_walk2": {
+  "file": "figs/fig_xinyu_walk2.png",
+  "w": 276,
+  "h": 517
+ },
+ "xinyu_suitcase": {
+  "file": "figs/fig_xinyu_suitcase.png",
+  "w": 395,
+  "h": 517
+ }
+}
