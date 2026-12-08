@@ -8873,7 +8873,7 @@ var A20SceneOff=panoOff;
 panoOff=function(p,t){
   if(p===A20Wang){
     var end=p.lm-VW*TX;
-    if(t<66.25)return clamp(end*Math.max(0,(t-49.1)/17.15),0,3840-VW);
+    if(t<66.25)return clamp(end-38*(66.25-t),0,3840-VW);
   }
   return A20SceneOff(p,t);
 };
@@ -9044,8 +9044,8 @@ function a20WangHero(c,t){
     var dist=t<66.25?wx:(2498+Math.hypot(wx-2498,389-ground));
     var x=s1X(wx),y=s1Y(ground);
     phase=dist/45*TAU;
-    fitRun(c,x,y,1,'person','Hao on Wangfujing stair',1.35,function(){
-      paintedWalk(c,x,y,{h:1.35,fig:'boy',backpack:'#3d4c68',dir:1,ph:phase,extraShade:'none',noShadow:ground<382});
+    fitRun(c,x,y,1,'person','Hao on Wangfujing stair',1.60,function(){
+      paintedWalk(c,x,y,{h:1.60,fig:'boy',backpack:'#3d4c68',dir:1,ph:phase,extraShade:'none',noShadow:ground<382});
     },scaleBand);
   }
   c.restore();
