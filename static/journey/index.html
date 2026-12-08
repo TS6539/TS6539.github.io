@@ -2598,7 +2598,7 @@ var PANO=[
 var PANOSCALE={bjA:1.35,hs25:1.35,via:1.35,train:1.35},PANOSCALE_DEF=1.35;
 var JourneyArt=JSON.parse(document.getElementById('journey-final-art').textContent);
 var JourneyAtlas=new Image(),JourneyWangPatch=new Image(),JourneyBusPatch=new Image();
-JourneyAtlas.src=JourneyArt.src;JourneyWangPatch.src=JourneyArt.wang.src;JourneyBusPatch.src=JourneyArt.bus.src;
+JourneyAtlas.src=JourneyArt.src;JourneyWangPatch.src=JourneyArt.wang.src;JourneyBusPatch.src=JourneyArt.bus.src;window._TIMG=new Image();_TIMG.src='new_assets/trolley_cut.png';if(window.PANOIMGS)PANOIMGS.push(_TIMG);
 var RecoveredPlates=JSON.parse(document.getElementById('journey-recovered-plates').textContent);
 function recoveredPlate(path){
   var src=RecoveredPlates[path];
@@ -2853,15 +2853,15 @@ function l13car(c,x0,x1,top,bot,k,cab,dir){var h=bot-top,g=c.createLinearGradien
     c.fillStyle='#2b2f3a';c.beginPath();c.moveTo(cx+s*2*k,top+h*.16);c.quadraticCurveTo(cx+s*23*k,top+h*.19,cx+s*29*k,top+h*.5);c.lineTo(cx+s*2*k,top+h*.5);c.closePath();c.fill();
     c.fillStyle=dir<0?'rgba(255,248,226,.95)':'rgba(255,80,60,.9)';c.fillRect(cx+s*22*k-(s<0?5*k:0),top+h*.72,5*k,h*.05)}
   c.restore()}
-var N25={D:2035,v:59.4,T0:41,dl:2011.3,dr:2059.2,dt:241.8,base:308,x0:1813,y0:132,w:445,h:176,mh:177};
-var N25G=new Image(),N25M=new Image();N25G.src='new_assets/p4/no25_gate.png';N25M.src='new_assets/p5/no25_matte.png';if(window.PANOIMGS){PANOIMGS.push(N25G);PANOIMGS.push(N25M)}
+var N25={D:2035,v:59.4,T0:41,dl:2011.3,dr:2059.2,dt:245,base:308,x0:1738,y0:45,w:587,h:313,mh:313};
+var N25G=new Image(),N25M=new Image();N25G.src='new_assets/p4/no25_gate2.png';N25M.src='new_assets/p5/no25_matte.png';if(window.PANOIMGS){PANOIMGS.push(N25G);PANOIMGS.push(N25M)}
 function n25draw(c,off,cx){if(!ok(N25G)||!ok(N25M))return;var gx=N25.x0-off;if(gx>VW+10||gx+N25.w<-10)return;c.save();if(cx!=null){c.beginPath();c.rect(cx,0,VW-cx,H);c.clip()}
   var l=N25.dl-off,r=N25.dr-off,tp=N25.dt,b=N25.base,w=r-l,g=c.createLinearGradient(0,tp,0,b);g.addColorStop(0,'#2a211d');g.addColorStop(.55,'#43362e');g.addColorStop(1,'#5a4a3c');c.fillStyle=g;c.fillRect(l,tp,w,b-tp);
   /* the far end of the passage: a sunlit slice of the courtyard, a red-brick wall and pale paving, seen through the shadow */
   var fl=l+w*.16,fw=w*.68,ft=tp+(b-tp)*.22;c.fillStyle='#d8c6a2';c.fillRect(fl,ft,fw,b-ft);c.fillStyle='#a8574a';c.fillRect(fl,ft+(b-ft)*.16,fw,(b-ft)*.46);c.fillStyle='rgba(240,226,190,.55)';for(var i=0;i<3;i++)c.fillRect(fl+fw*(.12+i*.3),ft+(b-ft)*.24,fw*.14,(b-ft)*.16);
   c.fillStyle='#cdbb98';c.fillRect(fl,ft+(b-ft)*.62,fw,(b-ft)*.38);
   var sg=c.createLinearGradient(l,0,r,0);sg.addColorStop(0,'rgba(30,22,18,.85)');sg.addColorStop(.16,'rgba(30,22,18,.35)');sg.addColorStop(.5,'rgba(30,22,18,0)');sg.addColorStop(.84,'rgba(30,22,18,.35)');sg.addColorStop(1,'rgba(30,22,18,.85)');c.fillStyle=sg;c.fillRect(l,tp,w,b-tp);
-  c.drawImage(N25G,gx,N25.y0,N25.w,N25.h);c.drawImage(N25M,gx,N25.y0,N25.w,N25.mh);c.restore()}
+  c.drawImage(N25G,gx,N25.y0,N25.w,N25.h);c.restore()}
 function n25on(){return PANOACTIVE&&PANOACTIVE.img.indexOf('06.jpg')>=0&&ok(N25G)&&ok(N25M)}
 /* braking window: raw arrival Ta at the door from the linear ride, braking span tau (4-10 s) ending at T, so the stop lands near film 41 */
 function n25T(t,x){var bx=SX(17,x+108,t)+44*(t-24.7),Praw=PANOOFF+VW*TX+(bx-VW*TX)*ACTSC,Ta=t+(N25.D-Praw)/N25.v,tau=clamp(2*(N25.T0-Ta),4,10);return [Ta-tau/2,Ta+tau/2,tau]}
@@ -3879,7 +3879,7 @@ var VT=[
    if(t>84.0){var w=t-84.0;l13run(c,im,1700+245*w,1,2,1)}
    if(t>83.5){var u=t-83.5;l13run(c,im,2760-40*u-34*u*u,-1,2,0)}}},
  /* pass 3 ambient (behind every story actor): walkers on the far pavement, traffic in the far lane, kerb props */
- {t0:3,t1:53,s:'bjA',D:0,d:function(c,t,x){a3prop(c,'05.jpg','fg_bikes',2300,345.5,.9);a3prop(c,'06.jpg','cart',2650,345,.62);a3prop(c,'06.jpg','cart_cov',600,345,.62);s1StreetActors(c,t,true)}},
+ {t0:3,t1:53,s:'bjA',D:0,d:function(c,t,x){a3prop(c,'05.jpg','fg_bikes',2300,345.5,.9);a3prop(c,'06.jpg','cart',2650,345,.62);a3prop(c,'06.jpg','cart_cov',600,345,.62);s1StreetActors(c,t,true);if(t>4.6&&t<11.6){var ax2=SX(6.6,x+75,t)-115*(t-6.6);if(window._TIMG&&window._TIMG.naturalWidth){var A2=ACTSC,sx2=VW*TX+(ax2-VW*TX)/A2,syb2=352+(391-352)/A2;c.save();c.drawImage(window._TIMG,sx2-200/A2,syb2-187/A2,400/A2,187/A2);c.restore()}}}},
  {t0:98,t1:114.5,s:'street',D:0,d:function(c,t,x){a3walk(c,t,'11.jpg',1102,['v_brief','v_suit','v_shop'],344.2,1);a3cars(c,t,'11.jpg',1112,['vr_sedan','vr_suv'],364,.9)}},
  {t0:153,t1:182,s:'usc2',D:0,d:function(c,t,x){a3prop(c,'16.jpg','pg_peck',1640,346.5,1);a3prop(c,'16.jpg','pg_stand',1668,346.8,1,1)}},
  {t0:356,t1:379,s:'arc',D:0,d:function(c,t,x){a3walk(c,t,'arcadia24_v2',2401,['v_brief','v_stud','v_shop'],344.5);var dp=PA(2950+18*ACTSC*(t-371));if(a3on('arcadia24_v2')&&dp>-60&&dp<VW+60){var dd=18*ACTSC*(t-371),hh=1.74*SPU*.9;if(!shDraw(c,'dogwalk',Math.floor(dd/(hh*.86*ACTSC)*8)%8,dp-2,344.6,hh,false)){sp3m(c,'dog',dp+9,344.8,.92,false);sp3m(c,'v_suit',dp-4,344.5,.9,false)}}a3cars(c,t,'arcadia24_v2',2411,['us_jeep','us_mail','us_sedan'],350.5,.85)}},
@@ -3906,14 +3906,14 @@ var VT=[
     (actor y 366.8 = world 372, the kerb lane; 371.3 at the painting-05 school gate). The camera holds at the Fuxue gate (4.8-8.8):
     the Xiali parks at the kerb left of the gateway, pulls away right and leaves the frame; a trolleybus passes in the near lane;
     the Corolla enters from the left edge years later and drives on with the camera. */
- {t0:-9,t1:8.0,s:'bjA',d:function(c,t,x){var dx=t>6.85?.5*833*Math.pow(t-6.85,2):0,st=t>5.3&&t<5.75?Math.sin((t-5.3)/.45*Math.PI)*.9:0;drawCar(c,'xiali',x+dx,s1Y(376.5+st),0,{pas:1,back:1})}},
+ {t0:-9,t1:8.0,s:'bjA',d:function(c,t,x){var dx=t>6.85?.5*833*Math.pow(t-6.85,2):0,st=t>5.3&&t<5.75?Math.sin((t-5.3)/.45*Math.PI)*.9:0;drawCar(c,'xiali',x+dx,s1Y(376.5+st),0,{pas:1,back:1});if(t>4.6&&t<11.6){var ax2=SX(6.6,x+75,t)-115*(t-6.6);if(window._TIMG&&window._TIMG.naturalWidth){var A2=ACTSC,sx2=VW*TX+(ax2-VW*TX)/A2,syb2=352+(391-352)/A2;c.save();c.drawImage(window._TIMG,sx2-200/A2,syb2-187/A2,400/A2,187/A2);c.restore()}}}},
  {t0:17.1,t1:24.1,s:'bjA',d:function(c,t){s1MiddleEntry(c,t)}},
  {t0:8.8,t1:22.4,s:'bjA',d:function(c,t,x){var bx,y=lerp(366.8,375.7,sst(14.4,15.4,t));
     if(t<11.2){var u=(t-8.8)/2.4;bx=x-(x+380)*(1-u)*(1-u)}
     else if(t<19.4)bx=x;else{var u=(t-19.4)/3;bx=x+(VW+360-x)*u*u}
-    drawCar(c,'corolla',bx,y,0,{pas:1,back:t<17.1,wave:t>18.4&&t<21.0?t*7:null,beam:0})}},
+    drawCar(c,'corolla',bx,y,0,{pas:1,back:t<17.1,wave:t>18.4&&t<21.0?t*7:null,beam:0});if(t>4.6&&t<11.6){var ax2=SX(6.6,x+75,t)-115*(t-6.6);if(window._TIMG&&window._TIMG.naturalWidth){var A2=ACTSC,sx2=VW*TX+(ax2-VW*TX)/A2,syb2=352+(391-352)/A2;c.save();c.drawImage(window._TIMG,sx2-200/A2,syb2-187/A2,400/A2,187/A2);c.restore()}}}},
  {t0:4.6,t1:11.6,s:'bjA',d:function(c,t,x){var ax=SX(6.6,x+75,t)-115*(t-6.6),cut=VW*TX+(X(11.2)-X(t))*16,ca=VW*TX+(cut-VW*TX)/ACTSC;
-    c.save();if(t>10.4){c.beginPath();c.rect(-400,0,ca+400,H);c.clip()}drawTrolley(c,ax,380,null,1);c.restore()}},
+    c.save();if(t>10.4){c.beginPath();c.rect(-400,0,ca+400,H);c.clip()}if(!window._TIMG){window._TIMG=new Image();window._TIMG.src='new_assets/trolley_cut.png'}if(window._TIMG.naturalWidth){c.save();c.translate(ax,383);c.drawImage(window._TIMG,-210,-192,420,196);c.restore()}c.restore()}},
  {t0:28,t1:47.1,s:'bjA',D:0,d:journeyBeijingTraffic},
  {t0:24.7,t1:49.1,s:'bjA',d:function(c,t,x){var BIKE_V=44,ride=BIKE_V*(t-24.7),depart=sst(24.7,27,t),bx=SX(17,x+108,t)+ride,sxw=VW*TX+(bx-VW*TX)*ACTSC,wx=VW*TX+(X(28)-X(t))*10,by=sxw>wx||t>=28?358.9:lerp(349,366.8,sst(24.7,26.4,t));var NB=n25bike(c,t,x,bx,ride);if(NB&&NB.al<=0)return;var GIN=t<25.35;if(NB){bx=NB.x;ride=NB.r;by=NB.y;c.save();if(NB.clip){c.beginPath();c.rect(NB.clip[0],-50,NB.clip[1]-NB.clip[0],H+100);c.clip()}c.globalAlpha*=NB.al}if(GIN){c.save();c.beginPath();c.rect(SX(17,x+61.5,t),0,SX(17,x+156.3,t)-SX(17,x+61.5,t),H);c.clip();c.globalAlpha*=sst(24.7,25.05,t)}if(!NB&&!GIN&&t>=28){
       by=s1Y(s1CrossRoad(PANOOFF+VW*TX+(bx-VW*TX)*ACTSC));
