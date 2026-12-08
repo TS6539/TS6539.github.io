@@ -3908,8 +3908,9 @@ var VT=[
     the Corolla enters from the left edge years later and drives on with the camera. */
  {t0:-9,t1:8.0,s:'bjA',d:function(c,t,x){var dx=t>6.85?.5*833*Math.pow(t-6.85,2):0,st=t>5.3&&t<5.75?Math.sin((t-5.3)/.45*Math.PI)*.9:0;drawCar(c,'xiali',x+dx,s1Y(376.5+st),0,{pas:1,back:1})}},
  {t0:17.1,t1:24.1,s:'bjA',d:function(c,t){s1MiddleEntry(c,t)}},
- {t0:7.35,t1:22.4,s:'bjA',d:function(c,t,x){var bx,y=lerp(366.8,375.7,sst(14.4,15.4,t));
-    if(t<19.4)bx=x;else{var u=(t-19.4)/3;bx=x+(VW+360-x)*u*u}
+ {t0:8.8,t1:22.4,s:'bjA',d:function(c,t,x){var bx,y=lerp(366.8,375.7,sst(14.4,15.4,t));
+    if(t<11.2){var u=(t-8.8)/2.4;bx=x-(x+380)*(1-u)*(1-u)}
+    else if(t<19.4)bx=x;else{var u=(t-19.4)/3;bx=x+(VW+360-x)*u*u}
     drawCar(c,'corolla',bx,y,0,{pas:1,back:t<17.1,wave:t>18.4&&t<21.0?t*7:null,beam:0})}},
  {t0:4.6,t1:11.6,s:'bjA',d:function(c,t,x){var ax=SX(6.6,x+75,t)-115*(t-6.6),cut=VW*TX+(X(11.2)-X(t))*16,ca=VW*TX+(cut-VW*TX)/ACTSC;
     c.save();if(t>10.4){c.beginPath();c.rect(-400,0,ca+400,H);c.clip()}drawTrolley(c,ax,380,null,1);c.restore()}},
