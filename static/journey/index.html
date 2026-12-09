@@ -4410,7 +4410,7 @@ function insPlate(c,im,off){var kk=H/im.naturalHeight;c.drawImage(im,-off,0,im.n
 var INSDRAW={
  smonica:function(c,k,lt){var D=k.im.naturalWidth*H/k.im.naturalHeight-VW,T=k.dur,v0=D/(T-.75),off=lt<T-1.5?v0*Math.max(lt,0):v0*(T-1.5)+v0*((lt-(T-1.5))-Math.pow(Math.min(lt-(T-1.5),1.5),2)/3);off=clamp(off,0,D);
    insPlate(c,k.im,off);var P=CARS.mazda,B=P.body,L=(B[B.length-1][0]-B[0][0])*U,kk=150/L;c.save();c.translate(VW*.52,398);c.scale(kk,kk);var _iv=INVT;INVT=0;drawCar(c,'mazda',0,0,off/(P.wr*U*kk),{});INVT=_iv;c.restore()},
- pierA:function(c,k,lt){var hx0=980,sp=40,px=hx0+sp*Math.max(lt,-1),off=px-VW*.4,py=px<1140?lerp(300,284,sst(980,1140,px)):284;insPlate(c,k.im,off);insHero(c,VW*.4,py,46,px-hx0)},
+ pierA:function(c,k,lt){var hx0=980,sp=40,px=hx0+sp*Math.max(lt,-1),off=px-VW*.4,py=lerp(320,328,sst(980,1220,px));insPlate(c,k.im,off);insHero(c,VW*.4,py,46,px-hx0)},
  pierB:function(c,k,lt){var hx0=2470,sp=40,px=hx0+sp*Math.max(lt,-1),off=px-VW*.4;insPlate(c,k.im,off);insHero(c,VW*.4,285,45,px-hx0)}};
 /* ===== Item 34: the former vignette cards rebuilt side-on, in the film's own paintings, at the film figure standard ===== */
 function bStage(c,k,off,fn){insPlate(c,k.im,off);c.save();c.translate(VW*TX,352);c.scale(STDSC,STDSC);c.translate(-VW*TX,-352);fn(function(P){return VW*TX+(P-off-VW*TX)/STDSC});c.restore()}
