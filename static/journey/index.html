@@ -2874,7 +2874,7 @@ function n25pupils(c,t,x){if(!n25on())return;var T=n25T(t,x)[1],A=ACTSC,P=functi
   [[2.4,CMA,0],[3.6,CMB,1],[4.7,CMA,2]].forEach(function(q,k){var Tk=T+q[0],px,py,s=.6,al=1,cl=false;if(t>Tk+.6)return;
     if(t<Tk-.9){px=N25.D+6+30*(Tk-.9-t);py=322}else{var u=clamp((t-(Tk-.9))/1.5,0,1);px=N25.D+6-lerp(0,6,u);py=lerp(322,295,u);s=lerp(.6,.47,u);cl=t>Tk+.05;al=1-sst(Tk+.05,Tk+.6,t)}
     if(P(px)<-40||P(px)>VW+40)return;c.save();if(cl){c.beginPath();c.rect(P(N25.dl+2),-50,P(N25.dr-2)-P(N25.dl+2),H+100);c.clip()}c.globalAlpha*=al;
-    var wd=t<Tk-.9?30*t:30*(Tk-.9)+18*(t-(Tk-.9)),fr=Math.floor(wd/14+q[2]*.5)%2;if(ok(q[1]))n25plate(c,q[1],P(px),Y(py),30*s/.6,fr);c.restore()})}
+    var u2=clamp((t-(Tk-.9))/1.5,0,1),wd=t<Tk-.9?30*(t-(Tk-.9)):27.7*u2,fr=Math.floor(wd/6.5+q[2]*.7)%2;if(ok(q[1]))n25plate(c,q[1],P(px),Y(py)-Math.abs(Math.sin(wd/6.5*Math.PI/2))*1.2,30*s/.6,fr);c.restore()})}
 var FWP=new Image();FWP.src='new_assets/p4/fw_patch.png';if(window.PANOIMGS)PANOIMGS.push(FWP);
 function fwPatch(c,off){if(ok(FWP))c.drawImage(FWP,1940-off,150,1020,84)}
 /* Hao item 25c/d: the I-10 carries heavy traffic. Three busy lanes in his direction (the near lane, where his car breaks down, stays
@@ -3144,7 +3144,7 @@ var S1StreetActors=[
   {id:'Keypad-phone classmates',key:'classmate',plate:S1Middle,at:19,x:1111,y:361,seq:[0,1,2,3,4,5,4,2],period:.45,phase:0},
   {id:'Donkey-roll vendor',key:'donkey',plate:S1Cross,at:42,x:2365,y:s1CrossPavement,seq:[0,1,2,3,4,5,5,0],period:.49,phase:1},
   {id:'Cyclist wave group',key:'wave',plate:S1Cross,at:37,x:1770,y:function(px){return s1CrossRoad(px)-8},v:74,stride:103,seq:[0,1,2,3,4,5,6,7],phase:.225},
-  {id:'Articulated trolleybus',key:'trolley',plate:S1Cross,at:38,x:1780,y:function(){return 395},v:-108,seq:[0,1,2],period:.36,phase:0}
+  {id:'Articulated trolleybus',key:'trolley',plate:S1Cross,at:38,x:1780,y:function(){return 390},v:-108,seq:[0,1,2],period:.36,phase:0}
 ];
 function s1SheetDraw(c,actor,t,px,py){
   var sheet=S1Sheet[actor.key],x=s1X(px),y=s1Y(py),elapsed=t-actor.at;
@@ -3172,7 +3172,7 @@ function s1SheetDraw(c,actor,t,px,py){
 function s1StreetActors(c,t,traffic){
   var plate=s1Plate(),queue=[];
   S1StreetActors.forEach(function(a){
-    if(a.plate!==plate||!!(a.key==='trolley'||a.key==='wave')!==traffic)return;
+    if(a.plate!==plate||!!(a.key==='wave')!==traffic)return;
     var px=a.x+(a.v||0)*(t-a.at);
     if(a.key==='pigeons')px+=clamp(t-12.9,0,.75)*16;
     queue.push({a:a,px:px,py:typeof a.y==='function'?a.y(px):a.y});
@@ -3650,12 +3650,12 @@ function s2bExamBackground(c,off){
   // Only the center panel contains the entrance.
   if(off<0){
     c.save();c.translate(-off,0);c.scale(-1,1);
-    c.drawImage(im,0,0,im.naturalWidth*.22,im.naturalHeight,0,0,width*.4,H);
+    c.drawImage(im,0,0,im.naturalWidth*.22,im.naturalHeight,0,0,width*.22,H);
     c.restore();
   }
   if(off+VW>width){
     c.save();c.translate(width-off,0);c.scale(-1,1);
-    c.drawImage(im,im.naturalWidth*.81,0,im.naturalWidth*.19,im.naturalHeight,-width*.6,0,width*.6,H);
+    c.drawImage(im,im.naturalWidth*.81,0,im.naturalWidth*.19,im.naturalHeight,-width*.19,0,width*.19,H);
     c.restore();
   }
   c.drawImage(im,-off,0,width,H);
@@ -3879,7 +3879,7 @@ var VT=[
    if(t>84.0){var w=t-84.0;l13run(c,im,1700+245*w,1,2,1)}
    if(t>83.5){var u=t-83.5;l13run(c,im,2760-40*u-34*u*u,-1,2,0)}}},
  /* pass 3 ambient (behind every story actor): walkers on the far pavement, traffic in the far lane, kerb props */
- {t0:3,t1:53,s:'bjA',D:0,d:function(c,t,x){a3prop(c,'05.jpg','fg_bikes',2300,345.5,.9);a3prop(c,'06.jpg','cart',2650,345,.62);a3prop(c,'06.jpg','cart_cov',600,345,.62);s1StreetActors(c,t,true);if(t>4.6&&t<11.6){var ax2=SX(6.6,x+75,t)-115*(t-6.6);if(window._TIMG&&window._TIMG.naturalWidth){var A2=ACTSC,sx2=VW*TX+(ax2-VW*TX)/A2,syb2=352+(391-352)/A2;c.save();c.drawImage(window._TIMG,sx2-200/A2,syb2-187/A2,400/A2,187/A2);c.restore()}}}},
+ {t0:3,t1:53,s:'bjA',D:0,d:function(c,t,x){a3prop(c,'05.jpg','fg_bikes',2300,345.5,.9);a3prop(c,'06.jpg','cart',2650,345,.62);a3prop(c,'06.jpg','cart_cov',600,345,.62);s1StreetActors(c,t,true);if(t>4.6&&t<11.6){var ax2=SX(6.6,x+75,t)-115*(t-6.6);if(window._TIMG&&window._TIMG.naturalWidth){var A2=ACTSC,sx2=VW*TX+(ax2-VW*TX)/A2,syb2=352+(391-352)/A2;c.save();c.drawImage(window._TIMG,sx2-200/A2,syb2-187/A2,400/A2,187/A2);c.translate(sx2-200/A2,syb2-187/A2);c.scale(400/(A2*985),187/(A2*460));plWheels(c,{im:window._TIMG,wheels:[[230,351,52],[736,351,52]]},ax2/21.1);c.restore()}}}},
  {t0:98,t1:114.5,s:'street',D:0,d:function(c,t,x){a3walk(c,t,'11.jpg',1102,['v_brief','v_suit','v_shop'],344.2,1);a3cars(c,t,'11.jpg',1112,['vr_sedan','vr_suv'],364,.9)}},
  {t0:153,t1:182,s:'usc2',D:0,d:function(c,t,x){a3prop(c,'16.jpg','pg_peck',1640,346.5,1);a3prop(c,'16.jpg','pg_stand',1668,346.8,1,1)}},
  {t0:356,t1:379,s:'arc',D:0,d:function(c,t,x){a3walk(c,t,'arcadia24_v2',2401,['v_brief','v_stud','v_shop'],344.5);var dp=PA(2950+18*ACTSC*(t-371));if(a3on('arcadia24_v2')&&dp>-60&&dp<VW+60){var dd=18*ACTSC*(t-371),hh=1.74*SPU*.9;if(!shDraw(c,'dogwalk',Math.floor(dd/(hh*.86*ACTSC)*8)%8,dp-2,344.6,hh,false)){sp3m(c,'dog',dp+9,344.8,.92,false);sp3m(c,'v_suit',dp-4,344.5,.9,false)}}a3cars(c,t,'arcadia24_v2',2411,['us_jeep','us_mail','us_sedan'],350.5,.85)}},
@@ -3906,12 +3906,12 @@ var VT=[
     (actor y 366.8 = world 372, the kerb lane; 371.3 at the painting-05 school gate). The camera holds at the Fuxue gate (4.8-8.8):
     the Xiali parks at the kerb left of the gateway, pulls away right and leaves the frame; a trolleybus passes in the near lane;
     the Corolla enters from the left edge years later and drives on with the camera. */
- {t0:-9,t1:8.0,s:'bjA',d:function(c,t,x){var dx=t>6.85?.5*833*Math.pow(t-6.85,2):0,st=t>5.3&&t<5.75?Math.sin((t-5.3)/.45*Math.PI)*.9:0;drawCar(c,'xiali',x+dx,s1Y(376.5+st),0,{pas:1,back:1});if(t>4.6&&t<11.6){var ax2=SX(6.6,x+75,t)-115*(t-6.6);if(window._TIMG&&window._TIMG.naturalWidth){var A2=ACTSC,sx2=VW*TX+(ax2-VW*TX)/A2,syb2=352+(391-352)/A2;c.save();c.drawImage(window._TIMG,sx2-200/A2,syb2-187/A2,400/A2,187/A2);c.restore()}}}},
+ {t0:-9,t1:8.0,s:'bjA',d:function(c,t,x){var dx=t>6.85?.5*833*Math.pow(t-6.85,2):0,st=t>5.3&&t<5.75?Math.sin((t-5.3)/.45*Math.PI)*.9:0;drawCar(c,'xiali',x+dx,s1Y(376.5+st),0,{pas:1,back:1});if(t>4.6&&t<11.6){var ax2=SX(6.6,x+75,t)-115*(t-6.6);if(window._TIMG&&window._TIMG.naturalWidth){var A2=ACTSC,sx2=VW*TX+(ax2-VW*TX)/A2,syb2=352+(391-352)/A2;c.save();c.drawImage(window._TIMG,sx2-200/A2,syb2-187/A2,400/A2,187/A2);c.translate(sx2-200/A2,syb2-187/A2);c.scale(400/(A2*985),187/(A2*460));plWheels(c,{im:window._TIMG,wheels:[[230,351,52],[736,351,52]]},ax2/21.1);c.restore()}}}},
  {t0:17.1,t1:24.1,s:'bjA',d:function(c,t){s1MiddleEntry(c,t)}},
  {t0:8.8,t1:22.4,s:'bjA',d:function(c,t,x){var bx,y=lerp(366.8,375.7,sst(14.4,15.4,t));
     if(t<11.2){var u=(t-8.8)/2.4;bx=x-(x+380)*(1-u)*(1-u)}
     else if(t<19.4)bx=x;else{var u=(t-19.4)/3;bx=x+(VW+360-x)*u*u}
-    drawCar(c,'corolla',bx,y,0,{pas:1,back:t<17.1,wave:t>18.4&&t<21.0?t*7:null,beam:0});if(t>4.6&&t<11.6){var ax2=SX(6.6,x+75,t)-115*(t-6.6);if(window._TIMG&&window._TIMG.naturalWidth){var A2=ACTSC,sx2=VW*TX+(ax2-VW*TX)/A2,syb2=352+(391-352)/A2;c.save();c.drawImage(window._TIMG,sx2-200/A2,syb2-187/A2,400/A2,187/A2);c.restore()}}}},
+    drawCar(c,'corolla',bx,y,0,{pas:1,back:t<17.1,wave:t>18.4&&t<21.0?t*7:null,beam:0});if(t>4.6&&t<11.6){var ax2=SX(6.6,x+75,t)-115*(t-6.6);if(window._TIMG&&window._TIMG.naturalWidth){var A2=ACTSC,sx2=VW*TX+(ax2-VW*TX)/A2,syb2=352+(391-352)/A2;c.save();c.drawImage(window._TIMG,sx2-200/A2,syb2-187/A2,400/A2,187/A2);c.translate(sx2-200/A2,syb2-187/A2);c.scale(400/(A2*985),187/(A2*460));plWheels(c,{im:window._TIMG,wheels:[[230,351,52],[736,351,52]]},ax2/21.1);c.restore()}}}},
  {t0:4.6,t1:11.6,s:'bjA',d:function(c,t,x){var ax=SX(6.6,x+75,t)-115*(t-6.6),cut=VW*TX+(X(11.2)-X(t))*16,ca=VW*TX+(cut-VW*TX)/ACTSC;
     c.save();if(t>10.4){c.beginPath();c.rect(-400,0,ca+400,H);c.clip()}if(!window._TIMG){window._TIMG=new Image();window._TIMG.src='new_assets/trolley_cut.png'}if(window._TIMG.naturalWidth){c.save();c.translate(ax,383);c.drawImage(window._TIMG,-210,-192,420,196);c.restore()}c.restore()}},
  {t0:28,t1:47.1,s:'bjA',D:0,d:journeyBeijingTraffic},
@@ -8918,7 +8918,7 @@ function a20PaintedWalker(c,key,world,ground,dist,dir,phase,grade,idle,bandOverr
   var row=A20Art.rows[key],label=A20Names[key]||('Pedestrian '+key);
   if(row&&ok(A20Images[row[0]])){
     var seq=[0,1,2,3,4,5];
-    var pose=idle?((Math.floor(phase*5)%2)?5:0):seq[s1Wrap(Math.floor(cycle*seq.length),seq.length)];
+    var pose=idle?5:seq[s1Wrap(Math.floor(cycle*seq.length),seq.length)];
     var f=row[1][pose],k=metres/f[4],base=idle?1+.007*Math.sin(phase*5):1;
     fitRun(c,x,y,1,child?'child':'person',label,metres,function(){
       c.save();c.translate(x,y);c.scale(dir,1);
@@ -9054,7 +9054,7 @@ function a20WangHero(c,t){
 }
 
 var A20Vehicle={
-  bus:{box:[302,5,914,219],base:223,length:11.5,hubs:[[529,190,34],[997,191,33]]},
+  bus:{box:[302,5,914,219],base:223,length:12.86,hubs:[[529,190,34],[997,191,33]]},
   shuttle:{box:[403,398,665,215],base:609,length:7.45,hubs:[[596,580,28],[995,579,29]]},
   coach:{box:[314,618,857,215],base:829,length:12,hubs:[[462,795,29],[532,795,29],[1018,795,29]]},
   taxi:{box:[479,230,556,163],base:389,length:5.37,hubs:[[620,353,32],[926,352,33]]}
@@ -9083,7 +9083,9 @@ function a20Traffic(c,t){
   if(!PANOACTIVE)return;
   if(s1Plate()===S1Cross&&t>31&&t<49.1){
     var distance=139*(t-42.3),px=2090-distance;
-    a20Vehicle(c,'bus',s1X(px),s1Y(376),-1,distance,378,'saturate(.83) sepia(.06)');
+    a20Vehicle(c,'bus',s1X(px),s1Y(390),-1,distance,354,'saturate(.83) sepia(.06)');
+    var tr=null;S1StreetActors.forEach(function(a){if(a.key==='trolley')tr=a});
+    if(tr)s1SheetDraw(c,tr,t,1780-108*(t-38),390);
   }
   if(PANOACTIVE===A20Airport){
     var shuttle=115*(t-111.5),coach=116*(t-116.05);
@@ -9154,7 +9156,7 @@ A20Perches[S1Wang]=[[362,161],[721,91],[1985,126],[2388,192],[2695,193],[2850,11
 var A20Canopies={};
 A20Canopies[A20Open]=[[560,38,303,83],[1860,0,440,112]];
 A20Canopies[S1Middle]=[[1510,0,560,100],[2180,0,615,210]];
-A20Canopies[S1Cross]=[[2090,20,545,200]];
+A20Canopies[S1Cross]=[[2330,20,305,200]]; /* S25: sway patch must not overpaint No.25 gate layer (x1738-2325) */
 A20Canopies[S1Wang]=[[530,0,380,206],[1895,0,310,211],[2700,0,260,130]];
 A20Canopies[S1Fuxue]=[[2320,68,360,190]];
 A20Canopies[S1Hutong]=[[790,0,400,164],[2330,0,355,170]];
@@ -9230,13 +9232,13 @@ function a20March(c,t){
   a20PaintedWalker(c,6,665+d,371,d,1,.36,'sepia(.15) brightness(.73)');
   a20PaintedWalker(c,0,405+d,343,d,1,.7,'sepia(.11) brightness(.79)');
 }
-var A20ExamExtra=['fan','news','market','cage','elder',2,3,4,6,7,'business','summer',0,1,5];
+var A20ExamExtra=['fan','news','market','cage','elder','volunteer','fan','market','business','summer','cage','news','elder','volunteer','fan'];
 function a20ExamCast(c,t){
   var actors=[];
   for(var i=0;i<34;i++){
-    var at=-2.6+i*.33,lane=i%3,side=i%2===0?-1:1,age=t-at;
-    if(age<0||age>7.4)continue;
-    var strideSpeed=27+2*(i%4),walk=age*strideSpeed;
+    var at=-3.4+i*.30,lane=i%3,side=i%2===0?-1:1,age=t-at;
+    if(age<0||age>11)continue;
+    var strideSpeed=19+1.5*(i%4),walk=age*strideSpeed;
     var gateX=701+lane*35;
     var origin=gateX+side*(126+lane*23);
     var approach=clamp(walk/(126+lane*23),0,1),inside=Math.max(0,age-(126+lane*23)/strideSpeed);
@@ -9247,22 +9249,22 @@ function a20ExamCast(c,t){
       distance:walk,phase:i*.27,tint:i%4,time:t});
   }
   var age0=t-.85;
-  if(age0>0&&age0<6.9){
-    var path=sst(0,3,age0),inside=sst(2.75,5.95,age0);
+  if(age0>0&&age0<7.6){
+    var path=sst(0,4.2,age0),inside=sst(3.9,6.8,age0);
     var wx=lerp(560,745,path)+17*inside,gy=lerp(331,270,inside);
     if(gy>=276)actors.push({name:'Gaokao Hao',x:wx,ground:gy,dir:1,distance:Math.hypot(wx-560,gy-331),phase:.54,hero:true,time:t});
   }
   var crowd=A20ExamExtra.map(function(key,i){
     var side=i%2,x=(side?855:384)+Math.floor(i/2)*(side?37:35);
-    var d=clamp(t-(.6+i*.18),0,1.2)*(5+i%3*2);
-    return {type:key,x:x+(side?-d:d),ground:316+(i*7)%14,dir:side?-1:1,distance:d,idle:t<.6+i*.18||t>=1.8+i*.18,phase:t+i*.82};
+    var d=Math.min(55,Math.max(0,t-(.6+i*.18))*(9+i%3*2));
+    return {type:key,x:x+(side?-d:d),ground:316+(i*7)%14,dir:side?-1:1,distance:d,idle:t<.6+i*.18||d>=55,phase:t+i*.82};
   });
   crowd.push({type:'volunteer',x:868,ground:338,dir:1,distance:0,idle:true,phase:t});
   /* S21 §5: parents waiting on both sides of the No.171 gate, standing, facing the gate */
-  var S21Waiters=['elder','market','news','business','summer',2,3,4,6,7,0,1,5,'fan','cage'];
+  var S21Waiters=['elder','market','news','business','summer','fan','cage','volunteer','elder','market','business','fan','summer','cage','news'];
   for(var w=0;w<40;w++){var sd=w%2,row=Math.floor(w/2),back=row<10,col=back?row:row-10;
     var wx=sd?(back?842+col*38:1010+col*31):(back?628-col*37:470-col*30),wg=back?304+(w*5)%12:336+(w*3)%14;
-    crowd.push({type:S21Waiters[(w*7)%S21Waiters.length],x:wx,ground:wg,dir:sd?-1:1,distance:0,idle:true,phase:.3+.4*(w%4)});}
+    crowd.push({type:S21Waiters[(w*7)%S21Waiters.length],x:wx,ground:wg,dir:sd?-1:1,distance:0,idle:true,phase:t+.3+.4*(w%4)});}
   var officers=[[635,320,1],[841,322,-1],[968,344,-1],[531,344,1]];
   var signals=[0,1,2,3,4,5,4,3,2,1];
   officers.forEach(function(q,i){
@@ -9279,7 +9281,7 @@ function a20ExamCast(c,t){
     else a20PaintedWalker(c,'uniform',a.x,a.ground,a.distance,a.dir,a.phase,a.hero?'brightness(.91) saturate(.92)':null,false,Math.min(a.ground+16,328));
     c.restore();
   });
-  if(t>2.9&&t<7.6){
+  if(t>3.6&&t<7.9){
     s2bExamParent(c,{name:'Gaokao father',x:540,ground:333},t-2.2);
     s2bExamParent(c,{name:'Gaokao mother',x:511,ground:332,mother:true},t-2.2);
   }
