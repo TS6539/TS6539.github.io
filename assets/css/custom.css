@@ -926,8 +926,20 @@ img[src$="tools-banner.svg"] { object-fit: contain; }
    from 1360px up. Same remedy as the Astra round: the tightened
    band runs to 1399.5px and the xl spacing applies from 1400px,
    where it fits with 11px+ of slack. One row at every width.
+   Language-pill round (2026-12-11): the search/theme block grew from
+   88px to 318px when the language pill joined it, which the audits
+   above never counted. Measured on the rendered header: at 1440px
+   the xl spacing (menu 993px) pushed the total past the viewport,
+   the icons wrapped to a second row, and the menu sat hard against
+   the right edge with a ~270px void after the brand ("too far
+   right", Hao). Remedy: the tightened spacing now applies at every
+   inline width (menu 779px), the hamburger band extends to
+   1279.5px (below that, brand + menu + 318px block cannot fit one
+   row), and the navbar is capped and centered (see Motion extras
+   block at the end of this file) so the row groups instead of
+   stretching edge to edge.
    ========================================================================== */
-@media (min-width: 1024px) and (max-width: 1149.5px) {
+@media (min-width: 1024px) and (max-width: 1279.5px) {
   #site-header label[for="nav-toggle"] { display: flex; order: 3; }
   #site-header .navbar > :last-child { margin-left: auto; }
   #site-header #nav-menu {
@@ -939,9 +951,10 @@ img[src$="tools-banner.svg"] { object-fit: contain; }
   #site-header #nav-menu > li { margin-inline: 0; }
   #site-header input#nav-toggle:checked ~ #nav-menu { display: block; }
 }
-@media (min-width: 1150px) and (max-width: 1399.5px) {
-  #site-header .nav-link { padding-inline: .375rem; }
-  #site-header #nav-menu > :not(:last-child) { margin-inline-end: .375rem; }
+@media (min-width: 1280px) {
+  #site-header .nav-link { padding-inline: .35rem; }
+  #site-header #nav-menu > li { margin-inline-start: 0; }
+  #site-header #nav-menu > :not(:last-child) { margin-inline-end: .3rem; }
 }
 
 /* ==========================================================================
@@ -1191,3 +1204,118 @@ body.journey-lit .v4-home .v4-film-frame {
   .v4-home .v4-journey .v4-film-frame { transform: translateY(26px) scale(.985); }
   body.journey-lit .v4-home .v4-journey .v4-film-frame { transform: translateY(0) scale(1); }
 }
+
+/* ==========================================================================
+   Motion extras (2026-12-11): navbar grouping, language-pill thumb,
+   copy-email buttons, publications accordion, numbers-band digit roll.
+   From Hao's reference video of product-UI micro-interactions; demo
+   approved same day. All JS-driven states degrade to the static site.
+   ========================================================================== */
+
+/* Navbar grouping: cap and center the row so brand, menu and the
+   search/theme/language block sit as one group instead of stretching
+   to both screen edges; the icon block takes the slack on its left. */
+@media (min-width: 1280px) {
+  #site-header .navbar {
+    max-width: 82rem;
+    margin-inline: auto;
+    padding-inline: 1.5rem;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+  }
+  #site-header #nav-menu { margin-left: 1.5rem; }
+  #site-header .navbar > :last-child { margin-left: auto; }
+  /* The capped row must not squeeze its children: without this the
+     brand and the two long labels wrap to two lines. */
+  #site-header .navbar > * { flex-shrink: 0; }
+  #site-header .navbar-brand,
+  #site-header .nav-link { white-space: nowrap; }
+}
+
+/* Language pill with sliding thumb (thumb inserted by motion-extras.js;
+   without JS the plain bordered pill above is unchanged). */
+.hb-lang-links--pill { position: relative; padding: .25rem .3rem; gap: .1rem; }
+.hb-lang-links--pill .hb-lang-sep { display: none; }
+.hb-lang-thumb {
+  position: absolute; top: .25rem; left: 0;
+  height: calc(100% - .5rem);
+  background: var(--v3-accent);
+  border-radius: 999px;
+  transition: transform .45s cubic-bezier(.34,1.35,.4,1),
+              width .45s cubic-bezier(.34,1.35,.4,1);
+}
+.hb-lang-links--pill a,
+.hb-lang-links--pill .hb-lang-cur {
+  position: relative; z-index: 1;
+  padding: .16rem .55rem; border-radius: 999px;
+  transition: color .3s ease, opacity .3s ease;
+}
+.hb-lang-links--pill .hb-lang-cur { color: var(--v3-on-accent); }
+.hb-lang-links--pill a:hover,
+.hb-lang-links--pill a:focus-visible { color: var(--v3-on-accent); opacity: 1; }
+.dark .hb-lang-links--pill .hb-lang-cur,
+.dark .hb-lang-links--pill a:hover,
+.dark .hb-lang-links--pill a:focus-visible { color: #1c1a17; }
+@media (prefers-reduced-motion: reduce) {
+  .hb-lang-thumb { transition: none; }
+}
+
+/* Copy-email button beside homepage Contact addresses. */
+.copy-email-btn {
+  display: inline-block; vertical-align: baseline;
+  margin-left: .5rem; padding: .14rem .6rem;
+  font-size: .78rem; font-weight: 600; line-height: 1.5;
+  color: var(--v3-accent);
+  background: transparent;
+  border: 1px solid var(--v3-pill-line); border-radius: 999px;
+  cursor: pointer;
+  transition: background-color .3s ease, color .3s ease, border-color .3s ease;
+}
+.copy-email-btn:hover { background: rgba(63, 90, 122, .08); }
+.copy-email-btn.done {
+  background: #1a7f4b; border-color: #1a7f4b; color: #fff;
+}
+.copy-email-btn:focus-visible { outline: 2px solid var(--v3-accent); outline-offset: 2px; }
+
+/* Publications accordion: group headings toggle their entries.
+   Groups start open; the chevron and count are added by JS. */
+.pub-acc-head {
+  display: flex; justify-content: space-between; align-items: baseline;
+  cursor: pointer; user-select: none;
+}
+.pub-acc-head:focus-visible { outline: 2px solid var(--v3-accent); outline-offset: 2px; }
+.pub-acc-meta { display: inline-flex; align-items: baseline; gap: .5rem; }
+.pub-acc-count {
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: .8rem; font-weight: 600; color: var(--v3-text-3);
+}
+.pub-acc-chev {
+  font-size: .95rem; color: var(--v3-text-3);
+  transition: transform .4s cubic-bezier(.34,1.3,.4,1);
+}
+.pub-acc-head.open .pub-acc-chev { transform: rotate(180deg); }
+.pub-acc-body {
+  overflow: hidden;
+  transition: height .5s cubic-bezier(.22,1,.36,1);
+}
+.pub-acc-inner {
+  display: flex; flex-direction: column;
+  /* mirrors the theme container's space-y-3 rhythm the entries had
+     as direct children */
+  gap: .75rem;
+  padding-bottom: .25rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pub-acc-body, .pub-acc-chev { transition: none; }
+}
+
+/* Numbers band digit roll (strips built by v4-motion.js). */
+.v4-num .roll-col {
+  display: inline-block; height: 1em; overflow: hidden;
+  vertical-align: top;
+}
+.v4-num .roll-strip {
+  display: block;
+  transition: transform 1.05s cubic-bezier(.22,1,.36,1);
+}
+.v4-num .roll-strip span { display: block; height: 1em; line-height: 1; }

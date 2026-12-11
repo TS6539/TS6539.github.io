@@ -16,10 +16,9 @@
      because their IntersectionObserver was not even registered until
      the CDN answered, and then ran 0.8s + up to 0.15s of stagger.
    - Homepage counters keep their final values in the HTML; the
-     count-up is a 0.7s vanilla rAF flourish, all four numbers starting
-     together the moment the band is visible, landing exactly on the
-     real numbers. No-JS and reduced-motion visitors simply see the
-     real numbers.
+     digit roll is a ~1.2s flourish starting the moment the band is
+     visible, landing exactly on the real numbers. No-JS and
+     reduced-motion visitors simply see the real numbers.
    - Scroll reveals use the same language (400ms, 10px rise, from 40%
      opacity, triggered early, run once per element).
    - The trajectory line still draws itself via GSAP (its base rule is
@@ -129,15 +128,16 @@
     }, 100);
   })();
 
-  /* ---------- numbers band: count up when it scrolls into view ---------
+  /* ---------- numbers band: digit roll when it scrolls into view -------
      The real numbers are already in the HTML; this runs only as a
-     flourish. Vanilla rAF: all four numbers start together when the
-     band becomes visible and finish in 0.7s total (the audit found
-     the GSAP version started late — its observer registered only
-     after the CDN script ran — and then took up to 0.95s with
-     stagger, so mid-count values were still showing ~2s after the
-     band appeared). */
-  (function initCountUp() {
+     flourish. Each digit is a 0-9 strip that rolls to its value
+     (odometer style, from Hao's 2026-12-11 motion reference; this
+     replaces the earlier rAF count-up). Strips are built only when
+     the band first becomes visible, so the static numbers hold until
+     then; total run is ~1.2s including the per-digit stagger. The
+     plain number stays available to assistive technology via
+     aria-label, and the strips are aria-hidden. */
+  (function initDigitRoll() {
     var band = home.querySelector(".v4-band");
     if (!band || !("IntersectionObserver" in window)) return;
     var nums = band.querySelectorAll(".v4-num[data-count]");
@@ -147,22 +147,34 @@
       if (done || !entries[0].isIntersecting) return;
       done = true;
       io.disconnect();
-      var targets = [];
+      var digitIndex = 0;
       nums.forEach(function (el) {
-        targets.push(parseInt(el.getAttribute("data-count"), 10) || 0);
-      });
-      var start = null;
-      var duration = 700;
-      function frame(now) {
-        if (start === null) start = now;
-        var p = Math.min((now - start) / duration, 1);
-        var eased = 1 - Math.pow(1 - p, 3);
-        nums.forEach(function (el, i) {
-          el.textContent = p === 1 ? targets[i] : Math.round(targets[i] * eased);
+        var value = String(parseInt(el.getAttribute("data-count"), 10) || 0);
+        el.setAttribute("aria-label", value);
+        el.textContent = "";
+        value.split("").forEach(function (d) {
+          var col = document.createElement("span");
+          col.className = "roll-col";
+          col.setAttribute("aria-hidden", "true");
+          var strip = document.createElement("span");
+          strip.className = "roll-strip";
+          for (var i = 0; i <= 9; i++) {
+            var s = document.createElement("span");
+            s.textContent = i;
+            strip.appendChild(s);
+          }
+          col.appendChild(strip);
+          el.appendChild(col);
+          strip.style.transitionDelay = (digitIndex * 0.06) + "s";
+          digitIndex += 1;
+          /* Next frame, so the strip transitions from 0. */
+          requestAnimationFrame(function () {
+            requestAnimationFrame(function () {
+              strip.style.transform = "translateY(-" + d + "em)";
+            });
+          });
         });
-        if (p < 1) requestAnimationFrame(frame);
-      }
-      requestAnimationFrame(frame);
+      });
     }, { threshold: 0.2 });
     io.observe(band);
   })();

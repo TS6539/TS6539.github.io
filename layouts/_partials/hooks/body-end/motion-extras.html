@@ -1,0 +1,8 @@
+{{/* Motion extras (2026-12-11): language-pill thumb, copy-email
+     buttons, publications accordion. Site-wide, deferred, local;
+     every feature is progressive enhancement (see the script). */}}
+{{- $mx := resources.Get "js/motion-extras.js" | js.Build | resources.Minify -}}
+{{- if hugo.IsProduction -}}
+  {{- $mx = $mx | fingerprint "sha256" -}}
+{{- end }}
+<script defer src="{{ $mx.RelPermalink }}"{{ if hugo.IsProduction }} integrity="{{ $mx.Data.Integrity }}" crossorigin="anonymous"{{ end }}></script>
