@@ -1319,3 +1319,58 @@ body.journey-lit .v4-home .v4-film-frame {
   transition: transform 1.05s cubic-bezier(.22,1,.36,1);
 }
 .v4-num .roll-strip span { display: block; height: 1em; line-height: 1; }
+
+/* Journey entrance (Hao approved 2026-12-17): three-city skyline
+   parallax, Beijing + Los Angeles spliced behind, low Hiroshima in
+   front, Hao standing foremost; long pull, stage darkens, film rises
+   near-fullscreen at the bottom. Layers are solid to the bottom edge
+   so scrolling never clips through. */
+.v4-home .v4-journey-entrance { position: relative; z-index: 50; height: 340svh; }
+.v4-home .v4-je-stage {
+  position: sticky; top: 0; height: 100svh; overflow: hidden;
+  background: linear-gradient(#f2f5f7 0%, #eef2f5 55%, #e7edf2 100%);
+}
+.dark .v4-home .v4-je-stage { background: linear-gradient(#171a1f 0%, #1b1f26 100%); }
+.v4-home .v4-je-layer { position: absolute; left: -4%; width: 108%; bottom: -20svh; pointer-events: none; will-change: transform, opacity; }
+.v4-home .v4-je-layer img { width: 100%; display: block; }
+.v4-home .v4-je-skyback { bottom: -30svh; }
+.v4-home .v4-je-skyhiro { bottom: -34svh; }
+.v4-home .v4-je-person { width: 11%; left: 46.5%; bottom: 9svh; }
+.v4-home .v4-je-title {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; padding-bottom: 42svh;
+  text-align: center; pointer-events: none; will-change: transform, opacity;
+}
+.v4-home .v4-je-eyebrow { font-size: 12px; letter-spacing: .55em; text-indent: .55em; color: #5d7d9c; margin: 0 0 18px; }
+.v4-home .v4-je-title h2 {
+  font-size: clamp(56px, 9vw, 104px); font-weight: 400; line-height: 1;
+  letter-spacing: .35em; text-indent: .35em; color: #22384f; margin: 0;
+}
+.dark .v4-home .v4-je-title h2 { color: #d7e1ec; }
+.v4-home .v4-je-route { margin: 20px 0 0; font-size: 12px; letter-spacing: .42em; text-indent: .42em; color: #3f5a7a; }
+.v4-home .v4-je-intro { margin: 16px 24px 0; max-width: 34rem; font-size: 15px; line-height: 1.7; color: #5a636b; }
+.dark .v4-home .v4-je-intro { color: #9fb0c2; }
+.v4-home .v4-je-dark { position: absolute; inset: 0; background: #0a1018; opacity: 0; pointer-events: none; }
+.v4-home .v4-je-film {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none;
+}
+.v4-home .v4-je-film .v4-film-frame {
+  width: min(97vw, calc(94svh * 1280 / 563));
+  aspect-ratio: 1280 / 563;
+  box-shadow: 0 24px 90px 30px rgba(0,0,0,.55);
+}
+@media (max-width: 700px) {
+  .v4-home .v4-je-layer { width: 190%; left: -45%; }
+  .v4-home .v4-je-skyback { bottom: -16svh; }
+  .v4-home .v4-je-skyhiro { bottom: -20svh; }
+  .v4-home .v4-je-person { width: 17%; left: 47%; bottom: 10svh; }
+  .v4-home .v4-je-title { padding-bottom: 52svh; }
+  .v4-home .v4-je-eyebrow { font-size: 10px; letter-spacing: .32em; text-indent: .32em; }
+  .v4-home .v4-je-title h2 { font-size: 64px; }
+  .v4-home .v4-je-route { font-size: 10px; letter-spacing: .18em; text-indent: .18em; white-space: nowrap; }
+  .v4-home .v4-je-film .v4-film-frame { width: 97vw; aspect-ratio: 39 / 25; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .v4-home .v4-journey-entrance { height: 200svh; }
+}
