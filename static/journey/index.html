@@ -2743,7 +2743,7 @@ function drawPlate(c,key,x,y,rot,o){var P=PLATES[key],im=P.im;o=o||{};if(!ok(im)
   c.save();c.translate(x,y+2);c.scale(k,k);c.translate(-cx,-P.bot);
   c.drawImage(im,0,0);
   if(o.heads){c.save();c.globalAlpha=.82;o.heads.forEach(function(h,i){var s=P.seat[i];if(s)paintedPortrait(c,s[0],s[1],34,h.longHair||i===1?'woman':'man')});c.restore()}
-  P.wheels.forEach(function(w){c.save();c.beginPath();c.arc(w[0],w[1],w[2]*.82,0,TAU);c.clip();c.translate(w[0],w[1]);c.rotate(rot);c.drawImage(im,w[0]-w[2],w[1]-w[2],w[2]*2,w[2]*2,-w[2],-w[2],w[2]*2,w[2]*2);c.restore()});
+  P.wheels.forEach(function(w){c.save();c.beginPath();c.arc(w[0],w[1],w[2]*.58,0,TAU);c.clip();c.translate(w[0],w[1]);c.rotate(rot);c.drawImage(im,w[0]-w[2],w[1]-w[2],w[2]*2,w[2]*2,-w[2],-w[2],w[2]*2,w[2]*2);c.restore()});
   c.restore();return true}
 
 window.PANOIMGS=PANOIMGS;window.__X=X;window.__PANO=PANO;window.__panoOff=panoOff;window.__SEGS=SEGS;
@@ -2806,7 +2806,7 @@ var VEHPL={
   doors:[[1203,334,1297,492],[813,334,905,492]],band:[497,325,1181,410]},
  tram:{src:NA+'plate_veh_tram.png',x0:384,x1:1415,bot:539,top:32,wheels:[[599,509,30],[719,509,30],[1078,510,29],[1196,510,29]],
   glass:[[465,301,542,372],[572,301,649,372],[678,300,754,372],[784,301,860,372],[890,302,970,372],[1001,301,1079,372],[1235,301,1315,372]],door:[1112,292,1204,486]},
- trolley:{src:NA+'plate_veh_trolleybus.png',x0:427,x1:1371,bot:540,roof:262,base:[[905,250],[930,250]],wheels:[[646,481,59],[1152,480,60]]},
+ trolley:{src:NA+'plate_veh_trolleybus.png',x0:300,x1:1500,bot:540,roof:232,base:[[665,232],[690,232]],wheels:[[487,486,51],[868,486,51],[1299,486,51]]},
  train:{src:NA+'plate_veh_train.png',x0:62,x1:1737,bot:539,wheels:[[276,484,55],[504,483,56],[1339,482,57],[1570,483,56]],
   glass:[[143,171,208,287],[307,172,345,287],[390,172,428,287],[531,172,787,287],[889,172,927,287],[970,172,1009,287],[1106,172,1340,287],[1435,172,1472,287],[1516,172,1553,287],[1647,172,1695,287]],
   doors:[[298,160,437,478],[880,160,1018,478],[1426,160,1562,478]]}};
@@ -2861,7 +2861,12 @@ function n25draw(c,off,cx){if(!ok(N25G)||!ok(N25M))return;var gx=N25.x0-off;if(g
   var fl=l+w*.16,fw=w*.68,ft=tp+(b-tp)*.22;c.fillStyle='#d8c6a2';c.fillRect(fl,ft,fw,b-ft);c.fillStyle='#a8574a';c.fillRect(fl,ft+(b-ft)*.16,fw,(b-ft)*.46);c.fillStyle='rgba(240,226,190,.55)';for(var i=0;i<3;i++)c.fillRect(fl+fw*(.12+i*.3),ft+(b-ft)*.24,fw*.14,(b-ft)*.16);
   c.fillStyle='#cdbb98';c.fillRect(fl,ft+(b-ft)*.62,fw,(b-ft)*.38);
   var sg=c.createLinearGradient(l,0,r,0);sg.addColorStop(0,'rgba(30,22,18,.85)');sg.addColorStop(.16,'rgba(30,22,18,.35)');sg.addColorStop(.5,'rgba(30,22,18,0)');sg.addColorStop(.84,'rgba(30,22,18,.35)');sg.addColorStop(1,'rgba(30,22,18,.85)');c.fillStyle=sg;c.fillRect(l,tp,w,b-tp);
-  c.drawImage(N25G,gx,N25.y0,N25.w,N25.h);c.restore()}
+  if(!N25G._feather){var fc=document.createElement('canvas');fc.width=N25G.naturalWidth;fc.height=N25G.naturalHeight;
+    var fx=fc.getContext('2d');fx.drawImage(N25G,0,0);fx.globalCompositeOperation='destination-in';
+    var fg=fx.createLinearGradient(0,0,fc.width,0);
+    fg.addColorStop(0,'rgba(0,0,0,0)');fg.addColorStop(.09,'#000');fg.addColorStop(.91,'#000');fg.addColorStop(1,'rgba(0,0,0,0)');
+    fx.fillStyle=fg;fx.fillRect(0,0,fc.width,fc.height);N25G._feather=fc}
+  c.drawImage(N25G._feather,gx,N25.y0,N25.w,N25.h);c.restore()}
 function n25on(){return PANOACTIVE&&PANOACTIVE.img.indexOf('06.jpg')>=0&&ok(N25G)&&ok(N25M)}
 /* braking window: raw arrival Ta at the door from the linear ride, braking span tau (4-10 s) ending at T, so the stop lands near film 41 */
 function n25T(t,x){var bx=SX(17,x+108,t)+44*(t-24.7),Praw=PANOOFF+VW*TX+(bx-VW*TX)*ACTSC,Ta=t+(N25.D-Praw)/N25.v,tau=clamp(2*(N25.T0-Ta),4,10);return [Ta-tau/2,Ta+tau/2,tau]}
@@ -3130,7 +3135,7 @@ L13.b=PANOIMG[S1Line];
 delete S1Asset['line_train'];
 
 var S1StreetActors=[
-  {id:'Jianbing vendor',key:'jianbing',plate:S1Fuxue,at:5.2,x:1677,y:349,seq:[0,1,2,3,4,5,5,0],period:.49,phase:1},
+  {id:'Jianbing vendor',key:'jianbing',plate:S1Fuxue,at:5.2,x:1785,y:352,seq:[0,1,2,3,4,5,5,0],period:.34,phase:1},
   {id:'Baozi steamer stall',key:'baozi',plate:S1Hutong,at:11.2,x:520,y:335,seq:[0,1,2,3,4,4,5,0],period:.40,phase:2},
   {id:'Bicycle repairman',key:'repair',plate:S1Hutong,at:11.2,x:255,y:337,seq:[0,1,2,3,4,5,4,1],period:.31,phase:0},
   {id:'Milk delivery man',key:'milk',plate:S1Hutong,at:11.2,x:380,y:338,v:32,stride:46,seq:[0,1,2,3],phase:.22},
@@ -3168,6 +3173,11 @@ function s1SheetDraw(c,actor,t,px,py){
     c.drawImage(sheet.im,left,0,w,h,-w/2,-base,w,h);
     c.restore();
   });
+  if(actor.key==='jianbing'||actor.key==='malatang'||actor.key==='baozi'){
+    for(var si=0;si<3;si++){var su=((t*.55+si/3)%1);
+      c.save();c.fillStyle='rgba(255,255,255,'+(.42*(1-su))+')';
+      ell(c,x+6+Math.sin(su*6+si)*3,y-34-su*22,2.2+su*4.5,1.6+su*3);c.fill();c.restore();}
+  }
 }
 function s1StreetActors(c,t,traffic){
   var plate=s1Plate(),queue=[];
@@ -3196,21 +3206,27 @@ function s1Boy(c,t,id,px,py,dist,dir,wave,edge){
     c.rect(s1X(edge[0]),0,s1X(edge[1])-s1X(edge[0]),H+100);
     c.clip();
   }
-  s1CodePerson(c,id,x,y,1.22,Object.assign({},KID,{
-    dir:dir,ph:wave===null?dist/4.4:null,wave:wave,backpack:'#e5532a'
+  s1CodePerson(c,id,x,y-(wave===null?Math.abs(Math.sin(dist/7*Math.PI))*1.6:0),1.22,Object.assign({},KID,{
+    dir:dir,ph:wave===null?dist/7:null,wave:wave,backpack:'#e5532a'
   }));
   c.restore();
 }
 function s1FuxueEntry(c,t){
   if(s1Plate()!==S1Fuxue)return;
-  var approach=clamp((t-3.23)/1.70,0,1);
-  var cross=clamp((t-4.93)/.48,0,1);
-  var court=clamp((t-5.41)/.98,0,1);
-  var px=lerp(1316,1448,approach)+15*cross-85*court;
-  var py=lerp(355,333,cross);
-  var distance=132*approach+30*cross+85*court;
-  // The open leaves frame the inward steps. The child then turns out of view behind the left jamb.
-  s1Boy(c,t,'Hao, Fuxue gate entry',px,py,distance,court>0?-1:1,null,py<351?[1398,1518]:null);
+  // S26: he steps out at the Xiali's rear door (plate x~1290; car centre sits at the
+  // gate landmark 1345), walks right along the kerb to the gate centre (1500 in the
+  // current plate), then walks in between the open red doors, shrinking up the
+  // courtyard path and fading behind the door leaves. No sudden vanish.
+  var approach=clamp((t-3.4)/1.5,0,1);
+  var cross=clamp((t-4.9)/.45,0,1);
+  var court=clamp((t-5.35)/.95,0,1);
+  var px=lerp(1290,1472,approach)+28*cross-10*court;
+  var py=lerp(356,340,cross)-14*court;
+  var distance=182*approach+34*cross+46*court;
+  c.save();
+  c.globalAlpha*=1-sst(.55,1,court);
+  s1Boy(c,t,'Hao, Fuxue gate entry',px,py,distance,1,null,court>0?[1405,1595]:null);
+  c.restore();
 }
 function s1MiddleEntry(c,t){
   if(s1Plate()!==S1Middle){
@@ -3794,7 +3810,7 @@ function s2bExamFrame(st){
 
 var VT=[
  {t0:3.2,t1:49.1,s:'bjA',d:function(c,t){s1StreetActors(c,t,false)}},
- {t0:3.23,t1:6.39,s:'bjA',d:function(c,t){s1FuxueEntry(c,t)}},
+ {t0:3.35,t1:6.35,s:'bjA',d:function(c,t){s1FuxueEntry(c,t)}},
  {t0:24.7,t1:50.58,s:'bjA',d:function(c,t){s1Pupils(c,t)}},
 
  /* the dealership: an inflatable tube man dancing on the lot edge, a second one at the far end */
@@ -3913,7 +3929,7 @@ var VT=[
     else if(t<19.4)bx=x;else{var u=(t-19.4)/3;bx=x+(VW+360-x)*u*u}
     drawCar(c,'corolla',bx,y,0,{pas:1,back:t<17.1,wave:t>18.4&&t<21.0?t*7:null,beam:0});if(t>4.6&&t<11.6){var ax2=SX(6.6,x+75,t)-115*(t-6.6);if(window._TIMG&&window._TIMG.naturalWidth){var A2=ACTSC,sx2=VW*TX+(ax2-VW*TX)/A2,syb2=352+(391-352)/A2;c.save();c.drawImage(window._TIMG,sx2-200/A2,syb2-187/A2,400/A2,187/A2);c.translate(sx2-200/A2,syb2-187/A2);c.scale(400/(A2*985),187/(A2*460));plWheels(c,{im:window._TIMG,wheels:[[230,351,52],[736,351,52]]},ax2/21.1);c.restore()}}}},
  {t0:4.6,t1:11.6,s:'bjA',d:function(c,t,x){var ax=SX(6.6,x+75,t)-115*(t-6.6),cut=VW*TX+(X(11.2)-X(t))*16,ca=VW*TX+(cut-VW*TX)/ACTSC;
-    c.save();if(t>10.4){c.beginPath();c.rect(-400,0,ca+400,H);c.clip()}if(!window._TIMG){window._TIMG=new Image();window._TIMG.src='new_assets/trolley_cut.png'}if(window._TIMG.naturalWidth){c.save();c.translate(ax,383);c.drawImage(window._TIMG,-210,-192,420,196);c.restore()}c.restore()}},
+    c.save();if(t>10.4){c.beginPath();c.rect(-400,0,ca+400,H);c.clip()}if(!window._TIMG){window._TIMG=new Image();window._TIMG.src='new_assets/trolley_cut.png'}if(window._TIMG.naturalWidth){c.save();c.translate(ax,387);c.drawImage(window._TIMG,-250,-186,500,186);c.restore()}c.restore()}},
  {t0:28,t1:47.1,s:'bjA',D:0,d:journeyBeijingTraffic},
  {t0:24.7,t1:49.1,s:'bjA',d:function(c,t,x){var BIKE_V=44,ride=BIKE_V*(t-24.7),depart=sst(24.7,27,t),bx=SX(17,x+108,t)+ride,sxw=VW*TX+(bx-VW*TX)*ACTSC,wx=VW*TX+(X(28)-X(t))*10,by=sxw>wx||t>=28?358.9:lerp(349,366.8,sst(24.7,26.4,t));var NB=n25bike(c,t,x,bx,ride);if(NB&&NB.al<=0)return;var GIN=t<25.35;if(NB){bx=NB.x;ride=NB.r;by=NB.y;c.save();if(NB.clip){c.beginPath();c.rect(NB.clip[0],-50,NB.clip[1]-NB.clip[0],H+100);c.clip()}c.globalAlpha*=NB.al}if(GIN){c.save();c.beginPath();c.rect(SX(17,x+61.5,t),0,SX(17,x+156.3,t)-SX(17,x+61.5,t),H);c.clip();c.globalAlpha*=sst(24.7,25.05,t)}if(!NB&&!GIN&&t>=28){
       by=s1Y(s1CrossRoad(PANOOFF+VW*TX+(bx-VW*TX)*ACTSC));
@@ -6810,7 +6826,7 @@ function journeyPlaceAnimal(c,key,pose,x,y,metres,dir,band){
 }
 var JourneyVehicleSpecs={
   taxi:{height:1.48,wheels:[[68,103,19],[228,103,19]]},
-  citybus:{height:3.12,wheels:[[98,130,22],[302,130,22]]},
+  citybus:{height:3.12,wheels:[[87,134,20],[307,134,20]]},
   suv:{height:1.68,wheels:[[57,97,22],[215,97,23]]},
   pickup:{height:1.87,wheels:[[81,100,23],[281,100,24]]},
   kei:{height:1.78,wheels:[[43,111,18],[168,108,19]]}
@@ -6830,7 +6846,7 @@ function journeyVehicle(c,key,x,y,dir,distance,band,shade){
     c.imageSmoothingQuality='high';
     c.drawImage(JourneyAtlas,f[0],f[1],f[2],f[3],-f[4],-f[3],f[2],f[3]);
     spec.wheels.forEach(function(wheel){
-      var wx=wheel[0],wy=wheel[1],radius=wheel[2]*.77;
+      var wx=wheel[0],wy=wheel[1],radius=wheel[2]*.58;
       c.save();
       c.translate(wx-f[4],wy-f[3]);
       circ(c,0,0,radius);c.clip();
@@ -8918,10 +8934,14 @@ function a20PaintedWalker(c,key,world,ground,dist,dir,phase,grade,idle,bandOverr
   var row=A20Art.rows[key],label=A20Names[key]||('Pedestrian '+key);
   if(row&&ok(A20Images[row[0]])){
     var seq=[0,1,2,3,4,5];
-    var pose=idle?5:seq[s1Wrap(Math.floor(cycle*seq.length),seq.length)];
-    var f=row[1][pose],k=metres/f[4],base=idle?1+.007*Math.sin(phase*5):1;
+    // S26: idle parents visibly shift weight: pose alternates 5<->4<->3 on a slow
+    // per-person cycle, with sway rotation and side shift, feet planted.
+    var idleSeq=[5,5,4,5,3,5];
+    var pose=idle?idleSeq[s1Wrap(Math.floor(phase*.85),idleSeq.length)]:seq[s1Wrap(Math.floor(cycle*seq.length),seq.length)];
+    var f=row[1][pose],k=metres/f[4],base=idle?1+.012*Math.sin(phase*3.4):1;
     fitRun(c,x,y,1,child?'child':'person',label,metres,function(){
-      c.save();c.translate(x,y);c.scale(dir,1);
+      c.save();c.translate(x+(idle?Math.sin(phase*1.7)*.012:0),y);c.scale(dir,1);
+      if(idle)c.rotate(Math.sin(phase*1.7)*.021);
       c.fillStyle='rgba(67,47,42,.16)';ell(c,0,.007,.31,.032);c.fill();
       if(grade)c.filter=grade;
       c.scale(k,k*base);
@@ -9054,7 +9074,7 @@ function a20WangHero(c,t){
 }
 
 var A20Vehicle={
-  bus:{box:[302,5,914,219],base:223,length:12.86,hubs:[[529,190,34],[997,191,33]]},
+  bus:{box:[302,5,914,219],base:223,length:12.86,hubs:[[539,180,39],[956,180,39]]},
   shuttle:{box:[403,398,665,215],base:609,length:7.45,hubs:[[596,580,28],[995,579,29]]},
   coach:{box:[314,618,857,215],base:829,length:12,hubs:[[462,795,29],[532,795,29],[1018,795,29]]},
   taxi:{box:[479,230,556,163],base:389,length:5.37,hubs:[[620,353,32],[926,352,33]]}
@@ -9071,7 +9091,7 @@ function a20Vehicle(c,key,x,y,dir,distance,band,grade){
     if(grade)c.filter=grade;
     c.drawImage(im,q[0],q[1],q[2],q[3],q[0]-n,q[1]-p.base,q[2],q[3]);
     p.hubs.forEach(function(w){
-      var r=w[2]*.77;
+      var r=w[2]*.58;
       c.save();c.translate(w[0]-n,w[1]-p.base);circ(c,0,0,r);c.clip();
       c.rotate(distance/(Math.max(.03,unit)*w[2]));
       c.drawImage(im,w[0]-r,w[1]-r,2*r,2*r,-r,-r,2*r,2*r);c.restore();
@@ -9127,7 +9147,7 @@ function a20Train(c,p,t){
   var im=A20Images.metro;if(!ok(im))return;
   var u=clamp((t-83.1)/(94.75-83.1),0,1);
   var x=lerp(600,2769,1-Math.pow(1-u,2.17))-PANOOFF;
-  var w=1070,h=82;
+  var w=1070,h=110;
   if(x+w<0||x>VW)return;
   c.drawImage(im,x,L13PLAT-h,w,h);
 }
