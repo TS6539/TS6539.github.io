@@ -5114,6 +5114,7 @@ function s4Vehicle(c,key,x,y,opts){
   opts=opts||{};
   var size=S4CarSize[key],scale=opts.scale||1,scene=c.getTransform();
   var ground=opts.planeY||y,pxm=Math.max(ground-(PANOACTIVE.band-HZD),3)/CAMH*scale;
+  if(pxm>40)pxm*=Math.max(.78,1-(pxm-40)*.05);
   var length=size[0]*pxm, height=size[1]*pxm,dir=opts.dir||1;
   var name=opts.name||key;
   c.save(); c.translate(x,y);c.scale(dir*(opts.squash||1),1);
@@ -6670,7 +6671,7 @@ function s6Car(c,t,agent){
   if(!ok(im))return;
   var x=PA(agent.x),y=s1Y(agent.y);
   if(!s1Onscreen(x,165))return;
-  var ratio=im.naturalHeight/im.naturalWidth,m=agent.length||car.length,len=100,ht=len*ratio;
+  var ratio=im.naturalHeight/im.naturalWidth,m=(agent.length||car.length)*fgVehScale(fitK(c,x,y,1)*(Math.abs(c.getTransform().d)/S||1)),len=100,ht=len*ratio;
   if(agent.lamps){
     c.save();c.translate(x,y);c.scale(1/ACTSC,1/ACTSC);
     var lightLength=m*(agent.y-S6Bands.lax+HZD)/CAMH;
@@ -6824,9 +6825,10 @@ function journeyPlaceAnimal(c,key,pose,x,y,metres,dir,band){
     journeySprite(c,key,pose,x,y,metres,dir);
   },band);
 }
+function fgVehScale(pxm){return pxm<=40?1:Math.max(.74,1-(pxm-40)*.026)}
 var JourneyVehicleSpecs={
   taxi:{height:1.48,wheels:[[68,103,19],[228,103,19]]},
-  citybus:{height:3.12,wheels:[[87,134,20],[307,134,20]]},
+  citybus:{height:2.50,wheels:[[87,134,20],[307,134,20]]},
   suv:{height:1.68,wheels:[[57,97,22],[215,97,23]]},
   pickup:{height:1.87,wheels:[[81,100,23],[281,100,24]]},
   kei:{height:1.78,wheels:[[43,111,18],[168,108,19]]}
@@ -6834,8 +6836,10 @@ var JourneyVehicleSpecs={
 function journeyVehicle(c,key,x,y,dir,distance,band,shade){
   if(!ok(JourneyAtlas))return false;
   if(!s1Onscreen(x,320))return true;
-  var spec=JourneyVehicleSpecs[key],f=JourneyArt.frames[key][0],ppm=f[3]/spec.height;
-  var h=spec.height,k=fitK(c,x,y,ppm,band),m=c.getTransform();
+  var spec=JourneyVehicleSpecs[key],f=JourneyArt.frames[key][0],m0=c.getTransform();
+  var pxm=fitK(c,x,y,1,band)*(Math.abs(m0.d)/S||1);
+  var h=spec.height*(key==='citybus'?1:fgVehScale(pxm)),ppm=f[3]/h;
+  var k=fitK(c,x,y,ppm,band),m=c.getTransform();
   var screenUnits=Math.abs(m.d)/S*k;
   return fitRun(c,x,y,ppm,'vehicle',key,h,function(){
     c.save();
@@ -9074,16 +9078,18 @@ function a20WangHero(c,t){
 }
 
 var A20Vehicle={
-  bus:{box:[302,5,914,219],base:223,length:12.86,hubs:[[539,180,39],[956,180,39]]},
+  bus:{box:[302,5,914,219],base:223,length:10.30,hubs:[[539,180,39],[956,180,39]]},
   shuttle:{box:[403,398,665,215],base:609,length:7.45,hubs:[[596,580,28],[995,579,29]]},
   coach:{box:[314,618,857,215],base:829,length:12,hubs:[[462,795,29],[532,795,29],[1018,795,29]]},
   taxi:{box:[479,230,556,163],base:389,length:5.37,hubs:[[620,353,32],[926,352,33]]}
 };
 function a20Vehicle(c,key,x,y,dir,distance,band,grade){
-  var p=A20Vehicle[key],im=A20Images.vehicles,q=p.box,n=q[0]+q[2]/2,k=fitK(c,x,y,q[2]/p.length,band);
+  var p=A20Vehicle[key],im=A20Images.vehicles,q=p.box,n=q[0]+q[2]/2;
+  var m0=c.getTransform(),pxm=fitK(c,x,y,1,band)*(Math.abs(m0.d)/S||1);
+  var effLen=p.length*(key==='taxi'?fgVehScale(pxm):1),k=fitK(c,x,y,q[2]/effLen,band);
   if(!ok(im)||!s1Onscreen(x,420))return;
   var m=c.getTransform(),unit=k*Math.abs(m.a)/S;
-  fitRun(c,x,y,q[2]/p.length,'vehicle','Watercolour '+key,q[3]*p.length/q[2],function(){
+  fitRun(c,x,y,q[2]/effLen,'vehicle','Watercolour '+key,q[3]*effLen/q[2],function(){
     c.save();c.translate(x,y);c.scale(dir,1);
     var g=c.createRadialGradient(0,0,0,0,0,q[2]*.48);
     g.addColorStop(0,'rgba(44,32,31,.31)');g.addColorStop(1,'rgba(44,32,31,0)');
@@ -9826,6 +9832,7 @@ function b20VehicleSheet(c,key,x,y,dir,distance,ppm,grade){
 }
 function b20PaintedCar(c,im,wheels,x,y,dir,distance,ppm,length,grade){
   if(!ok(im))return false;
+  length*=fgVehScale(ppm);
   var w=length*ppm,h=w*im.naturalHeight/im.naturalWidth;
   b20Shadow(c,x,y+.4,w*.51,3.75,.32);
   c.save();c.translate(x,y);c.scale(dir,1);c.filter=grade||B20DayActor;
@@ -9919,7 +9926,7 @@ drawCar=function(c,key,x,y,angle,occ,over){
   var dat=S5Cars[model],im=dat?dat.im:S4Art[model],wheels=dat?dat.wheels:S4WheelArt[model];
   var grade=b20Night(PANOACTIVE)?B20NightActor:B20DayActor;
   var done=key==='swift'&&journeyVehicle(c,'kei',0,0,1,d,null,grade);
-  if(!done)done=b20PaintedCar(c,im,wheels,0,0,1,d,road,dat?dat.length:S4CarSize[key][0],grade);
+  if(!done)done=b20PaintedCar(c,im,wheels,0,0,1,d,road,(dat?dat.length:S4CarSize[key][0])*.78,grade);
   c.restore();
   if(!done)return b20OldCar(c,key,x,y,angle,occ,over);
 };
