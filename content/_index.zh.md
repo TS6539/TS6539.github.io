@@ -1,6 +1,6 @@
 ---
 # Leave the homepage title empty to use the site title
-title: '郝天时 | 语言教育中的人工智能'
+title: '语言教育中的人工智能'
 summary: ''
 date: 2026-11-18
 type: landing
