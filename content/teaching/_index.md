@@ -1,6 +1,6 @@
 ---
 title: Teaching
-summary: My teaching
+summary: "Teaching by Tianshi Hao at Hiroshima University: writing with AI courses, English communication curriculum development, and faculty development."
 
 # Further Hiroshima teaching activities, rendered as list rows on the
 # Teaching index after the course row (layouts/teaching/list.html).

@@ -1,0 +1,26 @@
+{{/* Person + Organization JSON-LD with sameAs (2026-12-20, Kylon audit):
+     tells search and AI engines which Tianshi Hao this is, linking the
+     ORCID, Scholar, ResearchGate and LinkedIn identities. */}}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://tianshihao.org/#person",
+  "name": "Tianshi Hao",
+  "alternateName": "郝天時",
+  "url": "https://tianshihao.org/",
+  "jobTitle": "Specially Appointed Assistant Professor",
+  "worksFor": { "@type": "Organization", "name": "Hiroshima University", "url": "https://www.hiroshima-u.ac.jp/en" },
+  "alumniOf": [
+    { "@type": "CollegeOrUniversity", "name": "Pepperdine University" },
+    { "@type": "CollegeOrUniversity", "name": "University of Southern California" }
+  ],
+  "knowsAbout": ["AI in language education", "Quantitative ethnography", "Epistemic network analysis", "Learning analytics", "Evidence synthesis"],
+  "sameAs": [
+    "https://orcid.org/0000-0003-2456-0953",
+    "https://scholar.google.com/citations?user=WKM1Nq8AAAAJ",
+    "https://www.researchgate.net/profile/Tianshi-Hao",
+    "https://www.linkedin.com/in/tianshihao"
+  ]
+}
+</script>

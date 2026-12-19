@@ -1,4 +1,5 @@
 ---
+summary: "Publications by Tianshi Hao on generative AI in language education, quantitative ethnography, and evidence synthesis, with selected papers and a research timeline."
 title: Publications
 cms_exclude: true
 

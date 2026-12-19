@@ -1,0 +1,18 @@
+{{/* Skip-to-content + main landmark (2026-12-20, dot review): the theme
+     base template has neither. The content wrapper after the sticky
+     header gets role=main and the skip target id; the link itself is
+     visually hidden until focused (.skip-link in custom.css). */}}
+<script>
+(function(){
+  var hdr=document.querySelector('.page-header');
+  var main=document.querySelector('main')||document.querySelector('.page-body')||(hdr&&hdr.nextElementSibling);
+  if(!main)return;
+  if(main.tagName!=='MAIN')main.setAttribute('role','main');
+  if(!main.id)main.id='main-content';
+  main.setAttribute('tabindex','-1');
+  var a=document.createElement('a');
+  a.className='skip-link';a.href='#'+main.id;
+  a.textContent=document.documentElement.lang.indexOf('zh')===0?'跳到主要内容':(document.documentElement.lang.indexOf('ja')===0?'本文へスキップ':'Skip to content');
+  document.body.insertBefore(a,document.body.firstChild);
+})();
+</script>

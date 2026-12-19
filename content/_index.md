@@ -1,6 +1,6 @@
 ---
 # Leave the homepage title empty to use the site title
-title: ''
+title: 'Tianshi Hao | AI in Language Education'
 summary: ''
 date: 2026-11-18
 type: landing

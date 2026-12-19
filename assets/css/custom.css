@@ -1375,3 +1375,7 @@ body.journey-lit .v4-home .v4-film-frame {
 @media (prefers-reduced-motion: reduce) {
   .v4-home .v4-journey-entrance { height: 200svh; }
 }
+
+/* Skip-to-content link (2026-12-20): hidden until keyboard focus. */
+.skip-link { position: absolute; left: -9999px; top: 0; z-index: 100; padding: .6rem 1rem; background: var(--v3-accent, #3f5a7a); color: #fff; border-radius: 0 0 8px 0; }
+.skip-link:focus { left: 0; }

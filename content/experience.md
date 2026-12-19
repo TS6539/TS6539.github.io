@@ -1,4 +1,5 @@
 ---
+summary: "Experience and CV of Tianshi Hao, Specially Appointed Assistant Professor at Hiroshima University: appointments, education, grants, and service."
 title: 'Experience'
 date: 2023-10-24
 type: landing

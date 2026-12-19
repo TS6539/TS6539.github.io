@@ -14,6 +14,13 @@
     {{- end }}
   </header>
 
+  {{/* Organizer CTAs at the top (2026-12-20, dot review): invite and
+       collaboration entry points before the talk catalog. */}}
+  <div class="v4-hero-actions" style="margin:0 0 2rem">
+    <a class="v4-pill v4-pill--filled" href="mailto:tianshihao@hiroshima-u.ac.jp">{{ i18n "site_spk_invite" }}</a>
+    <a class="v4-pill" href="#research-collaboration">{{ i18n "site_spk_collaboration" }}</a>
+  </div>
+
   {{- with .Params.topics }}
   <section class="spk-section">
     <h2 class="v4-kicker spk-label">{{ i18n "site_spk_topics" }}</h2>
