@@ -218,6 +218,7 @@
 }
 .v4-role { font-size: clamp(1.1rem, 2vw, 1.35rem); font-weight: 650; margin: 0 0 .3rem; }
 .v4-tagline { font-size: clamp(1rem, 1.6vw, 1.15rem); color: var(--v3-text-2); margin: 0; }
+.v4-hero-question { font-size: clamp(1.05rem, 1.8vw, 1.3rem); font-weight: 600; line-height: 1.45; margin: .9rem 0 0; max-width: 34em; }
 /* Hero contact row: "Discuss a research idea" is the single filled
    pill (owner round, 2026-11-21; Download CV moved to /experience/).
    Beside it, the two e-mail links render as labelled chips and the

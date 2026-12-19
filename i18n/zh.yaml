@@ -1,6 +1,11 @@
 # Site-specific strings, Simplified Chinese. See i18n/en.yaml.
 
 # --- Homepage ---
+site_hero_question: "当 AI 可以随时起草、解释和修改时，学生那一侧还剩下什么学习？"
+site_selected_research: "代表性研究"
+site_download_cv: "下载简历"
+site_selected_publications: "代表性论文"
+site_full_list: "按研究方向查看完整列表"
 site_discuss_idea: "探讨一个研究想法"
 site_email: "邮箱"
 site_university_email: "学校邮箱"

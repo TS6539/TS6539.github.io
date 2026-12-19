@@ -3,6 +3,11 @@
 # The en values reproduce the previously hardcoded wording exactly.
 
 # --- Homepage (layouts/landing/list.html) ---
+site_hero_question: "What learning still happens on the student’s side when AI can draft, explain, and revise on demand?"
+site_selected_research: "Selected research"
+site_download_cv: "Download CV"
+site_selected_publications: "Selected publications"
+site_full_list: "Full list by research area"
 site_discuss_idea: "Discuss a research idea"
 site_email: "Email"
 site_university_email: "University email"

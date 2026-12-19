@@ -96,6 +96,7 @@
           <h1 class="v4-name">{{ $profile.title }}</h1>
           <p class="v4-role v4-hero-item">{{ $profile.role }}{{ with $profile.postnominals }}, {{ delimit . ", " }}{{ end }}</p>
           <p class="v4-tagline v4-hero-item">{{ site.Params.hugoblox.identity.tagline }}</p>
+          <p class="v4-hero-question v4-hero-item">{{ i18n "site_hero_question" }}</p>
           <div class="v4-hero-actions v4-hero-item">
             {{/* Contact row. History: the 2026-11-19 brief made
                  Download CV the single filled pill with "Discuss a
@@ -115,7 +116,9 @@
                  radius and hover wash); the four profile links stay
                  icon-only. Icon names and hrefs come from
                  data/authors/me.yaml, unchanged. */}}
-            <a class="v4-pill v4-pill--filled" href="{{ "speaking/#research-collaboration" | relURL }}">{{ i18n "site_discuss_idea" }}</a>
+            <a class="v4-pill v4-pill--filled" href="{{ "publications/" | relLangURL }}">{{ i18n "site_selected_research" }}</a>
+            <a class="v4-pill" href="{{ "uploads/resume.pdf" | relURL }}">{{ i18n "site_download_cv" }}</a>
+            <a class="v4-pill v4-pill" href="{{ "speaking/#research-collaboration" | relURL }}">{{ i18n "site_discuss_idea" }}</a>
             <nav class="v4-icon-row" aria-label="{{ i18n "site_contact_profiles" }}">
               {{- range $profile.links }}
               {{- $isUni := strings.Contains .url "hiroshima-u.ac.jp" }}

@@ -72,6 +72,17 @@
      timeline_sub, retained in the data but no longer rendered.
      ptl.css and ptl.js load only on this page; all ptl styles are
      scoped to .ptl and the script makes no network calls. */}}
+{{/* Selected publications above the timeline (2026-12-20, dot review):
+     the featured papers first, then a jump to the full grouped list,
+     so evidence precedes the diagram. */}}
+<div class="plist-wrap" id="selected">
+  <h2 class="pub-group-title">{{ i18n "site_selected_publications" }}</h2>
+  {{ range (where .Pages "Params.featured" true).ByDate.Reverse }}
+    {{ partial (printf "views/%s" $view) (dict "page" . "item" . "index" 0 "config" $config "hub" true) }}
+  {{ end }}
+  <p class="pub-map-link"><a class="v4-more" href="#full-list">{{ i18n "site_full_list" }} <span aria-hidden="true">↓</span></a></p>
+</div>
+
 {{ $ptlData := slice }}
 {{ range $groups }}
   {{ $gkey := .key }}{{ $gtitle := .title }}
@@ -121,7 +132,7 @@
 {{ partial "companion.html" (dict "pages" $.Pages) }}
 {{- with resources.Get "js/companion.js" }}<script src="{{ (. | resources.Minify).RelPermalink }}"></script>{{ end }}
 
-<div class="flex flex-col items-center">
+<div class="flex flex-col items-center" id="full-list">
 
   {{ range $groups }}
     {{ $items := where $.Pages "Params.research_line" .key }}

@@ -1,0 +1,15 @@
+{{/* Local override (2026-12-20): author names as plain text.
+     The theme version wrapped every author in <a href=""> when no
+     author profile page exists, leaving 141 empty keyboard stops on
+     /publications/. Names with a real profile are not linked either;
+     the citation view bolds the site owner by string replacement. */}}
+{{- $authors := .Params.authors | default slice -}}
+{{- $names := slice -}}
+{{- range $authors -}}
+  {{- if eq . "me" -}}
+    {{- $names = $names | append "Tianshi Hao" -}}
+  {{- else -}}
+    {{- $names = $names | append . -}}
+  {{- end -}}
+{{- end -}}
+{{- delimit $names ", " -}}

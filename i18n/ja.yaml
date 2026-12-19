@@ -1,6 +1,11 @@
 # Site-specific strings, Japanese. See i18n/en.yaml.
 
 # --- Homepage ---
+site_hero_question: "AIが下書きも説明も推敲も担える時代に、学生の側にはどんな学びが残るのか。"
+site_selected_research: "代表的な研究"
+site_download_cv: "CVをダウンロード"
+site_selected_publications: "代表的な論文"
+site_full_list: "研究領域別の全リスト"
 site_discuss_idea: "研究のアイデアを相談する"
 site_email: "メール"
 site_university_email: "大学メール"
