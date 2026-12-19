@@ -23,4 +23,7 @@ featured: false
 journal_cover: "media/journals/scholarship-without-borders-journal.jpg"
 timeline_line: collab
 timeline_short: "J. Women police chiefs' self-perception"
+hugoblox:
+  ids:
+    doi: "10.57229/2834-2267.1031"
 ---

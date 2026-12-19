@@ -22,4 +22,7 @@ featured: false
 journal_cover: "media/journals/scholarship-without-borders-journal.jpg"
 timeline_line: lead
 timeline_short: "J. Gamification and leadership competencies"
+hugoblox:
+  ids:
+    doi: "10.57229/2834-2267.1039"
 ---

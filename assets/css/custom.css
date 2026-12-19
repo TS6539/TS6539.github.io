@@ -290,6 +290,7 @@
    itself; the .prose-qualified selectors carry the specificity to
    keep the filled-pill look (same geometry and colours as
    .v4-pill--filled, with the 44px touch height). */
+.exp-h1 { font-size: clamp(1.9rem, 4vw, 2.6rem); font-weight: 700; line-height: 1.15; margin: 0; }
 .exp-cv-row { align-self: stretch; display: flex; }
 .prose a.exp-cv-btn {
   display: inline-flex; align-items: center;

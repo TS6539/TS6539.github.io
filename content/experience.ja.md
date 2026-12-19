@@ -19,6 +19,12 @@ sections:
   - block: markdown
     content:
       text: |-
+        <h1 class="exp-h1">経歴</h1>
+    design:
+      columns: '1'
+  - block: markdown
+    content:
+      text: |-
         <div class="exp-cv-row"><a class="exp-cv-btn" href="/uploads/resume.pdf">履歴書をダウンロード</a></div>
     design:
       columns: '1'
