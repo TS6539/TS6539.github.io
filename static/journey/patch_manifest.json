@@ -1,0 +1,33 @@
+{
+  "version": "Journey v7",
+  "apply_over": "exact Journey v6 runtime folder",
+  "base_index_sha256": "ba764b9a96454cfd8acae6d185753089130d9aa9d4bf959dd6700e66fb5cadb5",
+  "final_index_sha256": "118b5ea1cd086ff39b5fd172f8373476f94c43e2296ec5fd966c30e0e0507ab9",
+  "files": {
+    "assets/journey-v7/campus-restitch.webp": {
+      "sha256": "35885a24a600e9b66319c6d6d4f27c067994c949b61228749dbca52d201d1bdb",
+      "bytes": 1564682
+    },
+    "assets/journey-v7/hollywood-theatre-clean.webp": {
+      "sha256": "64065530d834ed820fc91c2d48c1a835d91d32e5a8bfc8a83a241c6d6b3ea0a8",
+      "bytes": 1268368
+    },
+    "assets/journey-v7/ktown-neon-clean.webp": {
+      "sha256": "105ced4dc0924b657065aeea789268754260e0a77dd7a135e275929d803341ac",
+      "bytes": 1254148
+    },
+    "assets/journey-v7/santa-monica-seam-clean.webp": {
+      "sha256": "af8de4357ee6e36bbdac95e07eb99cb7f28606bdc157e5f76edd494acf9fa872",
+      "bytes": 1218602
+    },
+    "assets/journey-v7/wangfujing-ghost-retouch.webp": {
+      "sha256": "0273e0a666e7e22a4ed2cd540ce60c577a26033407c3d47fb04906f29111ad9e",
+      "bytes": 2245728
+    },
+    "index.html": {
+      "sha256": "118b5ea1cd086ff39b5fd172f8373476f94c43e2296ec5fd966c30e0e0507ab9",
+      "bytes": 2167133
+    }
+  },
+  "instructions": "Duplicate v6 runtime directory; verify base index hash, overlay these relative paths, retain all other v6 files, then serve duplicate locally. Do not deploy. No changes to existing v6 assets. No changes to standalone/embed layout CSS."
+}
