@@ -66,7 +66,9 @@
     var c = canopy.getContext('2d');
     c.scale(DPR, DPR);
     seed = 20261224;
-    var depth = Math.max(90, H * 0.30);
+    var mobile = W < 640;
+    // Mobile: canopy stays in the top ~22% so it never reaches the text.
+    var depth = mobile ? Math.min(H * 0.22, 190) : Math.max(90, H * 0.30);
     // Branches: recursive, entering from the top edge.
     function branch(x, y, angle, len, width, level) {
       if (level <= 0 || len < 6) return;
@@ -80,12 +82,12 @@
       if (level <= 5) cluster(x2, y2, Math.min(3, level));
     }
     function cluster(x, y, level) {
-      var count = level === 3 ? 26 : level === 2 ? 34 : 40;
-      var spread = level === 3 ? 34 : level === 2 ? 26 : 18;
+      var count = Math.round((level === 3 ? 26 : level === 2 ? 34 : 40) * (mobile ? 0.55 : 1));
+      var spread = (level === 3 ? 34 : level === 2 ? 26 : 18) * (mobile ? 0.72 : 1);
       for (var i = 0; i < count; i++) {
         var a = rnd() * Math.PI * 2, r = Math.pow(rnd(), 0.6) * spread;
         var px = x + Math.cos(a) * r, py = y + Math.sin(a) * r * 0.72;
-        var s = 2.2 + rnd() * 4.6;
+        var s = (2.2 + rnd() * 4.6) * (mobile ? 0.8 : 1);
         c.fillStyle = pal.leaf[(rnd() * pal.leaf.length) | 0];
         c.globalAlpha = 0.55 + rnd() * 0.45;
         c.beginPath(); c.arc(px, py, s, 0, Math.PI * 2); c.fill();
@@ -100,7 +102,7 @@
         for (var j = 0; j < 3; j++) {
           var ox = x + (rnd() - 0.5) * spread * 1.6, oy = y + rnd() * spread * 0.9;
           c.fillStyle = cols[(rnd() * cols.length) | 0];
-          c.beginPath(); c.arc(ox, oy, 2.6 + rnd() * 2.2, 0, Math.PI * 2); c.fill();
+          c.beginPath(); c.arc(ox, oy, (2.6 + rnd() * 2.2) * (mobile ? 0.7 : 1), 0, Math.PI * 2); c.fill();
           c.fillStyle = 'rgba(255,255,255,0.75)';
           c.beginPath(); c.arc(ox - 1, oy - 1, 0.9, 0, Math.PI * 2); c.fill();
         }
@@ -128,19 +130,19 @@
       }
     }
     // Dense band along the top edge, tapering downward.
-    for (var bx = -20; bx < W + 20; bx += 26) {
-      cluster(bx + rnd() * 18, -6 + rnd() * depth * 0.34, 3);
-      if (rnd() < 0.75) cluster(bx + rnd() * 22, depth * (0.3 + rnd() * 0.3), 2);
-      if (rnd() < 0.4) cluster(bx + rnd() * 22, depth * (0.62 + rnd() * 0.42), 1);
+    for (var bx = -20; bx < W + 20; bx += mobile ? 34 : 26) {
+      cluster(bx + rnd() * 18, -6 + rnd() * depth * 0.3, 3);
+      if (rnd() < (mobile ? 0.55 : 0.75)) cluster(bx + rnd() * 22, depth * (0.28 + rnd() * 0.26), 2);
+      if (rnd() < (mobile ? 0.18 : 0.4)) cluster(bx + rnd() * 22, depth * (0.55 + rnd() * 0.3), 1);
     }
     var roots = Math.max(5, Math.round(W / 220));
     for (var i = 0; i < roots; i++) {
       var x = (i + 0.15 + rnd() * 0.7) * (W / roots);
-      branch(x, -30, Math.PI / 2 + (rnd() - 0.5) * 0.5, depth * (0.34 + rnd() * 0.14), 7 + rnd() * 5, 6);
+      branch(x, -30, Math.PI / 2 + (rnd() - 0.5) * 0.5, depth * (mobile ? 0.24 + rnd() * 0.1 : 0.34 + rnd() * 0.14), (7 + rnd() * 5) * (mobile ? 0.7 : 1), mobile ? 5 : 6);
     }
     // Stars.
     seed = 777;
-    for (var s2 = 0; s2 < 130; s2++) {
+    for (var s2 = 0; s2 < (mobile ? 70 : 130); s2++) {
       var sx = rnd() * W, sy = Math.pow(rnd(), 1.4) * H;
       c.fillStyle = 'rgba(255,255,255,' + (0.25 + rnd() * 0.65).toFixed(2) + ')';
       c.beginPath(); c.arc(sx, sy, rnd() < 0.12 ? 1.6 : 0.9, 0, Math.PI * 2); c.fill();
@@ -149,7 +151,7 @@
 
   function makeParticles() {
     var base = pal.particle === 'firefly' ? 42 : 80;
-    var count = Math.round(base * Math.min(1.25, W / 1280) * (W < 640 ? 0.5 : 1));
+    var count = Math.round(base * Math.min(1.25, W / 1280) * (W < 640 ? 0.33 : 1));
     particles = [];
     for (var i = 0; i < count; i++) {
       particles.push({

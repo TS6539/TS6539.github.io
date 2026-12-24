@@ -1438,3 +1438,10 @@ body.journey-lit .v4-home .v4-film-frame {
   .season-text { animation: none; }
   .season-cue svg { animation: none; }
 }
+
+@media (max-width: 640px) {
+  .season-text { padding: 24svh 1.25rem 5.5rem; margin-top: 0; }
+  .season-name { font-size: clamp(2.55rem, 11.5vw, 3.2rem); }
+  .season-greeting { font-size: clamp(1.8rem, 8vw, 2.3rem); }
+  .season-welcome { font-size: .72rem; letter-spacing: .34em; text-indent: .34em; }
+}
