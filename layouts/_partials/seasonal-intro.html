@@ -1,0 +1,47 @@
+{{/* Seasonal opening (2026-12-24): full-height first section of the
+     homepage, not a gate. Native scroll, navigation stays visible,
+     one scene per visitor (localStorage), reduced-motion still.
+     Scene is chosen by the date in Hiroshima (Asia/Tokyo) in the
+     browser, because a static Hugo build cannot roll over by itself.
+     The inline script below runs before the section paints so a
+     returning visitor never sees it collapse. Name is a paragraph,
+     not an H1 (the masthead keeps the only H1). */}}
+<script>
+(function () {
+  try {
+    var parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Tokyo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()).split('-');
+    var y = +parts[0], m = +parts[1], d = +parts[2], md = m * 100 + d, scene;
+    if (md >= 1224 && md <= 1228) scene = 'christmas';
+    else if (md >= 1229 || md <= 107) scene = 'newyear';
+    else if (y === 2027 && md >= 205 && md <= 212) scene = 'lunar';
+    else if (md >= 315 && md <= 415) scene = 'sakura';
+    else if (md >= 416 && md <= 531) scene = 'green';
+    else if (md >= 601 && md <= 831) scene = 'summer';
+    else if (md >= 901 && md <= 1130) scene = 'autumn';
+    else scene = 'winter';
+    document.documentElement.dataset.seasonScene = scene;
+    var replay = /[?&]season=replay/.test(location.search);
+    if (!replay && (location.hash || localStorage.getItem('season-seen-' + scene + '-' + y))) {
+      document.documentElement.classList.add('season-seen');
+    } else {
+      localStorage.setItem('season-seen-' + scene + '-' + y, '1');
+    }
+  } catch (e) { /* no storage / no Intl: show the section, JS engine falls back */ }
+})();
+</script>
+<section class="season-intro" id="season-intro" aria-label="{{ i18n "site_season_welcome" }}">
+  <canvas class="season-canvas" aria-hidden="true"></canvas>
+  <div class="season-fade" aria-hidden="true"></div>
+  <div class="season-text">
+    <p class="season-welcome">{{ i18n "site_season_welcome" }}</p>
+    <p class="season-name">Tianshi Hao</p>
+    <p class="season-name-alt" lang="zh">郝天時</p>
+    <p class="season-rule" aria-hidden="true"></p>
+    <p class="season-greeting" data-greeting></p>
+    <p class="season-line">{{ i18n "site_season_line" }}</p>
+  </div>
+  <a class="season-cue" href="#home-content" aria-label="{{ i18n "site_season_cue_aria" }}">
+    <span>{{ i18n "site_season_scroll" }}</span>
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 8l8 8 8-8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
+</section>

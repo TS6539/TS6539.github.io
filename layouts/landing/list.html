@@ -63,8 +63,10 @@
 
 <div class="v4-home">
 
+  {{ partial "seasonal-intro.html" . }}
+
   {{/* ================= 1. MASTHEAD ================= */}}
-  <section class="v4-masthead">
+  <section class="v4-masthead" id="home-content">
     {{/* Signature visual (review brief, 2026-11-19): a faint, purely
          decorative ENA-style network motif behind the masthead. It is
          an abstract graphic, not a plot of anyone's research data, and

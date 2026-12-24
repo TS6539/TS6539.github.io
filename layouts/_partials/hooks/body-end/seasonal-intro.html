@@ -1,0 +1,6 @@
+{{/* Seasonal intro canvas engine. Homepage only. */}}
+{{ if .IsHome }}
+{{- $s := resources.Get "js/seasonal-intro.js" | js.Build | resources.Minify -}}
+{{- if hugo.IsProduction }}{{ $s = $s | fingerprint "sha256" }}{{ end }}
+<script defer src="{{ $s.RelPermalink }}"{{ if hugo.IsProduction }} integrity="{{ $s.Data.Integrity }}" crossorigin="anonymous"{{ end }}></script>
+{{ end }}

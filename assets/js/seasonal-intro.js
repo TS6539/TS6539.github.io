@@ -1,0 +1,264 @@
+/* Seasonal opening engine (2026-12-24). One canvas, no images.
+   Same tree all year; scene changes palette, canopy and particles.
+   Scene key is set pre-paint by the inline script in
+   layouts/_partials/seasonal-intro.html (Hiroshima date). */
+(function () {
+  'use strict';
+  var section = document.getElementById('season-intro');
+  if (!section || document.documentElement.classList.contains('season-seen')) return;
+  var canvas = section.querySelector('.season-canvas');
+  var ctx = canvas.getContext('2d');
+  var scene = document.documentElement.dataset.seasonScene || 'winter';
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var lang = (document.documentElement.lang || 'en').slice(0, 2);
+
+  var GREETINGS = {
+    en: { christmas: 'Merry Christmas', newyear: 'Happy New Year', lunar: 'Happy Lunar New Year',
+          sakura: 'Spring in Hiroshima', green: 'Spring in Hiroshima', summer: 'Summer in Hiroshima',
+          autumn: 'Autumn in Hiroshima', winter: 'Winter in Hiroshima' },
+    zh: { christmas: '圣诞快乐', newyear: '新年快乐', lunar: '新春快乐',
+          sakura: '广岛的春天', green: '广岛的春天', summer: '广岛的夏天',
+          autumn: '广岛的秋天', winter: '广岛的冬天' },
+    ja: { christmas: 'メリークリスマス', newyear: 'あけましておめでとうございます', lunar: '春節おめでとうございます',
+          sakura: '広島の春', green: '広島の春', summer: '広島の夏',
+          autumn: '広島の秋', winter: '広島の冬' }
+  };
+  var greetEl = section.querySelector('[data-greeting]');
+  if (greetEl) greetEl.textContent = (GREETINGS[lang] || GREETINGS.en)[scene] || '';
+  section.dataset.scene = scene;
+
+  var PALETTES = {
+    christmas: { sky: ['#060d24', '#0b1a3a', '#13294f'], branch: '#2a1f18',
+      leaf: ['#173d2a', '#1f5236', '#2a6b45', '#12301f'], snowcap: true, ornaments: true,
+      particle: 'snow', pcolor: '255,255,255' },
+    newyear: { sky: ['#0a1030', '#1c2450', '#5a3a4a'], branch: '#241a20',
+      leaf: ['#2c3550', '#39466a', '#232c46'], lights: true, sunrise: true,
+      particle: 'spark', pcolor: '255,214,140' },
+    lunar: { sky: ['#160a1e', '#2b1030', '#471a38'], branch: '#2e1a16',
+      leaf: ['#7a2b3d', '#9c3a4c', '#c25a6b', '#5e2130'], lanterns: true,
+      particle: 'petal', pcolor: '244,180,190' },
+    sakura: { sky: ['#050a20', '#0d1c42', '#1a3268'], branch: '#2c211c',
+      leaf: ['#5f7fd6', '#87a6ea', '#c9d6f7', '#e8b7cf', '#f3d3e0'],
+      particle: 'petal', pcolor: '240,205,224' },
+    green: { sky: ['#071426', '#0e2a3d', '#17404f'], branch: '#2a2118',
+      leaf: ['#2e6b3e', '#3f8a4f', '#63ab63', '#1f5230'],
+      particle: 'petal', pcolor: '190,230,180' },
+    summer: { sky: ['#04101e', '#0a2432', '#103a3a'], branch: '#1e2418',
+      leaf: ['#1d4a2e', '#2a633c', '#3a7d4a', '#143620'],
+      particle: 'firefly', pcolor: '255,240,170' },
+    autumn: { sky: ['#120e26', '#2a1a3e', '#4a2545'], branch: '#2e1c14',
+      leaf: ['#8a3324', '#b34a26', '#d97b36', '#e8a54b', '#6e281c'],
+      particle: 'leaf', pcolor: '232,150,80' },
+    winter: { sky: ['#060d24', '#0c1c3e', '#162c56'], branch: '#23202a',
+      leaf: ['#2c3a58', '#3a4c74', '#222f4a'], snowcap: true,
+      particle: 'snow', pcolor: '255,255,255' }
+  };
+  var pal = PALETTES[scene] || PALETTES.winter;
+
+  var W = 0, H = 0, DPR = 1, canopy = null, particles = [], raf = 0, running = false, t0 = 0;
+  // Deterministic pseudo-random so the tree is the same every visit.
+  var seed = 20261224;
+  function rnd() { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; }
+
+  function drawCanopy() {
+    canopy = document.createElement('canvas');
+    canopy.width = W * DPR; canopy.height = H * DPR;
+    var c = canopy.getContext('2d');
+    c.scale(DPR, DPR);
+    seed = 20261224;
+    var depth = Math.max(90, H * 0.30);
+    // Branches: recursive, entering from the top edge.
+    function branch(x, y, angle, len, width, level) {
+      if (level <= 0 || len < 6) return;
+      var x2 = x + Math.cos(angle) * len, y2 = y + Math.sin(angle) * len;
+      c.strokeStyle = pal.branch; c.lineWidth = width; c.lineCap = 'round';
+      c.beginPath(); c.moveTo(x, y); c.lineTo(x2, y2); c.stroke();
+      var n = level > 3 ? 2 : (rnd() < 0.7 ? 2 : 3);
+      for (var i = 0; i < n; i++) {
+        branch(x2, y2, angle + (rnd() - 0.5) * 1.15 + 0.12, len * (0.68 + rnd() * 0.16), Math.max(0.6, width * 0.66), level - 1);
+      }
+      if (level <= 5) cluster(x2, y2, Math.min(3, level));
+    }
+    function cluster(x, y, level) {
+      var count = level === 3 ? 26 : level === 2 ? 34 : 40;
+      var spread = level === 3 ? 34 : level === 2 ? 26 : 18;
+      for (var i = 0; i < count; i++) {
+        var a = rnd() * Math.PI * 2, r = Math.pow(rnd(), 0.6) * spread;
+        var px = x + Math.cos(a) * r, py = y + Math.sin(a) * r * 0.72;
+        var s = 2.2 + rnd() * 4.6;
+        c.fillStyle = pal.leaf[(rnd() * pal.leaf.length) | 0];
+        c.globalAlpha = 0.55 + rnd() * 0.45;
+        c.beginPath(); c.arc(px, py, s, 0, Math.PI * 2); c.fill();
+        if (pal.snowcap && rnd() < 0.3) {
+          c.fillStyle = 'rgba(240,246,255,0.85)';
+          c.beginPath(); c.arc(px, py - s * 0.55, s * 0.62, Math.PI, Math.PI * 2); c.fill();
+        }
+      }
+      c.globalAlpha = 1;
+      if (pal.ornaments && rnd() < 0.5) {
+        var cols = ['#d94f4f', '#e8b54b', '#f3e2b3', '#c23b4e'];
+        for (var j = 0; j < 3; j++) {
+          var ox = x + (rnd() - 0.5) * spread * 1.6, oy = y + rnd() * spread * 0.9;
+          c.fillStyle = cols[(rnd() * cols.length) | 0];
+          c.beginPath(); c.arc(ox, oy, 2.6 + rnd() * 2.2, 0, Math.PI * 2); c.fill();
+          c.fillStyle = 'rgba(255,255,255,0.75)';
+          c.beginPath(); c.arc(ox - 1, oy - 1, 0.9, 0, Math.PI * 2); c.fill();
+        }
+      }
+      if ((pal.lights || pal.ornaments) && rnd() < 0.8) {
+        for (var k = 0; k < 5; k++) {
+          var lx = x + (rnd() - 0.5) * spread * 2, ly = y + (rnd() - 0.5) * spread;
+          var g = c.createRadialGradient(lx, ly, 0, lx, ly, 7);
+          g.addColorStop(0, 'rgba(255,224,150,0.95)');
+          g.addColorStop(1, 'rgba(255,224,150,0)');
+          c.fillStyle = g; c.beginPath(); c.arc(lx, ly, 7, 0, Math.PI * 2); c.fill();
+        }
+      }
+      if (pal.lanterns && rnd() < 0.34) {
+        var nx = x + (rnd() - 0.5) * spread, ny = y + 16 + rnd() * 22;
+        c.strokeStyle = 'rgba(232,181,75,0.8)'; c.lineWidth = 1;
+        c.beginPath(); c.moveTo(nx, y); c.lineTo(nx, ny - 9); c.stroke();
+        var lg = c.createRadialGradient(nx, ny, 1, nx, ny, 13);
+        lg.addColorStop(0, 'rgba(255,120,90,0.95)');
+        lg.addColorStop(0.55, 'rgba(217,60,50,0.92)');
+        lg.addColorStop(1, 'rgba(217,60,50,0)');
+        c.fillStyle = lg;
+        c.beginPath(); c.ellipse(nx, ny, 9, 11, 0, 0, Math.PI * 2); c.fill();
+        c.fillStyle = '#e8b54b'; c.fillRect(nx - 3, ny - 12, 6, 3); c.fillRect(nx - 3, ny + 9, 6, 3);
+      }
+    }
+    // Dense band along the top edge, tapering downward.
+    for (var bx = -20; bx < W + 20; bx += 26) {
+      cluster(bx + rnd() * 18, -6 + rnd() * depth * 0.34, 3);
+      if (rnd() < 0.75) cluster(bx + rnd() * 22, depth * (0.3 + rnd() * 0.3), 2);
+      if (rnd() < 0.4) cluster(bx + rnd() * 22, depth * (0.62 + rnd() * 0.42), 1);
+    }
+    var roots = Math.max(5, Math.round(W / 220));
+    for (var i = 0; i < roots; i++) {
+      var x = (i + 0.15 + rnd() * 0.7) * (W / roots);
+      branch(x, -30, Math.PI / 2 + (rnd() - 0.5) * 0.5, depth * (0.34 + rnd() * 0.14), 7 + rnd() * 5, 6);
+    }
+    // Stars.
+    seed = 777;
+    for (var s2 = 0; s2 < 130; s2++) {
+      var sx = rnd() * W, sy = Math.pow(rnd(), 1.4) * H;
+      c.fillStyle = 'rgba(255,255,255,' + (0.25 + rnd() * 0.65).toFixed(2) + ')';
+      c.beginPath(); c.arc(sx, sy, rnd() < 0.12 ? 1.6 : 0.9, 0, Math.PI * 2); c.fill();
+    }
+  }
+
+  function makeParticles() {
+    var base = pal.particle === 'firefly' ? 42 : 80;
+    var count = Math.round(base * Math.min(1.25, W / 1280) * (W < 640 ? 0.5 : 1));
+    particles = [];
+    for (var i = 0; i < count; i++) {
+      particles.push({
+        x: Math.random() * W, y: Math.random() * H,
+        r: 1 + Math.random() * 2.6, vy: 0.25 + Math.random() * 0.75,
+        ph: Math.random() * Math.PI * 2, sw: 0.4 + Math.random() * 1.1,
+        rot: Math.random() * Math.PI * 2, vr: (Math.random() - 0.5) * 0.03
+      });
+    }
+  }
+
+  function frame(now) {
+    if (!running) return;
+    var t = (now - t0) / 1000;
+    var grad = ctx.createLinearGradient(0, 0, 0, H);
+    grad.addColorStop(0, pal.sky[0]); grad.addColorStop(0.55, pal.sky[1]); grad.addColorStop(1, pal.sky[2]);
+    ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
+    if (pal.sunrise) {
+      var sg = ctx.createRadialGradient(W / 2, H * 1.08, 10, W / 2, H * 1.08, H * 0.85);
+      sg.addColorStop(0, 'rgba(255,190,110,0.85)');
+      sg.addColorStop(0.4, 'rgba(240,130,90,0.35)');
+      sg.addColorStop(1, 'rgba(240,130,90,0)');
+      ctx.fillStyle = sg; ctx.fillRect(0, 0, W, H);
+    }
+    // Quiet zone behind the text.
+    var qg = ctx.createRadialGradient(W / 2, H * 0.54, 40, W / 2, H * 0.54, Math.max(W, H) * 0.42);
+    qg.addColorStop(0, 'rgba(4,8,20,0.55)'); qg.addColorStop(1, 'rgba(4,8,20,0)');
+    ctx.fillStyle = qg; ctx.fillRect(0, 0, W, H);
+    if (canopy) ctx.drawImage(canopy, 0, 0, W, H);
+
+    for (var i = 0; i < particles.length; i++) {
+      var p = particles[i];
+      if (!reduced) {
+        if (pal.particle === 'firefly') {
+          p.x += Math.sin(t * 0.7 + p.ph) * 0.35;
+          p.y += Math.cos(t * 0.5 + p.ph * 1.7) * 0.28;
+        } else if (pal.particle === 'spark') {
+          p.y -= p.vy * 0.8; p.x += Math.sin(t + p.ph) * 0.3;
+          if (p.y < -6) { p.y = H + 6; p.x = Math.random() * W; }
+        } else {
+          p.y += p.vy * (pal.particle === 'snow' ? 1 : 0.8);
+          p.x += Math.sin(t * p.sw + p.ph) * 0.55;
+          p.rot += p.vr;
+          if (p.y > H + 8) { p.y = -8; p.x = Math.random() * W; }
+        }
+        if (p.x < -8) p.x = W + 8; if (p.x > W + 8) p.x = -8;
+      }
+      var tw = pal.particle === 'firefly' || pal.particle === 'spark'
+        ? 0.35 + 0.65 * Math.abs(Math.sin(t * 1.4 + p.ph)) : 0.85;
+      ctx.fillStyle = 'rgba(' + pal.pcolor + ',' + (0.75 * tw).toFixed(2) + ')';
+      if (pal.particle === 'petal' || pal.particle === 'leaf') {
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+        ctx.beginPath(); ctx.ellipse(0, 0, p.r * 1.7, p.r, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      } else {
+        if (pal.particle === 'firefly') {
+          var fg = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, 8);
+          fg.addColorStop(0, 'rgba(' + pal.pcolor + ',' + (0.8 * tw).toFixed(2) + ')');
+          fg.addColorStop(1, 'rgba(' + pal.pcolor + ',0)');
+          ctx.fillStyle = fg; ctx.beginPath(); ctx.arc(p.x, p.y, 8, 0, Math.PI * 2); ctx.fill();
+        } else {
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 0.8, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+    }
+    if (!reduced) raf = requestAnimationFrame(frame);
+  }
+
+  function resize() {
+    DPR = Math.min(2, window.devicePixelRatio || 1);
+    W = section.clientWidth; H = section.clientHeight;
+    canvas.width = W * DPR; canvas.height = H * DPR;
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    drawCanopy(); makeParticles();
+    if (reduced) { running = true; t0 = performance.now(); frame(t0); running = false; }
+  }
+
+  function setRunning(on) {
+    if (reduced) return;
+    if (on && !running) { running = true; t0 = performance.now() - (t0 ? performance.now() - t0 : 0); raf = requestAnimationFrame(frame); }
+    if (!on && running) { running = false; cancelAnimationFrame(raf); }
+  }
+
+  resize();
+  var resizeTimer;
+  window.addEventListener('resize', function () { clearTimeout(resizeTimer); resizeTimer = setTimeout(resize, 180); });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      setRunning(entries[0].isIntersecting && !document.hidden);
+    }, { threshold: 0.02 }).observe(section);
+  } else setRunning(true);
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) setRunning(false);
+    else if (section.getBoundingClientRect().bottom > 0) setRunning(true);
+  });
+
+  // Gentle parallax + fade into the page background over the last 40%.
+  var fade = section.querySelector('.season-fade');
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(function () {
+      ticking = false;
+      var rect = section.getBoundingClientRect();
+      var p = Math.min(1, Math.max(0, -rect.top / Math.max(1, rect.height)));
+      if (!reduced) canvas.style.transform = 'translateY(' + (p * rect.height * 0.22).toFixed(1) + 'px)';
+      if (fade) fade.style.opacity = Math.min(1, Math.max(0, (p - 0.6) / 0.4)).toFixed(3);
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
