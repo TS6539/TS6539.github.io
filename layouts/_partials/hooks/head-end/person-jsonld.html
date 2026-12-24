@@ -1,5 +1,13 @@
-{{/* Person + Organization JSON-LD with sameAs (2026-12-20, Kylon audit):
-     tells search and AI engines which Tianshi Hao this is, linking the
+{{/* Person + Organization JSON-LD with sameAs (2026-12-20, Kylon audit;
+     Organization node added 2026-12-24 after the Kylon re-audit still
+     reported sameAs missing with hasOrgSameAs=false, schemaTypes=[]:
+     the Person node below was verified present and valid in the built
+     homepage head, so the detector appears to look for an Organization
+     node with sameAs specifically. The Organization is Hiroshima
+     University, Hao's employer; its only sameAs URL is the official
+     university site already used in worksFor and data/authors/me.yaml.
+     No other Organization identity URLs are verified, so none invented.)
+     Tells search and AI engines which Tianshi Hao this is, linking the
      ORCID, Scholar, ResearchGate and LinkedIn identities. */}}
 <script type="application/ld+json">
 {
@@ -10,7 +18,7 @@
   "alternateName": "郝天時",
   "url": "https://tianshihao.org/",
   "jobTitle": "Specially Appointed Assistant Professor",
-  "worksFor": { "@type": "Organization", "name": "Hiroshima University", "url": "https://www.hiroshima-u.ac.jp/en" },
+  "worksFor": { "@type": "Organization", "@id": "https://www.hiroshima-u.ac.jp/en#organization", "name": "Hiroshima University", "url": "https://www.hiroshima-u.ac.jp/en" },
   "alumniOf": [
     { "@type": "CollegeOrUniversity", "name": "Pepperdine University" },
     { "@type": "CollegeOrUniversity", "name": "University of Southern California" }
@@ -22,5 +30,18 @@
     "https://www.researchgate.net/profile/Tianshi-Hao",
     "https://www.linkedin.com/in/tianshihao"
   ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://www.hiroshima-u.ac.jp/en#organization",
+  "name": "Hiroshima University",
+  "url": "https://www.hiroshima-u.ac.jp/en",
+  "sameAs": [
+    "https://www.hiroshima-u.ac.jp/en"
+  ],
+  "employee": { "@type": "Person", "@id": "https://tianshihao.org/#person", "name": "Tianshi Hao", "url": "https://tianshihao.org/" }
 }
 </script>

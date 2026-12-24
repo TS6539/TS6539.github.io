@@ -161,8 +161,11 @@
         {{/* Search Results */}}
         <div x-show="query && results.length > 0" class="divide-y divide-gray-200 dark:divide-gray-800">
           <template x-for="(result, index) in results" :key="result.id">
+            {{/* x-bind:href (not :href): crawlers read :href="result.url" as a
+                 literal relative link and report /result.url 404s (Kylon
+                 2026-12-19/24). Long form is identical in Alpine. */}}
             <a
-              :href="result.url"
+              x-bind:href="result.url"
               @mouseenter="selectedIndex = index"
               @click="$store.search.open = false"
               :class="selectedIndex === index ? 'bg-primary-50 dark:bg-primary-900/20 border-l-2 border-primary-600' : ''"
