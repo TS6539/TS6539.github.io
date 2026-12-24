@@ -2940,11 +2940,15 @@ function j17HnlArm(c,ax,ay,bx,by,cx,cy,shade){
 }
 
 function j17HnlWoman(c,x,y,depth,dist,stand,lei){
- var k=448/315*depth,f=Math.floor(s1Wrap(dist/228,1)*24);
+ var k=448/315*depth,f=(Math.floor(s1Wrap(dist/318,1)*8)*3)%24;
  j17HnlShadow(c,x-11*k,y+1,48*k,10*k,.62);
  c.save();c.translate(x,y);c.scale(k,k);
  if(stand)c.drawImage(J17HNL['woman-stand.png'],-137,-332,352,344);
- else c.drawImage(J17HNL['woman-walk.webp'],(f%8)*352,Math.floor(f/8)*344,352,344,-137,-332,352,344);
+ else{
+   // Whole non-blended keyframe and a measured bottom contact.
+   var feet=[334,336,335,335,335,336,334,335][f/3];
+   c.drawImage(J17HNL['woman-walk.webp'],(f%8)*352,Math.floor(f/8)*344,352,344,-137,-feet,352,344);
+ }
  if(lei)j17HnlFlowers(c,-14,-246,20,27,-.44,true,.70);
  c.restore();
 }
@@ -2970,11 +2974,12 @@ function j18HnlTurnPaint(c,x,y,h){
  c.restore();
 }
 function j17HnlWide(c,p,t){
- var pt=j8PlaybackAt(J8ClockSource),k=H/1320,cam=1600+85*sst(416.65,424.65,t),x=VW*.50-cam*k,y=0,foot=1010;
+ var pt=j8PlaybackAt(J8ClockSource),close=1-sst(613.22,615.75,pt);
+ var k=H/1320*(1+.44*close),cam=1600+85*sst(416.65,424.65,t)+48*close,x=VW*.50-cam*k,y=-H*.16*close,foot=1010;
  c.save();c.translate(x,y);c.scale(k,k);c.imageSmoothingQuality='high';
- c.drawImage(J16HNL['terminal-wide.webp'],0,0,3200,1320);
+ c.save();c.filter='brightness('+(1-.13*close)+') saturate('+(1-.24*close)+')';c.drawImage(J16HNL['terminal-wide.webp'],0,0,3200,1320);c.restore();
  var car=S5Cars.mustang.im,cw=1080,ch=cw*331/950;
- j17HnlShadow(c,815,890,455,23,.39);c.save();c.translate(550+cw,0);c.scale(-1,1);c.drawImage(car,275,890-ch*310/331,cw,ch);c.restore();
+ j17HnlShadow(c,1215,890,455,23,.39);c.save();c.translate(950+cw,0);c.scale(-1,1);c.filter='brightness(.62) saturate(.55) sepia(.075)';c.drawImage(car,275,890-ch*310/331,cw,ch);c.restore();
  // Independent background traveller, preserve the existing scene scale.
  var farD=Math.max(0,t-419.15)*145,farX=3350-farD;
  if(farX<3250&&ok(J14WalkArt.woman)){
@@ -2984,8 +2989,8 @@ function j17HnlWide(c,p,t){
  }
  var mx=1190,wx=1345,arr=615.75,lift=615.83,placed=618.05,turn=618.70,leave=619.53;
  // Continuous initial velocity, gentle deceleration into the greeting.
- var u=clamp((pt-612.05)/(arr-612.05),0,1),v=1-(1-u)*(1-u),d=1175*v,dep=.82+.18*v;
- var walkX=2520-d,walkY=foot-64*(1-v),waitX=mx-30*(1-sst(614.1,arr,pt));
+ var u=clamp((pt-612.95)/(arr-612.95),0,1),v=1-(1-u)*(1-u),d=990*v,dep=1;
+ var walkX=2335-d,walkY=foot,waitX=mx-30*(1-sst(614.1,arr,pt));
  var heading=sst(turn,leave,pt),dm=590*sst(leave,622.72,pt),dw=560*sst(619.48,622.72,pt);
  // The rolling object retains one world-space anchor throughout; its
  // handle follows her right hand as the case is stood up and rolled again.
@@ -3055,9 +3060,18 @@ function j12VigWarp(c,im,x,y,k,box,amount,t){
   }
 }
 function panoVig(c,p,t){
-  if(p.id==='hnl1'&&j8PlaybackAt(J8ClockSource)<615.40&&ok(p.im)&&String(p.im.src||'').includes('journey-v21')){
-    var im=p.im,kk=VW/im.naturalWidth,srcH=H/kk,sy=clamp(130+(t-p.t0)*.85,0,im.naturalHeight-srcH);
-    c.drawImage(im,0,sy,im.naturalWidth,srcH,0,0,VW,H);PANOOFF=0;return;
+  if(p.id==='hnl1'&&j8PlaybackAt(J8ClockSource)<613.22&&ok(p.im)&&String(p.im.src||'').includes('journey-v21')){
+    // Short photographic establishing shot; continuous original-pixel motion,
+    // then the live greeting in the same location, not a three-second freeze.
+    var im=p.im,pt=j8PlaybackAt(J8ClockSource),u=sst(612.05,613.22,pt);
+    var kk=(VW/im.naturalWidth)*(1.055-.055*u),srcW=VW/kk,srcH=H/kk;
+    var sx=(im.naturalWidth-srcW)*(.35+.20*u),sy=clamp(130+12*(1-u),0,im.naturalHeight-srcH);
+    c.drawImage(im,sx,sy,srcW,srcH,0,0,VW,H);
+    var wx=-sx*kk,wy=-sy*kk;
+    j12VigWarp(c,im,wx,wy,kk,[944,380,1035,475],2.2*Math.sin((pt-612)*4.8),t);
+    j12VigWarp(c,im,wx,wy,kk,[386,426,437,528],1.8*Math.sin((pt-612)*5.1+.4),t);
+    j12VigWarp(c,im,wx,wy,kk,[520,348,627,466],2.1*Math.sin((pt-612)*3.9+1),t);
+    PANOOFF=0;return;
   }
   if((p.id==='hnl1'||p.id==='hnl2')&&Object.values(J16HNL).every(ok)&&Object.values(J17HNL).every(ok)&&Object.values(J18HnlTurn).every(ok)&&ok(J12GreetingWalk)&&ok(S5Cars.mustang.im)&&ok(J14WalkArt.man)){j17HnlWide(c,p,t);return;}
   var im=p.im,iw=im.naturalWidth,ih=im.naturalHeight,k=Math.max(H/ih,VW/iw)*1.02,dw=iw*k,dh=ih*k;
@@ -3645,7 +3659,7 @@ L13.b=PANOIMG[S1Line];
 delete S1Asset['line_train'];
 
 var S1StreetActors=[
-  {id:'Jianbing vendor',key:'jianbing',plate:S1Fuxue,at:5.2,x:1785,y:352,seq:[0,1,2,3,4,5,5,0],period:.34,phase:1},
+  {id:'Jianbing vendor',key:'jianbing',plate:S1Fuxue,at:5.2,x:1850,y:342,seq:[0,1,2,3,4,5,5,0],period:.34,phase:1},
   {id:'Baozi steamer stall',key:'baozi',plate:S1Hutong,at:11.2,x:520,y:335,seq:[0,1,2,3,4,4,5,0],period:.40,phase:2},
   {id:'Bicycle repairman',key:'repair',plate:S1Hutong,at:11.2,x:255,y:337,seq:[0,1,2,3,4,5,4,1],period:.31,phase:0},
   {id:'Milk delivery man',key:'milk',plate:S1Hutong,at:11.2,x:120,y:338,v:-24,stride:46,seq:[0,1,2,3],phase:.22},
@@ -3657,7 +3671,7 @@ var S1StreetActors=[
   {id:'Xiangqi players and folding table',key:'xiangqi',plate:S1Middle,at:15,x:860,y:361,seq:[0,1,2,3,2,1],period:.52,phase:1},
   {id:'Malatang cart',key:'malatang',plate:S1Middle,at:20,x:1925,y:367,seq:[0,1,2,3,4,5,4,2],period:.50,phase:2},
   {id:'Keypad-phone classmates',key:'classmate',plate:S1Middle,at:19,x:1111,y:361,seq:[0,1,2,3,4,5,4,2],period:.45,phase:0},
-  {id:'Donkey-roll vendor',key:'donkey',plate:S1Cross,at:42,x:2118,y:function(){return 365.5},seq:[0,1,2,3,4,5,5,0],period:.49,phase:1},
+  {id:'Donkey-roll vendor',key:'donkey',plate:S1Cross,at:42,x:2478,y:function(){return 365.5},seq:[0,1,2,3,4,5,5,0],period:.49,phase:1},
   {id:'Cyclist wave group',key:'wave',plate:S1Cross,at:37,x:1770,y:function(px){return s1CrossRoad(px)-8},v:74,stride:103,seq:[0,1,2,3,4,5,6,7],phase:.225},
   {id:'Articulated trolleybus',key:'trolley',plate:S1Cross,at:38,x:1780,y:function(){return 390},v:-108,seq:[0,1,2],period:.36,phase:0}
 ];
@@ -3798,7 +3812,7 @@ function s1Pupils(c,t){
   for(var i=0;i<3;i++){
     var elapsed=t-(24.7+i*3.3+(i===2?.8:0)),dir=i===0?-1:1;
     if(elapsed<0)continue;
-    var spread=i===1&&plate===S1Cross?-32*sst(0,2,elapsed):0;
+    var spread=i===1&&plate===S1Cross?16*sst(0,2,elapsed):0;
     var speed=24+(i%4)*3.7;
     var dist=14+elapsed*speed+spread;
     var sx=gate+dir*dist;
@@ -3974,7 +3988,8 @@ function s2Sheet(c,actor){
       c.closePath();
       c.clip();
     }
-    if(ink>.05)c.filter='brightness('+(1-.41*ink).toFixed(2)+') saturate('+(1-.24*ink).toFixed(2)+')';
+    if(actor.sheet==='s2bBicycle')c.filter='contrast(1.15) saturate(1.04) brightness(.90)';
+    else if(ink>.05)c.filter='brightness('+(1-.41*ink).toFixed(2)+') saturate('+(1-.24*ink).toFixed(2)+')';
     c.imageSmoothingQuality='high';
     var srcH=Math.min(sheet.im.naturalHeight,frame[3]+12);
     c.drawImage(sheet.im,left,0,width,srcH,left,0,width,srcH);
@@ -4093,7 +4108,7 @@ function actionHeight(y,band,metres){
 }
 // The registered height is crown to tire contact. At this scale the
 // seated figure itself measures about 85 px, with the shoes moving on the pedals.
-var AdultCycleHeight=70, SchoolCycleHeight=67;
+var AdultCycleHeight=76, SchoolCycleHeight=76;
 function cycleHeightAt(c,y,band,height){
   var m=c.getTransform(),scale=Math.abs(m.d)/S;
   var contact=(m.d*y+m.f)/S-CURYO;
@@ -4113,6 +4128,11 @@ function actionCyclist(c,x,y,distance,height){
   c.scale(k,k);
   c.translate(-f[4],-f[5]);
   c.imageSmoothingQuality='high';
+  if(CURSEG==='bjA'){
+    c.save();c.strokeStyle='rgba(56,57,48,.83)';c.lineWidth=5.2;
+    for(var wheel23 of [[75,345],[291,345]]){c.beginPath();c.ellipse(wheel23[0],wheel23[1],71.0,72.2,0,0,TAU);c.stroke();}
+    c.restore();
+  }
   if(ok(spokes.im)){
     art.hubs.forEach(function(hub){
       var r=62;
@@ -4132,26 +4152,27 @@ function s1IronHoop(c,t){
   var beg=5.05,end=11.04;if(t<beg||t>end)return;
   var a=panoOff(PANOACTIVE,beg)+VW+96,b=panoOff(PANOACTIVE,end)-96;
   var frac=clamp((t-beg)/(end-beg),0,1),px=lerp(a,b,frac),dist=Math.abs(px-a);
-  var hx=s1X(px),ground=s1Y(346.4),art=ActionArt.hoop;
+  var hx=s1X(px),ground=s1Y(386.0),art=ActionArt.hoop;
   if(!s1Onscreen(hx,110))return;
   var pose=s1Wrap(Math.floor(dist/62*art.frames.length),art.frames.length);
   var paint=function(){c.save();c.globalAlpha=1;c.fillStyle='rgba(44,35,39,.34)';
     ell(c,hx,ground+.35,13/ACTSC,1.5/ACTSC);c.fill();
-    c.filter='contrast(1.18) saturate(1.08) brightness(.92)';
-    actionPose(c,art,pose,hx,ground,46.2/ACTSC,-1);c.restore();};
+    c.filter='contrast(1.27) saturate(1.12) brightness(.82)';
+    actionPose(c,art,pose,hx,ground,50/ACTSC,-1);c.restore();};
   if(!j4Register(c,hx,ground,paint,'One hoop runner on Fuxue sidewalk'))paint();
 }
 
 function tennisPoseAt(rally,turn){
   // The original ball changes direction at each end of the sine wave.
   var sinceTurn=s1Wrap(rally-turn,TAU)/TAU;
-  if(sinceTurn<.045||sinceTurn>=.94)return 2; // Forehand across contact.
-  if(sinceTurn<.17)return 3;                 // Follow-through.
-  if(sinceTurn>=.79)return 1;                 // Backswing into the return.
-  return sinceTurn<.48?5:0;                  // Recover and ready.
+  if(sinceTurn<.065||sinceTurn>=.95)return 2; // Forehand at contact.
+  if(sinceTurn<.19)return 3;                  // Follow-through.
+  if(sinceTurn<.34)return 4;                  // Recover.
+  if(sinceTurn>=.76)return 1;                 // Backswing.
+  return sinceTurn<.55?5:0;                   // Alternate complete ready poses.
 }
 function s2TableTennis(c,t,pp){
-  var rally=t*7,art=ActionArt.tennis,partner=ActionArt.tennisPartner;
+  var rally=t*5.25+.22*Math.sin(t*1.1),art=ActionArt.tennis,partner=ActionArt.tennisPartner;
   var table=ActionArt.table.im,ground=360,playerHeight=60.2;
   var sc=.90; // fixed scale calibrated to the same sidewalk as the recruits
   var tableHeight=31.4,halfWidth=48.5,stance=66;
@@ -4159,8 +4180,14 @@ function s2TableTennis(c,t,pp){
   if(ok(table)&&ok(art.im)&&ok(partner.im)){
     c.save();c.imageSmoothingQuality='high';
     c.drawImage(table,pp-halfWidth,ground-tableHeight,halfWidth*2,tableHeight);
-    actionPose(c,art,tennisPoseAt(rally,Math.PI*1.5),pp-stance,ground,playerHeight,1);
-    actionPose(c,partner,tennisPoseAt(rally,Math.PI*.5),pp+stance,ground,playerHeight*.93,-1);
+    function rallyPlayer(a,turn,x,h,dir){
+      var u=s1Wrap(rally-turn,TAU)/TAU,shift=dir*(1.4*Math.sin(u*TAU)+2.0*Math.sin(2*u*TAU));
+      var lean=dir*(.023*Math.sin(u*TAU)-.027*Math.cos(2*u*TAU));
+      c.save();c.translate(x+shift,ground);c.fillStyle='rgba(48,43,39,.27)';ell(c,0,.45,10,1.4);c.fill();
+      c.rotate(lean);actionPose(c,a,tennisPoseAt(rally,turn),0,0,h,dir);c.restore();
+    }
+    rallyPlayer(art,Math.PI*1.5,pp-stance,playerHeight,1);
+    rallyPlayer(partner,Math.PI*.5,pp+stance,playerHeight*.93,-1);
     c.restore();
   }
   c.fillStyle='#f4f2ec';
@@ -4186,9 +4213,10 @@ function s2bMarch(c){
 }
 function s2bBicycle(c){
   if(!FST||FST.f<21||FST.f>=49||s1Plate()!==S1Middle)return;
-  var distance=(FST.f-21)*181;
-  var frame=s1Wrap(Math.floor(distance/121*8),8);
-  s2Sheet(c,{name:'Bicycle riders and bicycle',sheet:'s2bBicycle',x:s1X(820+distance),ground:384,dir:1,frame:frame});
+  var distance=(FST.f-21)*188;
+  var frame=s1Wrap(Math.floor(distance/121*8),8),x=s1X(820+distance),y=s1Y(388);
+  c.save();c.translate(x,y);c.scale(1.12,1.12);c.translate(-x,-y);
+  s2Sheet(c,{name:'Bicycle riders and bicycle',sheet:'s2bBicycle',x:x,ground:388,dir:1,frame:frame});c.restore();
 }
 
 var S2bExamPlate={band:328},S2bExamLayer=null;
@@ -4471,10 +4499,11 @@ var VT=[
  // Keep the VT slot stable: the later A20Remove table addresses original indices.
  {t0:4.6,t1:11.6,s:'bjA',d:function(){}},
  {t0:28,t1:47.1,s:'bjA',D:0,d:journeyBeijingTraffic},
- {t0:24.7,t1:49.1,s:'bjA',d:function(c,t,x){var BIKE_V=44,ride=BIKE_V*(t-24.7),depart=sst(24.7,27,t),bx=SX(17,x+108,t)+ride,sxw=VW*TX+(bx-VW*TX)*ACTSC,wx=VW*TX+(X(28)-X(t))*10,by=sxw>wx||t>=28?358.9:lerp(349,366.8,sst(24.7,26.4,t));var NB=s1Plate()===S1Cross?null:n25bike(c,t,x,bx,ride);if(NB&&NB.al<=0)return;var GIN=t<25.35;if(NB){bx=NB.x;ride=NB.r;by=NB.y;c.save();if(NB.clip){c.beginPath();c.rect(NB.clip[0],-50,NB.clip[1]-NB.clip[0],H+100);c.clip()}c.globalAlpha*=NB.al}if(GIN){c.save();c.beginPath();c.rect(SX(17,x+61.5,t),0,SX(17,x+156.3,t)-SX(17,x+61.5,t),H);c.clip();c.globalAlpha*=sst(24.7,25.05,t)}if(!NB&&!GIN&&t<28)by=lerp(by,s1Y(385),sst(25.35,28,t));
+ {t0:28,t1:49.1,s:'bjA',d:function(c,t,x){var BIKE_V=44,ride=BIKE_V*(t-24.7),depart=sst(24.7,27,t),bx=SX(17,x+108,t)+ride,sxw=VW*TX+(bx-VW*TX)*ACTSC,wx=VW*TX+(X(28)-X(t))*10,by=sxw>wx||t>=28?358.9:lerp(349,366.8,sst(24.7,26.4,t));var NB=s1Plate()===S1Cross?null:n25bike(c,t,x,bx,ride);if(NB&&NB.al<=0)return;var GIN=t<25.35;if(NB){bx=NB.x;ride=NB.r;by=NB.y;c.save();if(NB.clip){c.beginPath();c.rect(NB.clip[0],-50,NB.clip[1]-NB.clip[0],H+100);c.clip()}c.globalAlpha*=NB.al}if(GIN){c.save();c.beginPath();c.rect(SX(17,x+61.5,t),0,SX(17,x+156.3,t)-SX(17,x+61.5,t),H);c.clip();c.globalAlpha*=sst(24.7,25.05,t)}if(!NB&&!GIN&&t<28)by=lerp(by,s1Y(385),sst(25.35,28,t));
     if(!NB&&!GIN&&t>=28){
       bx-=80*sst(26.8,28.25,t)+10.5*Math.max(0,t-28.25);
-      if(t>=36.55)return;
+      var q23=Math.max(0,t-30.65),lead=q23<2?18*q23*q23:72+72*(q23-2);bx+=lead;ride+=lead;
+      if(!s1Onscreen(bx,130))return;
       by=s1Y(383);
     }
     var roadBand=t<28?369:383;
@@ -4543,14 +4572,14 @@ var VT=[
    var night=sst(132.1,134.1,t)*(1-sst(137.6,139.6,t));
    c.save();c.translate(x+dx,y-(t>126.6&&t<130.4?CURYO:0));c.scale(s,s);c.rotate(a);jetGear(c,t);drawJet(c,0,0,0,night>.3?'#ffc878':'#3a4458');if(night>.02){c.globalCompositeOperation='source-atop';c.fillStyle='rgba(20,26,60,'+(.55*night)+')';c.fillRect(-120,-60,240,120);c.globalCompositeOperation='lighter';var bl=function(x0,y0,col,on){if(!on)return;var g=c.createRadialGradient(x0,y0,0,x0,y0,7);g.addColorStop(0,col);g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(x0-7,y0-7,14,14)};bl(6,-9,'rgba(255,60,50,'+night+')',(t%1.3)<.18);bl(-84,-30,'rgba(255,255,255,'+night+')',(t%1.1)<.08);bl(-22,14,'rgba(80,255,120,'+(.9*night)+')',1);c.globalCompositeOperation='source-over'}c.restore()}},
  /* pass 2: LAX arrivals. The jet has rolled out; a parked shuttle at the kerb, Hao comes out from behind it with his suitcase, hails a cab, gets in (D:0, v12 clock) */
- {t0:146.0,t1:159.75,s:'usc1',D:0,d:function(c,t,x){var bx=SX(148.4,VW*TX-178,t)-(VW*TX+60)*Math.pow(1-clamp((t-146.2)/2.2,0,1),2.4),hx0=bx+58,hs=VW*TX-60,xs=VW*TX+8,tx=null,ty=s1Y(356);
+ {t0:146.0,t1:159.75,s:'usc1',D:0,d:function(c,t,x){var bx=SX(148.4,VW*TX-178,t)-(VW*TX+60)*Math.pow(1-clamp((t-146.2)/2.2,0,1),2.4),hx0=-125,hs=VW*TX-60,xs=VW*TX+8,tx=null,ty=s1Y(356);
    if(t>=148.9&&t<152.6){var u=clamp((t-148.9)/1.90,0,1),e=1-Math.pow(1-u,2);tx=lerp(-240,xs,e)+(t>150.8?Math.sin(clamp((t-150.8)/.42,0,1)*Math.PI)*1.6:0)}
    if(t>=152.6){var w=t<153.6?28*(t-152.6)*(t-152.6):28+56*(t-153.6);tx=xs+w-(X(t)-X(152.6))}
    // The traveler crosses the near curb before the taxi reaches him. His
    // feet remain in front of the car while he approaches its rear passenger
    // door; the original painted roof never cuts him in half.
-   if(t>=148.5&&t<152.33){
-     var hx=t<148.7?hx0:t<150.5?lerp(hx0,hs,(t-148.7)/1.8):hs;
+   if(t>=146.0&&t<152.33){
+     var hx=t<150.5?lerp(hx0,hs,sst(146.30,150.5,t)):hs;
      var hy=s1Y(345+19*sst(148.72,149.2,t)),phase=t<148.7?null:(hx-hx0)/5.2,board=0;
      if(t>=150.5){
        var m0=c.getTransform(),ppm=fitK(c,xs,ty,1,355)*(Math.abs(m0.d)/S||1);
@@ -4575,11 +4604,11 @@ var VT=[
          }
          // The first part is bag movement; then weight transfers to lead
          // foot and the head bends forward while the rear foot follows.
-         j20USSeat(c,'tan',p,s1Y(364),sst(.16,.97,u),1,1,'none',{fullAperture:true});
+         j20USSeat(c,'tan',p,s1Y(364),sst(.14,.98,u),1,1,'none',{fullAperture:true});
        };
        if(!j4Register(c,p.x,s1Y(364)+.1,paint,'v19 taxi passenger'))paint();
      }else{
-       c.save();c.beginPath();c.rect(bx+71,0,VW+400,H+40);c.clip();
+       c.save(); // whole approaching silhouette, no former shuttle clip
        person(c,hx,hy,Object.assign({dir:1,ph:phase,prop:null,wave:t>149.4&&t<150.4?t*9:null},ME));
        if(ok(J18LaxCase)){
          var hh=21.35*1.7*fitK(c,hx,hy,21.35),im=J18LaxCase,bh=hh*.46,bw=bh*im.naturalWidth/im.naturalHeight;
@@ -4588,10 +4617,10 @@ var VT=[
        c.restore();
      }
    }
-   if(bx>-180&&bx<VW+180)a20Vehicle(c,'shuttle',bx,s1Y(345),1,Math.max(0,bx+80),347,A20Style[1]);
+   // V23: no malformed arrival shuttle; intact traveller enters from offscreen.
    if(tx!=null&&tx>-140&&tx<VW+140){
      var door=sst(150.72,151.08,t)*(1-sst(152.33,152.59,t));
-     a20Vehicle(c,'taxi',tx,ty,1,X(t)+tx*ACTSC,355,A20Style[2],{door:door,seated:t>=152.306?1:0,stowed:t>=152.035?1:0});
+     a20Vehicle(c,'taxi',tx,ty,1,X(t)+tx*ACTSC,355,A20Style[2],{door:door,seated:t>=152.306?1:0,stowed:t>=152.16?1:0});
    }}},
 
  {t0:GAR.te,t1:162.1,s:'usc2',d:function(c,t,x){var dx=SX(162.1,VW*TX,t);c.save();c.beginPath();c.rect(-200,0,dx-24+200,H);c.clip();him(c,t,s1Y(371),{prop:'cup',backpack:'#3a3a42'});c.restore()}},
@@ -4759,7 +4788,7 @@ var VT=[
 
 
 
- {t0:320.1,t1:331.6,s:'dc',D:0,d:function(c,t){var world=430+125*(t-320.1),x=PA(world),y=s1Y(387);if(!s1Onscreen(x,180))return;b20Shadow(c,x,y+2,65,3,.28);if(ok(PLATES.dc.im))drawPlate(c,'dc',x,y,plateRot('dc',t),{});else drawCar(c,'mustangGT',x,y,carRot('mustangGT',t),{});}},
+ {t0:320.1,t1:331.6,s:'dc',D:0,d:function(c,t){var world=430+125*(t-320.1),x=PA(world),y=s1Y(392);if(!s1Onscreen(x,180))return;b20Shadow(c,x,y+2,71,2.2,.33);if(ok(PLATES.dc.im))drawPlate(c,'dc',x,y,plateRot('dc',t),{});else drawCar(c,'mustangGT',x,y,carRot('mustangGT',t),{});}},
  {t0:318.7,t1:331.8,s:'vegas',d:function(c,t,x){drawCar(c,'accord',x,352,carRot('accord',t),{beam:1,pas:1,back:1})}},
  {t0:330.2,t1:346.6,s:'nyc',d:function(c,t,x){him(c,t,352,{coat:'#2a3040',backpack:'#2a2a30'})}},
  {t0:345.2,t1:357.6,s:function(t){return t<349.8?'hollywood':'pier'},d:function(c,t,x){if(t<349.8)drawCar(c,'mazda',x,352,carRot('mazda',t),{})}},
@@ -5001,7 +5030,54 @@ var TNOW=0;function renderE(t){
 }
 /* ---- pass 2 film layer. The engine clock runs underneath; FOPS insert full-frame vignettes (slide in behind an occluder,
    hold, slide out) and may resume the engine later than they paused it (R>T), which removes held engine time. ---- */
-var CARDFX={
+// v22: gentle seated motion in the existing single-passenger photo.
+ // A continuous, piecewise-linear row remap preserves four fixed exterior
+ // borders and leaves the carriage, seat and pole intact. Head and torso
+ // rock subtly at separate phase offsets, and the seated hips stay anchored.
+ var J22SubIdleBuffer=null;
+ var J23SubClean=new Image(),J23SubPassenger=new Image();
+ J23SubClean.src='assets/journey-v23/subway/clean.jpg';
+ J23SubPassenger.src='assets/journey-v23/subway/passenger-motion.webp';
+ PANOIMGS.push(J23SubClean,J23SubPassenger);
+ function j22SubPhotoIdle(im,R){
+   if(!ok(J23SubClean)||!ok(J23SubPassenger))return im;
+   var buf=J22SubIdleBuffer||(J22SubIdleBuffer=document.createElement('canvas'));
+   if(buf.width!==im.naturalWidth*2||buf.height!==im.naturalHeight*2){
+     buf.width=im.naturalWidth*2;buf.height=im.naturalHeight*2;
+   }
+   var g=buf.getContext('2d');g.setTransform(2,0,0,2,0,0);
+   g.globalCompositeOperation='copy';g.drawImage(J23SubClean,0,0);
+   g.globalCompositeOperation='source-over';g.imageSmoothingQuality='high';
+   g.save();
+   g.beginPath();g.roundRect(-18,98,31,98,10);
+   g.roundRect(90,98,307,99,15);g.roundRect(486,98,150,99,12);g.clip();
+   var span=154,dist=R*168+14*Math.sin(R*.91),phase=((dist%(2*span))+2*span)%(2*span),base=-phase;
+   // Reflect in texture-space, so adjacent repeated original motion-blur
+   // tiles meet at matching edges, with no hard repeated panel boundary.
+   for(var i=0;i<9;i++){var x=base+i*span;
+     if(i%2){g.save();g.translate(x+span,0);g.scale(-1,1);g.drawImage(im,103,99,154,96,0,98,span,99);g.restore();}
+     else g.drawImage(im,103,99,154,96,x,98,span,99);
+   }
+   // Moving tunnel lights affect only the glass. Passenger is restored on top.
+   g.globalCompositeOperation='screen';
+   for(var q=0;q<6;q++){
+     var lx=((q*191-R*243)%910+910)%910-130,ly=109+(q%3)*12,
+         glow=g.createLinearGradient(lx,0,lx+124,0);
+     glow.addColorStop(0,'rgba(255,197,115,0)');
+     glow.addColorStop(.68,'rgba(255,214,150,.15)');
+     glow.addColorStop(.86,'rgba(255,232,176,.24)');
+     glow.addColorStop(1,'rgba(255,232,176,0)');
+     g.fillStyle=glow;g.fillRect(lx,ly,124,2.4);
+   }
+   g.restore();
+   // The real gold pole passes in front of the window; retain original pixels.
+   g.drawImage(im,507.6,92,14.1,112,507.6,92,14.1,112);
+   var f=Math.min(303,Math.max(0,Math.floor(R*32+.5)));
+   g.drawImage(J23SubPassenger,(f%10)*200,Math.floor(f/10)*141,200,141,190,139,200,141);
+   return buf;
+ }
+ 
+ var CARDFX={
   // NYC is two sequential full-stage camera setups, never two panels.
   nyc:function(c,r,M,kk){
     var duration=24.6,cut=duration*.62,D=clamp(r,0,duration);
@@ -5050,19 +5126,8 @@ var CARDFX={
     if(String(im.src||'').includes('journey-v20/plates/')){
       var k20=Math.max((H+2)/im.naturalHeight,VW/im.naturalWidth),
           off20=(im.naturalWidth*k20-VW)/2, y20=(H-im.naturalHeight*k20)/2+Math.sin(R*7.3)*.44;
-      c.drawImage(im,-off20,y20,im.naturalWidth*k20,im.naturalHeight*k20);
-      // Moving tunnel light is clipped to the two actual photo windows;
-      // no old split panel, body warp, or cabin texture gets redrawn.
-      c.save();c.translate(-off20,y20);c.scale(k20,k20);
-      c.beginPath();c.roundRect(81,96,319,97,17);c.roundRect(489,96,143,97,13);c.clip();
-      c.globalCompositeOperation='screen';
-      for(var q=0;q<8;q++){
-        var lx=((q*193-R*470)%910+910)%910-130,ly=110+(q%3)*12,
-            g=c.createLinearGradient(lx,0,lx+124,0);
-        g.addColorStop(0,'rgba(255,197,115,0)');g.addColorStop(.86,'rgba(255,214,150,.11)');g.addColorStop(1,'rgba(255,232,176,.27)');
-        c.fillStyle=g;c.fillRect(lx,ly,124,1.5);
-      }
-      c.restore();return;
+      c.drawImage(j22SubPhotoIdle(im,R),-off20,y20,im.naturalWidth*k20,im.naturalHeight*k20);
+      return;
     }
     // Seat and windows are one stable plane. Modest motion belongs to the
     // tunnel lights and car suspension, not a full-frame crop or scale change.
@@ -5223,27 +5288,13 @@ var INSDRAW={
        x=1150+90*run,screen=400+315*(run/19.6),off=clamp(x-screen,0,left);
    insPlate(c,im,off);
    var old=CURSEG;CURSEG='v15 pier walk';
-   // Draw the actor to a transparent layer at the actual stage buffer
-   // resolution. Use exactly the same current transform as the plate.
-   // Subtract the foreground mask from that layer only, then composite.
-   // This leaves every unoccupied plate pixel untouched and never paints
-   // a rectangle of sky/rail gap over the person as a second image.
-   var a=J16PierActors;
-   if(a.width!==c.canvas.width||a.height!==c.canvas.height){a.width=c.canvas.width;a.height=c.canvas.height;}
-   var ac=a.getContext('2d');ac.setTransform(1,0,0,1,0,0);
-   ac.globalCompositeOperation='source-over';ac.globalAlpha=1;ac.clearRect(0,0,a.width,a.height);
-   ac.setTransform(c.getTransform());ac.imageSmoothingEnabled=c.imageSmoothingEnabled;ac.imageSmoothingQuality=c.imageSmoothingQuality;
-   try{b20Shadow(ac,x-off,282.35,12,1.5,.27);
-   // Preserve authentic side-profile walking: a small proportional widening
-   // of the gait silhouette avoids a thin lamp shaft swallowing the head/torso
-   // at the narrowest in-between poses. This is fixed across the entire route,
-   // never a timecode-dependent depth switch.
-   ac.save();ac.translate(x-off,282.35);
-   j9GaitAt(ac,'man',0,0,61,1,(x-1150)/(61*170/235)+.9375,'brightness(.98)');ac.restore();
-   }
-   finally{CURSEG=old;}
-   if(ok(J15PierRail)){ac.globalCompositeOperation='destination-out';ac.drawImage(J15PierRail,-off,0,im.naturalWidth*H/im.naturalHeight,H);ac.globalCompositeOperation='source-over';}
-   c.save();c.setTransform(1,0,0,1,0,0);c.drawImage(a,0,0);c.restore();
+   // v22: a single near-side walking lane, on the visible deck between
+   // its rail base and front edge. Both lamp poles and rails are behind
+   // the actor continuously; no destination-out cut through his knees.
+   try{
+     b20Shadow(c,x-off,289,12,1.4,.30);
+     j9GaitAt(c,'man',x-off,288,61,1,(x-1150)/(61*170/235)+.9375,'brightness(.98)');
+   }finally{CURSEG=old;}
  }};
 /* ===== Item 34: the former vignette cards rebuilt side-on, in the film's own paintings, at the film figure standard ===== */
 function bStage(c,k,off,fn){insPlate(c,k.im,off);c.save();c.translate(VW*TX,352);c.scale(STDSC,STDSC);c.translate(-VW*TX,-352);fn(function(P){return VW*TX+(P-off-VW*TX)/STDSC});c.restore()}
@@ -5285,13 +5336,13 @@ Object.assign(INSDRAW,{
      c.fillStyle='rgba(50,61,64,.78)';ell(c,cx0,cy,rx,ry);c.fill();
      c.beginPath();c.moveTo(cx0-rx*.6,cy+ry*.7);c.quadraticCurveTo(cx0-rx*1.7,cy+ry*.8,cx0-rx*1.7,cy+ry*2.3);c.lineTo(cx0+rx*1.7,cy+ry*2.3);c.quadraticCurveTo(cx0+rx,cy+ry,cx0+rx*.5,cy+ry*.7);c.closePath();c.fill();c.restore();
    }
-   windowHead(273,105,26,34,[[165,53],[380,56],[355,174],[150,169]],lt>=3.12);
-   windowHead(550,105,27,34,[[412,53],[657,54],[655,176],[413,173]],lt>=3.72&&rearOpen<.15);
-   windowHead(790,108,27,37,J14USWindow.sienna.poly,lt>=4.91&&frontOpen<.2);
+   windowHead(273,105,26,34,[[165,53],[380,56],[355,174],[150,169]],lt>=2.37);
+   windowHead(550,105,27,34,[[412,53],[657,54],[655,176],[413,173]],lt>=3.15&&rearOpen<.15);
+   windowHead(790,108,27,37,J14USWindow.sienna.poly,lt>=4.78);
    function aperture(poly,x0,y0,x1,y1){c.save();j14USPoints(c,poly);c.clip();j21LaxCabin(c,x0,y0,x1,y1,x0===680);c.restore();}
    var rear=[[405,52],[678,51],[685,420],[410,419],[357,235],[373,169]];
    if(rearOpen>.001){
-     aperture(rear,357,52,685,420);windowHead(550,105,27,34,rear,lt>=3.54);
+     aperture(rear,357,52,685,420);windowHead(550,105,27,34,rear,lt>=3.15);
      // Sliding panel follows the authentic side contour to rear of car.
      c.save();c.translate(-235*rearOpen,0);j14USPoints(c,rear);c.clip();c.filter=pickupTone;c.drawImage(im,0,0);c.restore();
    }
@@ -5304,7 +5355,7 @@ Object.assign(INSDRAW,{
    // Suitcase moves visibly from hand to sill and into the cabin in its
    // own opaque draw call; after boarding it is physically occluded by the
    // closing panel, never scaled or faded with the character.
-   var bagStart=3.09,bagLoaded=3.75,heroStop=frontCenter-13;
+   var bagStart=3.34,bagLoaded=4.00,heroStop=frontCenter-13;
    function j18LaxBag(x,bottom,rot,retract){
      c.save();c.translate(x,bottom);c.rotate(rot||0);
      var im=J18LaxCase;
@@ -5314,13 +5365,13 @@ Object.assign(INSDRAW,{
      else s4Item(c,'case',0,-8,.78);
      c.restore();
    }
-   function drawLaxBag(){if(lt>=bagStart&&lt<4.78&&frontOpen>.001){
+   function drawLaxBag(){if(lt>=bagStart&&lt<bagLoaded&&frontOpen>.001){
      var gL=cx-w/2+686*artK,gR=cx-w/2+(947-(947-686)*(1-.58*frontOpen))*artK;
      var floor=roof+386*artK,load=sst(bagStart,bagLoaded,lt);
      var bagX=lerp(heroStop+13,gL+6,sst(.36,.98,load)),bagY=lerp(356,floor-1,sst(0,.65,load));
      c.save();
-     if(load>.87){c.beginPath();c.rect(gL,roof+176*artK,Math.max(.001,gR-gL),floor-(roof+176*artK));c.clip();}
-     j18LaxBag(bagX,bagY,0,sst(.05,.40,load));c.restore();
+     // Complete suitcase remains visible until it is wholly inside.
+     j18LaxBag(bagX,bagY,0,0);c.restore();
    }}
    if(lt>=bagLoaded)drawLaxBag();
    // Each person walks around the rear bumper to the foreground of the
@@ -5335,9 +5386,16 @@ Object.assign(INSDRAW,{
      try{figDraw(c,x,y,{fig:fig,dir:dir,ph:ph,s:sc,noShadow:true,prop:name==='hero'?'suitcase':null});}finally{c.restore();WALKDK=oldDark;}
    }
 
+   // v22 Sienna-specific approach: lower the full-height torso by
+   // articulated hip/knee flex BEFORE lifting the first shoe to the sill.
+   // Then follow with the trailing shoe; no scale change, no roof overlap.
+   function siennaBoard(kind,p,ground,u){
+     if(u>=1)return;
+     j23BoardWhole(c,kind,p,ground,u,1,'brightness(.88) contrast(1.05)');
+   }
    function parentSit(name,x,ground,h,a,b,L,R,T,B){
      var u=clamp((lt-a)/(b-a),0,1),p={x:x,L:L,R:R,T:T,B:B,h:h};
-     j21MidBoard(c,name,p,ground,u,1,'brightness(.94)');
+     siennaBoard(name,p,ground,u);
    }
    function board(name,key,x0,y0,target,a,b,grade,h,d0){
      var u=clamp((lt-a)/(b-a),0,1),isFront=name==='hero';
@@ -5375,14 +5433,14 @@ Object.assign(INSDRAW,{
    }
    // Mother's route is first through the sliding door, father follows in
    // distinct path behind her. Both wait left of van, not behind its roof.
-   route('mother','woman',cx-109,cx-80,rearCenter,353,.85,1.50,2.30,2.30,2.95,'sepia(.12) saturate(.85)',47);
-   route('father','man',cx-84,cx-77,rearCenter,355,1.48,2.25,2.98,2.98,3.54,'brightness(.85) sepia(.12)',49);
-   var x0=cx-192,x1=cx-132;
+   route('mother','woman',cx-110,cx-86,rearCenter-3,355,.50,1.10,1.80,1.80,2.37,'sepia(.12) saturate(.85)',47);
+   route('father','man',cx-163,cx-115,rearCenter-3,355,1.15,2.05,2.65,2.65,3.15,'brightness(.85) sepia(.12)',49);
+   var x0=cx-246,x1=cx-226;
    if(lt<1.18){
      var hx=lerp(x0,x1,sst(-.4,1.18,lt)),d=hx-x0;
      personAt('hero','man',hx,side,d,1,'none',46,false);
    }else if(lt<bagStart){
-     route('hero','man',x1,cx-85,heroStop,356,1.18,2.05,bagStart,bagStart,bagStart,'none',46);
+     route('hero','man',x1,cx-126,heroStop,364,1.52,2.62,bagStart,bagStart,bagStart,'none',46);
    }else if(lt<bagLoaded){
      var bx=lerp(heroStop,frontCenter-3,sst(bagStart,bagLoaded,lt)),by=356,
        arm=sst(bagStart+.09,bagStart+.30,lt)*(1-sst(bagLoaded-.18,bagLoaded,lt)),
@@ -5392,7 +5450,7 @@ Object.assign(INSDRAW,{
    }else if(lt<4.78){
      var portal={x:frontCenter-3,L:cx-w/2+686*artK,R:cx-w/2+825*artK,
        T:roof+72*artK,B:roof+392*artK,h:46};
-     j18LaxRig(c,portal.x,356,0,0,(lt-bagLoaded)/(4.78-bagLoaded),portal,frontOpen);
+     siennaBoard('tan',portal,356,(lt-bagLoaded)/(4.78-bagLoaded));
    }
  })},
  b_bmw:function(c,k,lt){bStage(c,k,2350,function(P){var cx=P(2950);
@@ -5828,21 +5886,21 @@ function s3RailCar(c,t){
   contactFade.addColorStop(1,'rgba(53,32,31,0)');
   c.fillStyle=contactFade;ell(c,0,.06,4.08,.115);c.fill();c.restore();
   // Two tied-in steel trucks. The flange's outer tangent is at local y=0.
-  fr(c,-4.04,-.61,8.08,.29,'#3c2b27');
+  fr(c,-4.04,-.89,8.08,.21,'#3c2b27');
   [-2.68,2.68].forEach(function(wx){
     c.fillStyle='rgba(44,30,30,.73)';ell(c,wx,.025,.54,.092);c.fill();
-    rrect(c,wx-.54,-.59,1.08,.35,.08);c.fillStyle='#493a35';c.fill();
+    rrect(c,wx-.54,-.77,1.08,.24,.08);c.fillStyle='#493a35';c.fill();
     wheelS(c,wx,-radius,radius,q.travel/(pxm*radius),'steel');
   });
-  rrect(c,-4.06,-2.78,8.12,2.30,.16);c.fillStyle='#913e33';c.fill();
-  var wash=c.createLinearGradient(0,-2.8,0,-.5);
+  rrect(c,-4.06,-2.78,8.12,1.96,.16);c.fillStyle='#913e33';c.fill();
+  var wash=c.createLinearGradient(0,-2.8,0,-.82);
   wash.addColorStop(0,'#4d3d35');wash.addColorStop(.59,'#9c5340');wash.addColorStop(1,'#803829');
   c.fillStyle=wash;c.fill();
   c.save();c.clip();
-  dabs(c,R,-4.11,-2.82,8.22,2.36,140,['#c78552','#623336','#e2b674'],.04,.19,.08,.26,.46);
+  dabs(c,R,-4.11,-2.82,8.22,2.00,140,['#c78552','#623336','#e2b674'],.04,.19,.08,.26,.46);
   c.restore();
   fr(c,-4.02,-1.47,8.04,.11,'#d5a767');
-  fr(c,-4.05,-.67,8.10,.085,'#dcb986');
+  fr(c,-4.05,-.94,8.10,.085,'#dcb986');
   rrect(c,-4.21,-3.02,8.42,.36,.16);c.fillStyle='#785244';c.fill();
   fr(c,-4.08,-2.84,8.16,.085,'#e9cb96');
   rrect(c,-.16,-3.16,.32,.14,.04);c.fillStyle='#c49a56';c.fill();
@@ -5979,7 +6037,7 @@ Object.keys(S4Art).forEach(function(key){
 });
 var J11USStreet=new Image();J11USStreet.src='assets/journey-v21/plates/ktown_photo_registered.webp';PANOIMGS.push(J11USStreet);
 var J21KtownFence=new Image();J21KtownFence.src='assets/journey-v21/plates/ktown_entry_fence.webp';PANOIMGS.push(J21KtownFence);
-var J20TempleStreet=new Image();J20TempleStreet.src='assets/journey-v20/plates/temple-street-v20.jpg';PANOIMGS.push(J20TempleStreet);
+var J20TempleStreet=new Image();J20TempleStreet.src='assets/journey-v22/temple-street-coherent.jpg';PANOIMGS.push(J20TempleStreet);
 var S4Cast={
   hero:['man',1.70,'none'], father:['man',1.70,'sepia(.24) hue-rotate(166deg)'],
   mother:['woman',1.66,'sepia(.68) saturate(1.55) hue-rotate(307deg) brightness(.83)'],
@@ -6123,40 +6181,36 @@ var J19Gait={};
 ['city-man','base-man','arcadia-man','corrected-man','city-woman','base-woman','arcadia-woman','corrected-woman','city-beach','city-summer'].forEach(function(k){
  var im=J19Gait[k]=new Image();im.src='assets/journey-v19/gait/'+k+'.webp';PANOIMGS.push(im);
 });
-var J19FigGait={},J19FigStride={father:139,mother:133,boy:146,xinyu:142,hao:146};
+var J19FigGait={},J19FigStride={father:158,mother:156,boy:162,xinyu:158,hao:164};
 Object.keys(J19FigStride).forEach(function(k){var im=J19FigGait[k]=new Image();im.src='assets/journey-v19/gait/fig-'+k+'.webp';PANOIMGS.push(im);});
 var J19Scrubs=new Image();J19Scrubs.src='assets/journey-v19/mid/scrubs-opaque.webp';PANOIMGS.push(J19Scrubs);
-function j19Stride(key){return key==='woman'?140:key==='beach'?127:key==='summer'?122:155;}
+function j19Stride(key){return key==='woman'?158:key==='beach'?153:key==='summer'?146:169;}
 var J21GaitCache=new Map(),J21GaitIDs=new WeakMap(),J21GaitSerial=0;
 function j19GaitTile(c,im,f,x,y,h,dir,grade){
- // V21: preserve coherent painted silhouette, flex torso about pelvis,
- // taper stride compression continuously. Registered sole remains planted.
- var k=h/235,sx=(f%8)*208,sy=Math.floor(f/8)*256,
-     summer=im===J19Gait['city-summer'],split=summer?187:135,
-     strideScale=summer?.968:.915,phase=f/64*TAU,
-     sway=.040*Math.sin(phase+.45)+.009*Math.sin(2*phase-.6);
- // A bounded cache means the smooth band transform only runs once per
- // pose, rather than issuing 16 filtered draw calls for every actor.
+ // V23: a single complete pose. Keep the source limbs and body proportions.
+ // Register the lowest opaque sole of each pose to the same physical plane.
+ var k=h/235,sx=(f%8)*208,sy=Math.floor(f/8)*256;
  if(!J21GaitIDs.has(im))J21GaitIDs.set(im,++J21GaitSerial);
- var id=J21GaitIDs.get(im)+':'+f,tile=J21GaitCache.get(id);
+ var id='v23:'+J21GaitIDs.get(im)+':'+f,tile=J21GaitCache.get(id);
  if(!tile){
-   tile=mk(240,256);var g=tile.getContext('2d');g.imageSmoothingQuality='high';
-   for(var row=0;row<256;row+=8){
-     var len=Math.min(8,256-row),mid=row+len*.5,
-         blend=sst(split-9,split+34,mid),stretch=lerp(1,strideScale,blend),
-         shift=sway*Math.min(0,mid-split),left=120-104*stretch+shift;
-     g.drawImage(im,sx,sy+row,208,len,left,row,208*stretch,len+.10);
-   }
-   J21GaitCache.set(id,tile);
-   if(J21GaitCache.size>320)J21GaitCache.delete(J21GaitCache.keys().next().value);
+   tile=mk(208,256);var g=tile.getContext('2d');g.imageSmoothingQuality='high';
+   g.drawImage(im,sx,sy,208,256,0,0,208,256);
+   var pix=g.getImageData(0,0,208,256),p=pix.data,last=245,found=false,runs=[],run=-1;
+   // Remove residual transparent duplicate edges only. Never alter opaque anatomy.
+   for(var yy=255;yy>=216&&!found;yy--)for(var xx=0;xx<208;xx++)if(p[(yy*208+xx)*4+3]>192){last=yy;found=true;break;}
+   for(var i=3;i<p.length;i+=4){var v=p[i];if(v<24)p[i]=0;else if(v>196)p[i]=255;else p[i]=Math.round(255*sst(25,196,v));}
+   g.putImageData(pix,0,0);tile.sole=last+1;
+   for(var xx=1;xx<207;xx++){var mass=0;for(var yy=Math.max(0,last-8);yy<=last;yy++)mass+=p[(yy*208+xx)*4+3];
+     if(mass>640&&run<0)run=xx;
+     if((mass<=640||xx===206)&&run>=0){if(xx-run>=4)runs.push([run,xx]);run=-1;}}
+   tile.contacts=runs.sort(function(a,b){return(b[1]-b[0])-(a[1]-a[0]);}).slice(0,2).map(function(a){return [(a[0]+a[1])*.5-104,Math.min(13,(a[1]-a[0])*.65)];});
+   J21GaitCache.set(id,tile);if(J21GaitCache.size>400)J21GaitCache.delete(J21GaitCache.keys().next().value);
  }else{J21GaitCache.delete(id);J21GaitCache.set(id,tile);}
- c.save();c.translate(x,y);c.scale(dir*k,k);c.imageSmoothingQuality='high';c.filter=grade||'none';
- c.drawImage(tile,-120,-245);
- if(grade&&grade.includes('hue-rotate')){
-   c.save();c.beginPath();c.rect(-35,-241,78,62);c.clip();
-   c.filter=grade.replace(/hue-rotate\([^)]*\)/g,'').trim()||'none';
-   c.drawImage(tile,-120,-245);c.restore();
- }
+ c.save();c.translate(x,y);c.scale(dir*k,k);c.imageSmoothingQuality='high';
+ if(PANOACTIVE&&!PANOACTIVE.vig&&tile.contacts)tile.contacts.forEach(function(q){b20Shadow(c,q[0],.6,q[1],2.9,.24);});
+ c.filter=(grade&&grade!=='none'?grade+' ':'')+'contrast(1.045) saturate(1.025)';
+ c.drawImage(tile,-104,-tile.sole);
+ if(grade&&grade.includes('hue-rotate')){c.save();c.beginPath();c.rect(-39,-242,74,52);c.clip();c.filter=grade.replace(/hue-rotate\([^)]*\)/g,'').trim()||'none';c.drawImage(tile,-104,-tile.sole);c.restore();}
  c.restore();return true;
 }
 function j14WalkChoice(key){
@@ -6344,7 +6398,8 @@ function s4Trade(c,t,o){
   }
   if(o.exit&&t>=o.exit[0])a=s4Step(lhs[1],o.exit[2],o.exit[0],o.exit[1],t);
   if(o.depart&&t>=o.depart[0])b=s4Step(rhs[1],o.depart[2],o.depart[0],o.depart[1],t);
-  var leftArm=hands?[ax,ay,1]:null,rightArm=hands?[bx,by,1]:null;
+  var reachLimit=.37*body,limitHand=function(x,y,tx,ty){var dx=tx-x,dy=ty-y,len=Math.hypot(dx,dy);return len>reachLimit?[x+dx*reachLimit/len,y+dy*reachLimit/len,1]:[tx,ty,1];};
+  var leftArm=hands?limitHand(a.x,y-body*.74,ax,ay):null,rightArm=hands?limitHand(b.x,y-body*.74,bx,by):null;
   if(CURSEG==='Chinese dealership · BMW sale'&&hands){
     leftArm=[lerp(a.x+8,middle-1.5,phase),ay,0];
     rightArm=[lerp(b.x-8,middle+1.5,phase),by,0];
@@ -6692,75 +6747,49 @@ function j19Rig(c,kind,x,y,h,dir,feet,bodyLean,grade){
   c.filter=grade||'none';polygon(a.torso);atlas();c.restore();
   c.restore();return true;
 }
-function j19Seat(c,kind,p,ground,u,dir,open,grade,opts){
-  opts=opts||{};u=clamp(u,0,1);
-  var h=p.h,k=h/230,entry=sst(.16,.74,u),settle=sst(.13,.88,u),
-      x0=p.x,x1=p.L+(p.R-p.L)*(opts.seatFraction!=null?opts.seatFraction:(dir>0?.69:.27)),
-      x=x0+(x1-x0)*entry,
-      hipY=lerp(ground-116*k,p.B-41*k,settle),
-      lead=sst(.04,.40,u),follow=sst(.38,.90,u);
-  // Feet are in real world coordinates. The trailing foot stays planted on
-  // the pavement until the lead foot has stepped over the sill.
-  var rearX=lerp(x0-dir*9*k,x1-dir*3*k,follow),rearY=lerp(ground,p.B-2*k,follow),
-      frontX=lerp(x0+10*k*dir,opts.tuckFoot?Math.min(p.R-12*k,x1+dir*19*k):x1+dir*27*k,lead),
-      frontY=lerp(ground,p.B-3*k,lead)-Math.sin(Math.PI*lead)*14*k;
-  var footA=[(rearX-x)*dir/k,(rearY-hipY)/k,-.17*Math.sin(Math.PI*follow)],
-      footB=[(frontX-x)*dir/k,(frontY-hipY)/k,.15*Math.sin(Math.PI*lead)];
-  var crop=sst(.38,.88,u),right=p.L+(p.R-p.L)*(opts.fullAperture?1:Math.max(.24,open));
-  var L=lerp(Math.min(x0,x1)-h*.69,p.L,crop),
-      R=lerp(Math.max(x0,x1)+h*.80,right,crop),
-      T=lerp(ground-h*1.18,p.T,crop),
-      B=lerp(ground+3,p.B,crop);
-  c.save();
-  if(u<.35)b20Shadow(c,x0,ground+.15,h*.17,1.3,.25*(1-sst(.10,.35,u)));
-  c.beginPath();c.rect(L,T,Math.max(.01,R-L),Math.max(.01,B-T));c.clip();
-  if(!j19Rig(c,kind,x,hipY,h,dir,[footA,footB],.23*sst(.01,.42,u)-.13*sst(.67,1,u),grade)){
-    s4Person(c,'hero',x,ground,dir,null,u,{inside:true});
+function j23BoardWhole(c,kind,p,ground,u,dir,grade,opts){
+  opts=opts||{};u=clamp(u,0,1);if(u>=1)return;
+  var h=p.h,name=kind==='tan'?'hao':kind,
+      parent=['hao','mother','father'].includes(name),
+      stride=sst(.06,.92,u),lift=sst(.18,.85,u),
+      x=lerp(p.x,p.L+(p.R-p.L)*.50,stride),feet=ground+(Math.max(-3,p.B-ground)*.08)*Math.sin(Math.PI*lift),
+      // Moderately flex the knees as the torso ducks. Sill height varies
+      // with viewer depth rather than forcing body pixels through a mask.
+      fold=sst(.20,.90,u),available=Math.max(h*.68,p.B-p.T-2),
+      targetH=lerp(h,Math.max(.93*h,available),fold),
+      lowK=clamp(1-(h-targetH)/(h*.46),.63,1),lean=.18*fold;
+  if(u<.70)b20Shadow(c,x,ground+.25,h*.24,1.6,.27*(1-sst(.40,.70,u)));
+  var im,sx,sy,sw,sh,ax,fy,top,split;
+  if(parent&&figOK(name)){
+    var stem=u<.53?'_walk1':'_stand',m=FIGM[name+stem];im=FIGIM[name+stem];
+    if(!ok(im)){stem='_stand';m=FIGM[name+stem];im=FIGIM[name+stem];}
+    sx=0;sy=0;sw=m[0];sh=m[1];ax=m[2];fy=m[4];top=m[3];split=Math.round(top+(fy-top)*.54);
+  }else{
+    var ch=kind==='woman'?'woman':'man';
+    im=J19Gait['city-'+ch];if(!ok(im))im=J14WalkArt[ch];
+    if(!ok(im)){s4Person(c,'hero',x,feet,dir,null,u,{inside:true});return;}
+    var f=u<.53?10:16;
+    sx=(f%8)*208;sy=Math.floor(f/8)*256;sw=208;sh=256;ax=104;fy=245;top=10;split=135;
   }
+  var k=h/(fy-top),pelvis=(fy-split)*k*lowK;
+  c.save();c.translate(x,feet);c.scale(dir,1);c.imageSmoothingQuality='high';
+  c.filter=(grade&&grade!=='none'?grade+' ':'')+'contrast(1.04) saturate(.98)';
+  // Render the entire lower body to planted sole; no occlusion mask across
+  // a person. The upper torso has a physically bounded hip hinge and overlaps
+  // the belt by a few source pixels (not duplicate body parts).
+  c.drawImage(im,sx,sy+split-3,sw,sh-split+3,-ax*k,(-fy+split-3)*k*lowK,sw*k,(sh-split+3)*k*lowK);
+  c.save();c.translate(0,-pelvis);c.rotate(lean);
+  c.drawImage(im,sx,sy,sw,split+5,-ax*k,-split*k,sw*k,(split+5)*k);c.restore();
   c.restore();
 }
-
+function j19Seat(c,kind,p,ground,u,dir,open,grade,opts){
+  return j23BoardWhole(c,kind,p,ground,u,dir,grade,opts);
+}
 // V20 US doorway: stand at full stature, lead one foot into the sill,
 // bring the rear foot after the weight transfer and occlude at the actual jamb.
 // Only the hips flex/lower in the cabin; no scale change or alpha reveal.
 function j20USSeat(c,kind,p,ground,u,dir,open,grade,opts){
-  opts=opts||{};u=clamp(u,0,1);if(u>=1)return;
-  var h=p.h*.96,k=h/230,span=p.R-p.L,
-      x0=p.x,x1=p.L+span*(opts.seatFraction!=null?opts.seatFraction:.41),
-      // A close-in step is visible before the torso crosses the doorway.
-      approach=sst(.02,.47,u),inside=sst(.31,.94,u),
-      x=lerp(x0,x1,approach)+dir*h*.09*inside,
-      lift=sst(.03,.46,u),follow=sst(.34,.93,u),
-      lean=.52*sst(.24,.74,u),
-      // Much of the screen-y change is the step AWAY from camera into
-      // the vehicle's plane, not a vertical foot lift. Move the upright
-      // pelvis with the body-depth progression, then flex into the seat.
-      depth=.43*lift+.57*follow,
-      hipY=lerp(ground,p.B-3*k,depth)-116*k+20*k*sst(.18,.55,u)+26*k*sst(.57,.99,u);
-  var rearX=lerp(x0-dir*7*k,x1-dir*2*k,follow),rearY=lerp(ground,p.B-2*k,follow),
-      frontX=lerp(x0+5*k*dir,p.R-dir*10*k,lift),
-      frontY=lerp(ground,p.B-3*k,lift)-Math.sin(Math.PI*lift)*9*k;
-  var f0=[(rearX-x)*dir/k,(rearY-hipY)/k,-.1*Math.sin(Math.PI*follow)],
-      f1=[(frontX-x)*dir/k,(frontY-hipY)/k,.10*Math.sin(Math.PI*lift)];
-  c.save();
-  if(u<.45)b20Shadow(c,x0,ground+.2,h*.21,1.5,.27*(1-sst(.14,.45,u)));
-  // Real aperture clipping starts at body depth, not as a shrinking body.
-  // The outer side remains visible; the open hole alone exposes the inside.
-  var cross=sst(.35,.86,u),gate=lerp(p.R+h*.55,p.L,cross);
-  if(cross>.001){
-    c.beginPath();c.rect(p.L-h*1.2,ground-h*1.35,Math.max(.001,gate-p.L+h*1.2),ground-(ground-h*1.35)+3);
-    c.rect(p.L,p.T,Math.max(.001,p.R-p.L),Math.max(.001,p.B-p.T));c.clip();
-  }
-  // Once the torso is inside the cabin, the same opening exposes its
-  // seated continuation. No foreground ghost extends above the metal roof.
-  if(u>.94){c.beginPath();c.rect(p.L,p.T,span,p.B-p.T);c.clip();}
-  if(u<.07&&kind!=='gray'&&figOK(kind==='tan'?'hao':kind)){
-    var n=kind==='tan'?'hao':kind,m=FIGM[n+'_stand'];
-    figDraw(c,x,ground,{fig:n,dir:dir,ph:null,s:p.h/((m[4]-m[3])*FIGU),noShadow:true});
-  }else if(!j19Rig(c,kind,x,hipY,h,dir,[f0,f1],lean,grade)){
-    s4Person(c,'hero',x,ground,dir,null,u,{inside:true});
-  }
-  c.restore();
+  return j23BoardWhole(c,kind,p,ground,u,dir,grade,opts);
 }
 var J18LaxCase=new Image();J18LaxCase.src='assets/journey-v18/transfers/lax-case.webp';PANOIMGS.push(J18LaxCase);
 
@@ -6784,46 +6813,7 @@ function j21MidWalk(c,name,x,y,d,dir,t,h,grade){
   if(!j4Register(c,x,y,paint,'v21 US fixed-height pedestrian'))paint();
 }
 function j21MidBoard(c,kind,p,ground,u,dir,grade){
-  u=clamp(u,0,1);if(u>=1)return;
-  // Maintain the very same scale at the approach and the threshold.
-  var h=p.h,k=h/230,span=p.R-p.L,x0=p.x,
-      xSeat=dir>0?p.R-h*.18:p.L+h*.18,
-      lead=sst(.08,.67,u),follow=sst(.34,.94,u),
-      cross=sst(.47,.92,u),depth=.72*lead+.28*follow,
-      x=lerp(x0,xSeat,sst(.08,.88,u)),
-      stepBase=lerp(ground,p.B-2*k,depth),
-      flex=sst(.56,.94,u),
-      hipY=stepBase-(114-31*flex)*k;
-  // The initially planted rear foot follows after the front foot crosses
-  // the threshold. No reverse-facing step or compression of the body.
-  var frontX=lerp(x0+dir*8*k,xSeat+dir*17*k,lead),
-      frontY=lerp(ground,p.B-2*k,lead)-Math.sin(Math.PI*lead)*4*k,
-      rearX=lerp(x0-dir*9*k,xSeat-dir*7*k,follow),
-      rearY=lerp(ground,p.B-2*k,follow)-Math.sin(Math.PI*follow)*5*k;
-  var a=[(rearX-x)*dir/k,(rearY-hipY)/k,-.11*Math.sin(Math.PI*follow)],
-      b=[(frontX-x)*dir/k,(frontY-hipY)/k,.11*Math.sin(Math.PI*lead)];
-  c.save();
-  if(u<.62)b20Shadow(c,x,ground+.30,h*.23,h*.025,.34*(1-sst(.40,.62,u)));
-  if(cross>.001){
-    // A vertical jamb covers the outside region during entry; the union
-    // of that region and the interior aperture leaves the trailing shoe
-    // visible until it has actually passed the sill.
-    var g=dir>0?lerp(p.R+h*.8,p.L,cross):lerp(p.L-h*.8,p.R,cross);
-    c.beginPath();
-    if(dir>0)c.rect(p.L-h*2,ground-h*1.5,Math.max(.001,g-p.L+h*2),h*1.5+4);
-    else c.rect(g,ground-h*1.5,Math.max(.001,p.R+h*2-g),h*1.5+4);
-    c.rect(p.L,p.T,span,p.B-p.T);
-    c.clip();
-  }
-  // This grade compensates for the pale illustrated source, without
-  // whitening highlights or fading into the inside of the vehicle.
-  var tone=(grade&&grade!=='none'?grade+' ':'')+'contrast(1.11) saturate(1.02) brightness(.92)';
-  if(!j19Rig(c,kind,x,hipY,h,dir,[a,b],.045*sst(.24,.54,u)+.60*flex,tone)){
-    var n=kind==='tan'?'hao':kind,m=FIGM[n+'_stand'];
-    if(m&&figOK(n))figDraw(c,x,stepBase,{fig:n,dir:dir,ph:null,s:h/((m[4]-m[3])*FIGU),noShadow:true});
-    else s4Person(c,'hero',x,stepBase,dir,null,u,{inside:true,shade:.88});
-  }
-  c.restore();
+  return j23BoardWhole(c,kind,p,ground,u,dir,grade);
 }
 // v21 LAX: the open minivan has window glass/daylight in the upper half,
 // a visible grey seat, interior trim and a genuine sill. Dark footwell
@@ -6923,7 +6913,7 @@ function j14USCar(c,key,x,y,opts,door,occupied){
       c.save();j14USPoints(c,g.door);c.clip();
       var lo=g.door[0][0],hi=g.hinge[0],top=g.door[0][1],bottom=g.door[g.door.length-1][1];
       if(['sienna','accord','bmw'].includes(key)){
-        j18Cabin(c,lo,top,hi,bottom,true);
+        j21LaxCabin(c,lo,top,hi,bottom,true);
         if((key==='bmw'&&CURSEG==='Temple City · night loading'&&opts.driver)||(key==='accord'&&opts.driver&&occupied>.05)){
           var dh=g.head;c.fillStyle='#343b3d';ell(c,dh[0],dh[1],dh[2],dh[3]);c.fill();
           c.beginPath();c.moveTo(dh[0]-dh[2]*.55,dh[1]+dh[3]*.55);c.quadraticCurveTo(dh[0]-dh[2]*1.75,dh[1]+dh[3]*1.35,dh[0]-dh[2]*1.75,dh[1]+dh[3]*2.2);
@@ -7102,23 +7092,9 @@ function j17AccordSit(c,p,ground,t,u,open){
   if(!j4Register(c,p.x,ground+1,paint,'v19 driver entering forward'))paint();
 }
 function j18BMWSit(c,p,ground,t,u,open){
-  // Driver approaches the BMW from the right. Knee, gaze and motion remain
-  // leftward until he reaches the interior; do not switch to a mirrored
-  // rightward crouch while still outside the door.
-  var paint=function(){
-    var turn=sst(0,.30,u),h=p.h,k=h/230,pa=Object.assign({},p),pin=p.L+(p.R-p.L)*.15;
-    pa.x=pin;
-    if(u<.30){
-      // Both feet remain on road, torso rotates about planted hip. At
-      // edge-on mid-turn profile width narrows only, height is constant.
-      var yaw=Math.PI*(1-turn),face=turn<.5?-1:1;
-      c.save();c.translate(pin,0);c.scale(Math.max(.28,Math.abs(Math.cos(yaw))),1);c.translate(-pin,0);
-      j19Rig(c,'gray',pin,ground-116*k,h,face,[[-10,116,0],[10,116,0]],0,'brightness(.85)');c.restore();
-    }else if(u<1){
-      j19Seat(c,'gray',pa,ground,(u-.30)/.70,1,1,'brightness(.85)',{fullAperture:true,seatFraction:.45,tuckFoot:true});
-    }
-  };
-  if(!j4Register(c,p.x,ground+1,paint,'v19 BMW entering forward'))paint();
+  var pa=Object.assign({},p),pin=p.L+(p.R-p.L)*.15;pa.x=pin;
+  var paint=function(){j23BoardWhole(c,'gray',pa,ground,u,1,'brightness(.85)');};
+  if(!j4Register(c,p.x,ground+1,paint,'v23 whole seated approach'))paint();
 }
 function s4AccordSale(c,t){
   var p=t-236.9;
@@ -7272,8 +7248,8 @@ function s4DealerDelivery(c,t){
       s4Dealer(c,'chinese',p);
       var tow=j14USRoute(665,655,.0,1.18,p,.18);
       j14USTow(c,tow.x,378,p,0);
-      s4Vehicle(c,'bmw',tow.x-60,378-218*330/1300,{art:'bmw',planeY:373,depthY:379,name:'BMW delivered on rollback'});
-      s4Trade(c,p,{left:['hero',403],right:['bmwDealer',448],approach:95,otherApproach:25,enter:[-.1,1.16],
+      s4Vehicle(c,'bmw',tow.x-60,378-218*330/1300,{art:'bmw',scale:.84,planeY:373,depthY:379,name:'BMW delivered on rollback'});
+      s4Trade(c,p,{left:['hero',365],right:['bmwDealer',410],approach:95,otherApproach:25,enter:[-.1,1.16],
         hold:[1.71,2.67],y:349});
     });
     return;
@@ -7281,20 +7257,49 @@ function s4DealerDelivery(c,t){
   var p=t===334.9||livein('shake')?LIVEP.shake:4+film-334.9;
   s4Stage(c,'Mexican-run dealership · Mazda 3 purchase',349,14*p,function(){
     s4Dealer(c,'mexican',p+3);
-    var pull=sst(6.65,7.72,p),carX=644+254*pull;
-    var door=sst(4.40,4.82,p)*(1-sst(6.16,6.61,p)),
-        portal=j17USPortal(c,'mazda',644,366);
-    j18MazdaCar(c,carX,366,{art:'mazda',driver:p>6.10,dist:pull*254},door,sst(6.10,6.27,p));
-    var walk=j14USRoute(302,399,-.15,.85,p,.18),g=373;
-    var handshake=sst(.85,1.22,p)*(1-sst(2.37,2.94,p)),handY=g-34+Math.sin(p*15)*handshake*1.0;
+    var pull=sst(6.57,7.72,p),carX=644+254*pull,baseY=375,
+        der=S4CarSize.mazda[0]*j12LocalPPM(c,carX,baseY)*.91;
+    s4Vehicle(c,'mazda',carX,baseY,{art:'mazda',scale:.91,driver:p>6.10,dist:pull*254,planeY:375,depthY:375,record:false});
+    // Preserve the real dealer gift Mazda and opaque body, which has no
+    // mismatched overlay or cabin slab. Only the window silhouette is
+    // drawn at seating, using the actual passenger-window polygon.
+    if(p>=6.08&&ok(S4Art.mazda)){
+      var im=S4Art.mazda,g0=J14USWindow.mazda,kk=der/im.naturalWidth;
+      var occ=function(){
+        c.save();c.translate(carX-der/2,baseY-im.naturalHeight*kk);c.scale(kk,kk);
+        c.save();j14USPoints(c,g0.poly);c.clip();
+        c.fillStyle='rgba(43,45,44,.86)';ell(c,g0.head[0],g0.head[1],g0.head[2],g0.head[3]);c.fill();
+        s4Poly(c,[[g0.head[0]-12,g0.head[1]+13],[g0.head[0]+16,g0.head[1]+13],[g0.head[0]+31,g0.head[1]+59],[g0.head[0]-28,g0.head[1]+59]],'#454843');
+        c.restore();c.restore();
+      };
+      if(!j4Register(c,carX,baseY+.1,occ,'v23 real Mazda driver behind window'))occ();
+    }
+    var personY=349,walk=j14USRoute(302,393,-.15,.85,p,.18),g=349;
+    var handshake=sst(.85,1.22,p)*(1-sst(2.37,2.94,p)),handY=g-36+Math.sin(p*15)*handshake*.55;
     if(p<3.36){
-      s4Person(c,'hero',walk.x,g,1,walk.d,p,handshake>.01?{arm:[421,handY,1]}:{});
-      s4MazdaSalesman(c,443,g,-1,p);
-      if(handshake>.01)s4Arm(c,'mazdaSalesman',443,g,1.7*j10PlanePPM(CURSEG,g),-1,421,handY,1);
+      // Calibrated actors on same sidewalk, no warped handshake sprite.
+      var joint=function(){
+        s4Person(c,'hero',walk.x,g,1,walk.d,p,{});
+        s4MazdaSalesman(c,443,g,-1,p);
+        if(handshake>.01){
+          var hp=1.7*j12LocalPPM(c,419,g);
+          j18Reach(c,walk.x,g,hp,1,419,handY,'#41464f');
+          j18Reach(c,443,g,hp,-1,419,handY,'#41464f');
+        }
+      };
+      if(!j4Register(c,419,g,joint,'v23 complete dealer exchange'))joint();
     }else{
-      var a=j14USRoute(399,portal.x,3.36,5.28,p,.31),gy=373+12*sst(3.36,4.10,p);
-      if(p<5.28)s4Person(c,'hero',a.x,gy,1,a.d,p);
-      else if(p<6.61)j17AccordSit(c,portal,385,p,(p-5.28)/.82,door);
+      var approach=j14USRoute(393,650,3.36,5.45,p,.31),u=sst(5.45,6.08,p);
+      if(p<6.08){
+        // Enter from far-side driver's door. Actual car silhouette is the
+        // occluder (not a rectangular clip). Keep head and upper body whole
+        // until lowering behind roof; feet stay on the far-side pavement.
+        var gy=349+12*sst(5.42,5.98,p);
+        // Lower the intact body behind the roof and ribbon. No vertical
+        // squeeze: head/shoulders always retain proportions.
+        s4Person(c,'hero',approach.x,gy,1,p<5.45?approach.d:null,p,{lean:.08*u,inside:false});
+      }
+      // Salesman remains standing at the same scale and turns towards exit.
       s4MazdaSalesman(c,443,g,1,p);
     }
   });
@@ -7303,18 +7308,18 @@ function s4DealerDelivery(c,t){
 /* Measured source coordinates in the watercolor plate. Doors, trim and
    foreground rails share the same translation as the painted frontage. */
 function s4TempleFront(c,door,walkTop,open,roadside){
-  var k=1.12,X=function(px){return door+(px-1041)*k;};
+  var k=1.40,X=function(px){return door+(px-362)*k;};
   s4Wash(c,-1500,0,3800,400,'#263851','#655966');
   if(ok(J20TempleStreet)){
     c.save();c.filter='brightness(.56) saturate(.72)';
-    c.drawImage(J20TempleStreet,X(0),0,1700*k,400);c.restore();
+    c.drawImage(J20TempleStreet,X(0),0,930*k,400);c.restore();
   }else{s4Paint(c,'templeFront',X(450),0,1378*k,353);s4PaperRoad(c,353,true);}
   var photo=ok(J20TempleStreet);
-  var portal={x:door,left:X(1027),right:X(1051),top:232,sill:317,openingFloor:317,leafLeft:X(1041)};
+  var portal={x:door,left:X(345),right:X(382),top:252,sill:317,openingFloor:317,leafLeft:X(362)};
   if(!photo)s4PaintedOpening(c,portal,open,true);
-  return {portal:portal,landing:X(1060),steps:X(1079),bottom:330,
+  return {portal:portal,landing:X(381),steps:X(400),bottom:330,
       trim:function(){if(!photo)return;c.save();c.filter='brightness(.56) saturate(.72)';
-        c.drawImage(J20TempleStreet,1010,306,90,14,X(1010),306,90*k,14);c.restore();}};
+        c.drawImage(J20TempleStreet,320,306,90,14,X(320),306,90*k,14);c.restore();}};
 }
 function s4PaintedOpening(c,portal,open,night){
   if(open<=0)return;
@@ -7397,26 +7402,19 @@ function s4LoadCycle(c,t,o){
   if(index<0||index>=S4Cargo.length)return;
   var p=(t-index*o.period)/o.period,which=S4Cargo[index],grab=.13,reach=.57,place=.70;
   var carrying=p>=grab&&p<place,going=p<place;
-  var u=p<grab?0:p<reach?sst(grab,reach,p):p<place?1:1-sst(place,1,p);
+  var u=p<grab?0:p<reach?sst(grab,reach,p):(p<place||o.unload&&index===2)?1:1-sst(place,1,p);
   var q=s4PathPoint(o.route,u),x=q.x,y=q.y,door=o.front.portal;
   var temple=CURSEG==='Temple City · night loading';
-  if(temple&&u<.065)return; // fully inside, not a stray face or hand outside the jamb
-  var indoors=o.unload?u>.78:u<.17, direction=going?1:-1;
+  // v23 staged loading begins with packages already in clear outside paving
+  var indoors=false, direction=going?1:-1;
   var shade=o.night?.86:1,band=PANOACTIVE.band;
   c.save();
-  if(indoors){
-    var side=o.unload?door.right+1:door.left-1;
-    c.beginPath();
-    if(temple)c.rect(door.left,door.top,door.right-door.left,(door.openingFloor||door.sill)+2-door.top);
-    else c.rect(o.unload?-1500:side,door.top,o.unload?side+1500:2500-side,
-      (door.openingFloor||door.sill)+2-door.top);
-    c.clip();
-  }
+  if(indoors){c.restore();return;} // behind entire building, no narrow slice
   // An elevated threshold has its own footing at the same projection as
   // the adjacent pavement. Apply that line to the figure and carried item.
   PANOACTIVE.band=y;
   try{
-    var distance=p<grab||(p>=reach&&p<place)?null:q.d;
+    var distance=p<grab||(p>=reach&&(p<place||o.unload&&index===2))?null:q.d;
     if(carrying){
       var ix=x+direction*(which==='case'?11:16),iy=y-(which==='case'?19:28),cargoScale=.87;
       if(o.unload){
@@ -7441,7 +7439,7 @@ function s4LoadCycle(c,t,o){
     PANOACTIVE.band=band;
     c.restore();
   }
-  if(o.unload?u>.70:u<.43)o.front.trim();
+  // Actor and staged packages remain in front of the fence; no trim repaint across body.
 }
 function s4TempleMove(c,t){
   var p=t-277.7,door=245,truck=460;
@@ -7449,7 +7447,7 @@ function s4TempleMove(c,t){
   var leave=truckTravel/940;
   // J11USStreet is finite width, not a repeating field. Smoothly approach
   // its maximum crop before the stage sees the background fill at the edge.
-  var maxDrift=Math.max(0,door+(1700-1041)*1.12-(VW+908)/2-2);
+  var maxDrift=Math.max(0,door+(930-362)*1.40-(VW+908)/2-2);
   var rawDrift=Math.max(0,13*p+76*leave),drift=maxDrift>0?maxDrift*(1-Math.exp(-rawDrift/maxDrift)):0;
   var carLeave=sst(9.15,11.2,p);
   s4Stage(c,'Temple City · night loading',343,drift,function(){
@@ -7465,22 +7463,22 @@ function s4TempleMove(c,t){
     j14USCar(c,'bmw',carX,364,{art:'bmw',driver:p>8.96,lights:1,shade:.71,dist:660*carLeave},carDoor,sst(8.96,9.14,p));
     var portalBMW=j17USPortal(c,'bmw',127,364),laneBMW=369,deposit=2.39*(2+.70),
       truckScale=(j10PlanePPM(CURSEG,381)||40)*5.35/238,
-      handoff=truck-119*truckScale-10;
+      handoff=truck-119*truckScale-24;
     if(p>=deposit&&p<8.13){
       // Physical walk starts exactly where the final suitcase is deposited.
       // Continue along the pavement, then step to the car's near-lane door.
       var pinBMW=portalBMW.L+(portalBMW.R-portalBMW.L)*.15,q=j14USRoute(handoff,pinBMW,deposit,8.13,p,.22);
-      var road=sst(deposit+.11,deposit+.72,p),y=lerp(352,laneBMW,road);
+      var road=sst(deposit+.11,deposit+.72,p),y=lerp(388,laneBMW,road);
       s4Person(c,'hero',q.x,y,-1,(q.d||0)+17*road,p,{shade:.85});
     }else if(p>=8.13&&p<8.96){
       // Legs articulate into the cabin; broad torso stays outside the door
       // until physical crossing. Reuse the successful seated-v17 anatomy.
       j18BMWSit(c,portalBMW,laneBMW,p,(p-8.13)/.83,carDoor);
     }
+    if(p<deposit){var loaded=Math.floor(p/2.39),cyc=p/2.39-loaded;for(var k=loaded+(cyc>.13?1:0);k<3;k++)s4Item(c,S4Cargo[k],portal.x+12+k*11,338,.68);}
     if(p<deposit)s4LoadCycle(c,p,{period:2.39,front:front,night:true,cargotarget:{x:truck,y:381,k:truckScale},route:[
-      [0,portal.left-20,portal.sill],[.18,portal.x,portal.sill],
-      [.37,front.landing,portal.sill+2],[.58,front.steps,front.bottom],
-      [.73,front.steps+25,352],[1,handoff,352]
+      [0,portal.x+20,344],[.22,portal.x+32,344],
+      [.45,portal.x+46,348],[.72,handoff-32,370],[1,handoff,388]
     ]});
   });
 }
@@ -7507,16 +7505,17 @@ function s4KtownMove(c,t){
       s4Vehicle(c,'bmw',dx,371,{driver:true,lights:1,dist:dx,shade:.54});
       return;
     }
-    var front=s4PaintedKtown(c,door,sst(.32,.68,p)*(1-sst(8.03,8.46,p))),portal=front.portal;
+    var front=s4PaintedKtown(c,door,0),portal=front.portal;
     var open=sst(.10,.56,p)*(1-sst(8.07,8.48,p));
     var start=.54,period=2.47,local=p-start;
     var index=Math.max(0,Math.min(3,Math.floor(local/period)));
     var count=3-index-(index<3&&(local-index*period)/period>=.13?1:0);
     s4MoveTruck(c,truckX,384,p,open,count,false,null,true);
     s4Vehicle(c,'bmw',771+61*sst(0,1.4,p)+480*sst(8.20,9.50,p),370,{art:'bmw',driver:p<.50||p>8.2,dist:480*sst(8.20,9.50,p)});
+    if(local>=0){for(var k=0;k<index+(index<3&&(local-index*period)/period>=.70?1:0);k++)s4Item(c,S4Cargo[k],portal.x+2+k*11,339,.65);}
     if(local>=0&&index<3)s4LoadCycle(c,local,{period:period,front:front,unload:true,route:[
-      [0,476-index*10-(index===2?11:16),352],[.52,portal.x-14,352],[.68,portal.x-3,337],[.84,portal.x,portal.sill],[1,portal.right+12,portal.sill]
-    ]});
+      [0,503-index*6,388],[.52,portal.x-14,352],[.68,portal.x-3,348],[.84,portal.x-12,344],[1,portal.x-16,344]
+    ]});else if(index>=3)s4Person(c,'hero',portal.x-16,344,-1,null,p);
   });
 }
 
@@ -7650,7 +7649,7 @@ function s4Lot(c,t){
       p<3.45?j14USRoute(473,505,3.12,3.45,p,.12):j14USRoute(505,205,3.45,7.55,p,.35);
     // Stay beside the front bumper while manually lowering the hood.
     // Walk around the camera-facing, ground-level lane before loading.
-    var walkY=385+8*sst(3.08,3.45,p),
+    var walkY=390+4*sst(3.08,3.45,p),
         checking=sst(1.12,1.40,p)*(1-sst(3.08,3.20,p)),
         lid=1-sst(2.30,3.08,p),len=5.14*j10PlanePPM(CURSEG,ground),k=len/1770,
         ang=(1-lid)*.615,ux=400*k,uy=-212*k,
@@ -7819,7 +7818,7 @@ function j13PepperdineDrive(c,t){
     c.translate(-left,0);
     var full=ok(im)?H*im.naturalWidth/im.naturalHeight:VW;
     var off=clamp(panoOff(q,t),0,Math.max(0,full-VW));
-    if(ok(im))c.drawImage(im,-off,0,full,331);
+    if(ok(im)){var photo=lerp(1380,Math.max(1380,2500-VW),u);c.drawImage(im,photo/H*im.naturalHeight,0,VW/H*im.naturalHeight,im.naturalHeight,0,0,VW,331);}
     else s4Wash(c,0,0,VW,331,'#a5c9da','#b1a999');
     s4PaperRoad(c,338,false);s4Curb(c,338,false);
     fr(c,0,338,VW,2,'#6f6d65');
@@ -7903,9 +7902,18 @@ function s4bTrees(c,trees,offset,p){
 function s4bDealerPlate(c,key,type,t){
   var im=S4bArt[key];
   if(!ok(im)){s4Backdrop(c,key,333,false);return;}
-  var w=Math.max(VW+240,im.naturalWidth*333/im.naturalHeight),h=w*im.naturalHeight/im.naturalWidth,x=-72;
+  var w=VW+18,h=w*im.naturalHeight/im.naturalWidth,x=(type==='chinese'?15*t:14*(t-3))-(VW-908)/2-9;
   c.imageSmoothingQuality='high';
-  c.drawImage(im,x,333-h,w,h);
+  if(type==='chinese'){
+    // Camera reframe excludes the distorted near-left pair baked into
+    // the source. Use one uniform ratio, never independently resize
+    // width/height. The closer composition has calibrated larger actors.
+    var sx=610+clamp(t/3.3,0,1)*8,sw=im.naturalWidth-sx,k=w/sw,sh=333/k;
+    c.drawImage(im,sx,im.naturalHeight-sh,sw,sh,x,0,w,333);
+  }else{
+    if(333-h>0)c.drawImage(im,0,0,im.naturalWidth,1,0,0,VW,333-h);
+    c.drawImage(im,x,333-h,w,h);
+  }
   s4PaperRoad(c,333,false);s4Curb(c,333,false);
 }
 
@@ -8136,9 +8144,9 @@ var J14HollywoodTrunks=[
 ];
 function s4bHollywood(c,t){
   var p=FST&&Number.isFinite(FST.f)?Math.max(0,FST.f-EF(350.5)):Math.max(0,t-350.5),im=S4bArt.hollywood;
-  var start=700-VW*.5,off=clamp(start+21*p,0,Math.max(0,im.naturalWidth-VW));
+  var start=700-VW*.5,off=clamp(start+21*p,0,Math.max(0,im.naturalWidth-VW)),photoOff=lerp(24,Math.max(24,1090-VW),sst(0,25,p));
   s4bFrame(c,'Hollywood Boulevard',358,function(){
-    if(ok(im)){c.imageSmoothingQuality='high';c.drawImage(im,-off,0);}
+    if(ok(im)){c.imageSmoothingQuality='high';c.drawImage(im,-photoOff,0);}
     else s4Wash(c,0,0,VW,H,'#94b4cb','#d9bea4');
     // v6: use the Hollywood plate’s own grounded palms only.
     var crowd=[['dog',-400,40,356,.2],['camera',410,43,378,.43]];
@@ -8146,7 +8154,7 @@ function s4bHollywood(c,t){
     s4bWalker(c,'Hero',null,start+172+40*p-off,375,40,p,.37);
     var carX=start+675+122*p-off;
     if(carX>-170&&carX<VW+170)s4Vehicle(c,'accord',carX,389,{dist:122*p,planeY:389,name:'Eastbound Accord'});
-    J14HollywoodTrunks.forEach(function(q){j14PlateOccluder(c,im,off,q[0],q[1],q[2]);});
+    J14HollywoodTrunks.forEach(function(q){j14PlateOccluder(c,im,photoOff,q[0],q[1],q[2]);});
   });
 }
 
@@ -8197,10 +8205,12 @@ function s4bArcadia(c,t){
   function X(x){return (x-2790)*k+VW*.51-drift;}
   function Y(y){return y*k+11;}
   var dusk=1-sst(0,5.4,p),dawn=sst(10.65,13.15,p),night=1-.21*dusk-.95*dawn;
-  var doorOpen=sst(1.65,2.54,p)*(1-sst(4.31,4.71,p));
+  // The hand reaches the latch before the hinge moves, and the leaf closes
+  // once the entrant has crossed the threshold.
+  var doorOpen=sst(2.98,3.50,p)*(1-sst(4.60,5.05,p));
   var door={left:X(2525),right:X(2652),top:Y(411),sill:Y(623)};
   var win={left:X(2850),right:X(3087),top:Y(408),bottom:Y(537)};
-  var lit=p>=4.80&&p<10.38;
+  var lit=p>=5.10&&p<10.38;
   s4bFrame(c,'Arcadia · bungalow',357,function(){
     s4Wash(c,0,0,VW,H,mix('#303951','#a0adbd',dawn),mix('#42455c','#cbac94',dawn));
     if(ok(im)){
@@ -8217,22 +8227,21 @@ function s4bArcadia(c,t){
       c.drawImage(im,x,Y(0),w,400);
       c.restore();
     }
+    // Only illuminate through the actual central glass during the study
+    // vignette. Keep the original side panes, sash and pink siding intact.
     if(lit){
-      s4Glow(c,(win.left+win.right)/2,win.bottom,113,55,'rgba(255,175,88,.36)');
-      s4Glow(c,(win.left+win.right)/2+7,345,96,13,'rgba(255,178,91,.12)');
+      var paneW=win.right-win.left,paneH=win.bottom-win.top;
+      c.save();c.beginPath();
+      var xx=[0,.26,.51,.77,1],yy=[0,.24,.49,.74,1];
+      for(var ix=0;ix<4;ix++)for(var iy=0;iy<4;iy++){
+        c.rect(win.left+paneW*xx[ix]+.9,win.top+paneH*yy[iy]+.85,
+          paneW*(xx[ix+1]-xx[ix])-1.8,paneH*(yy[iy+1]-yy[iy])-1.7);
+      }
+      c.clip();
+      s4bStudy(c,win.left,win.top,paneW,paneH,true,p);
+      c.restore();
+      s4Glow(c,(win.left+win.right)/2,win.bottom,paneW*.76,22,'rgba(255,175,88,.12)');
     }
-    var y0=win.top,y1=win.bottom;
-    [[2708,2812],[3112,3180]].forEach(function(q){
-      var xx=X(q[0]),w=X(q[1])-xx;
-      fr(c,xx,y0+2,w,y1-y0-4,rgba('#273248',.57*night));
-    });
-    s4bStudy(c,win.left,win.top,win.right-win.left,win.bottom-win.top,lit,p);
-    var sill=mix(lit?'#ad805f':'#4b4c59','#b7a08b',dawn), sash=mix(lit?'#a6886a':'#4f525c','#c2b7a4',dawn);
-    rrect(c,win.left-2,win.top-2,win.right-win.left+4,win.bottom-win.top+4,1);c.strokeStyle=sill;c.lineWidth=3;c.stroke();
-    fr(c,win.left-3,win.bottom,win.right-win.left+6,3,sill);
-    [0,.33,.68,1].forEach(function(f){fr(c,lerp(win.left,win.right,f)-.6,win.top,1.2,y1-y0,sash);});
-    fr(c,win.left,win.top+17,win.right-win.left,1.15,sash);
-    if(!lit)fr(c,win.left,win.top,win.right-win.left,win.bottom-win.top,rgba('#192235',night*.33));
 
     // Clean the former rail and cat from the doorway itself. The source columns,
     // step nosings and the pink siding still surround the original opening.
@@ -8241,8 +8250,10 @@ function s4bArcadia(c,t){
     fr(c,x0-2,top-2,dw+4,dh+3,wood);
     // Dark wooden door matching the baked siding and recessed casing, not a purple panel.
     s4Wash(c,x0,top,dw,dh,mix('#352b25','#66574e',dawn),mix('#4f4034','#8c755e',dawn));
+    var leaf=dw*Math.cos(doorOpen*1.44),lx=x1-leaf;
+    var eTop=top+dh*.055*doorOpen,eBase=floor-dh*.045*doorOpen;
     if(doorOpen>.001){
-      c.save();c.beginPath();c.rect(x0,top,(x1-x0)*doorOpen,floor-top);c.clip();
+      c.save();c.beginPath();c.rect(x0,top,dw-leaf+1,floor-top);c.clip();
       // Far wall, side reveals and real floor plane; light is on the
       // interior wall, not a floating radial rectangle painted across the entrance.
       s4Wash(c,x0,top,dw,dh,'#41372e','#382a23');
@@ -8261,26 +8272,59 @@ function s4bArcadia(c,t){
       c.restore();
       s4Glow(c,x0+27,floor+11,43,14,'rgba(220,151,81,'+(doorOpen*.10)+')');
     }
-    var q=s4PathPoint([[0,2973,719],[.56,2590,719],[.66,2590,687],[.76,2590,656],[.86,2589,623],[1,2589,600]],clamp((p-.16)/4.17,0,1));
-    var arcU=clamp((p-.16)/4.17,0,1),arcInside=q.y<622;
-    function actorPaint(){if(p>=4.71)return;
+    var q=s4PathPoint([[.12,2973,719],[1.80,2635,719],[1.99,2635,719],
+      [2.29,2620,687],[2.60,2605,656],[2.92,2589,623],
+      [3.42,2589,623],[3.82,2585,604],[4.23,2581,589],
+      [4.60,2581,585],[5.05,2581,585]],p);
+    var arcU=clamp((p-.12)/4.11,0,1),arcInside=q.y<622;
+    var inStep=(p>=1.99&&p<2.92)||(p>=3.42&&p<4.23);
+    var phase=(p<3.42?p-1.99:p-3.42)*TAU/.61;
+    var reach=sst(2.76,2.98,p)*(1-sst(3.00,3.19,p));
+    function latchArm(px,py,hh){
+      if(reach<.001)return;
+      var sx=px-7.6,sy=py-hh*.73,hx=lerp(px-5.8,lx+leaf*.10,reach),hy=lerp(py-hh*.44,lerp(eTop,eBase,.52),reach);
+      var ex=lerp(sx,hx,.50)-3,ey=lerp(sy,hy,.50)+4;
+      c.save();c.lineCap='round';c.lineJoin='round';c.strokeStyle='#6f6967';c.lineWidth=5.1;
+      c.beginPath();c.moveTo(sx,sy);c.lineTo(ex,ey);c.lineTo(hx,hy);c.stroke();
+      c.strokeStyle='#9e7d62';c.lineWidth=3.0;c.beginPath();c.moveTo(hx,hy);c.lineTo(hx-1,hy+.5);c.stroke();c.restore();
+    }
+    function actorPaint(){if(p>=5.05)return;
       c.save();
-      if(arcInside){c.beginPath();c.rect(x0,top,(x1-x0),floor-top+1);c.clip();}
       // Keep the same 80-unit adult height measured against the 106-unit doorway.
       // Only the actual jamb/closing door can conceal him. No inside scale switch.
-      var px=X(q.x),py=Y(q.y),hh=82,dist=q.d*k,grade='sepia(.10) saturate(.80) contrast(1.16) brightness('+(.82+.07*dusk+.061*doorOpen*sst(.60,.86,arcU))+')';
+      var px=X(q.x),py=Y(q.y),depth=sst(3.42,4.23,p),hh=82*(1-.06*depth),dist=q.d*k,grade='sepia(.10) saturate(.80) contrast(1.16) brightness('+(.82+.07*dusk-.26*depth+.061*doorOpen*sst(.60,.86,arcU))+')';
       b20Shadow(c,px,py+.8,hh*.24,1.8,arcInside?.45:.38);
       var pose=Math.floor(s1Wrap(dist/(hh*.72)+.62,1)*64);
-      if(arcU>=.74&&ok(J20ArcRear))j20ArcBackStep(c,px,py,hh,dist,grade);
-      else if(arcU>=.65&&ok(J20Arc3q)){
+      if(inStep&&ok(J19Gait['base-man'])){
+        // The only existing true moving body is the painted side-on gait.
+        // Use whole registered source poses on the diagonal approach and
+        // threshold, then turn back toward the hall, never crop limbs.
+        var st=Math.floor(s1Wrap(phase/TAU+.20,1)*64);
+        j19GaitTile(c,J19Gait['base-man'],st,px,py,hh,-1,grade);
+      }else if(p>=1.99&&ok(J20ArcRear)){
+        var imr=J20ArcRear,z=hh/500;
+        c.save();c.translate(px,py);c.scale(z,z);c.filter=grade;
+        // Stable full-size rear pose. Lean at the hip through a subtle
+        // stepping rhythm rather than shortening or cutting either leg.
+        if(reach>.001){
+          // Replace the left sleeve/hand during the latch reach, rather
+          // than drawing an extra arm on top of the original standing arm.
+          c.save();c.beginPath();c.moveTo(-100,-500);c.lineTo(100,-500);
+          c.lineTo(100,0);c.lineTo(-100,0);c.lineTo(-100,-214);
+          c.lineTo(-29,-214);c.lineTo(-29,-408);c.lineTo(-100,-408);c.closePath();c.clip();
+          c.drawImage(imr,-100,-500,200,500);c.restore();
+        }else c.drawImage(imr,-100,-500,200,500);
+        c.restore();latchArm(px,py,hh);
+      }
+      else if(p>=1.80&&ok(J20Arc3q)){
         c.save();c.translate(px,py);c.scale(-hh/500,hh/500);c.filter=grade;c.drawImage(J20Arc3q,-100,-500,200,500);c.restore();
       }else if(ok(J19Gait['base-man']))j19GaitTile(c,J19Gait['base-man'],pose,px,py,hh,-1,grade);
       else s4Person(c,'hero',px,py,-1,dist,p,{shade:.84,inside:q.y<=621,phase:.62});
       c.restore();
     }
     if(arcInside)actorPaint();
-    var leaf=dw*(1-doorOpen*.91),lx=x1-leaf;
-    c.save();c.beginPath();c.rect(lx,top,leaf,dh);c.clip();
+    // Perspective foreshortening about the fixed right jamb, not a sliding slab.
+    c.save();c.beginPath();c.moveTo(lx,eTop);c.lineTo(x1,top);c.lineTo(x1,floor);c.lineTo(lx,eBase);c.closePath();c.clip();
     // True door grain from the supplied house image, above the baked cat and railing.
     var tone=(.51+.31*dawn);
     if(ok(im)){
@@ -8292,8 +8336,8 @@ function s4bArcadia(c,t){
     c.strokeStyle=rgba('#362a22',.60);c.lineWidth=.85;
     if(leaf>12){c.strokeRect(lx+3,top+7,leaf-6,dh*.36);c.strokeRect(lx+3,top+dh*.52,leaf-6,dh*.40);}
     fr(c,lx,top+dh*.47,leaf,2,rgba('#3f3024',.55));
-    c.fillStyle='#ae8961';circ(c,lx+leaf*.10,top+dh*.52,1.3);c.fill();c.restore();
-    fr(c,lx,top,1.5,dh,mix('#49382a','#9e7e60',dawn));
+    c.fillStyle='#ae8961';circ(c,lx+leaf*.10,lerp(eTop,eBase,.52),1.3);c.fill();c.restore();
+    fr(c,lx,eTop,1.5,eBase-eTop,mix('#49382a','#9e7e60',dawn));
     fr(c,x0-2,top-2,2.2,floor-top+4,wood);fr(c,x1,top-2,2.3,floor-top+4,wood);
     fr(c,x0-2,top-2,x1-x0+4,2.4,wood);
     fr(c,x0-3,floor,x1-x0+6,2.1,mix('#514248','#b0977a',dawn));
@@ -8371,7 +8415,7 @@ function s5Pair(c,t,scene){
     center=1700+travel;
     walking=true;
   }
-  var gap=scene==='poke'?42:scene==='hawaii'?33:38;
+  var gap=scene==='poke'?52:scene==='hawaii'?33:38;
   var him=center+gap,her=center-gap;
   var herY=scene==='hawaii'?s5CoastY(her)+1:scene==='poke'?395:scene==='waik'?392:scene==='canal'?390:ground;
   var himY=scene==='hawaii'?s5CoastY(him)+1.5:scene==='poke'?392:scene==='waik'?386:scene==='canal'?385:ground;
@@ -8412,7 +8456,7 @@ function s5CarGround(scene){
 }
 function s5CarPosition(t,scene){
   if(scene==='hawaii'){
-    return VW*.31+12*(t-424);
+    return VW*.84-57*(t-424.5);
   }
   if(scene==='alam')return VW*.78+145*(t-454.8);
   return VW*TX;
@@ -8427,7 +8471,8 @@ function s5Car(c,t,scene){
     c.save();c.translate(x,sy);
     c.fillStyle='rgba(30,25,35,.30)';ell(c,0,.3,length*.47,1.7);c.fill();
     if(scene==='vegas2')c.filter='brightness(.91) saturate(.75)';
-    var travel=Xraw(t)+sx;
+    if(scene==='hawaii'){c.scale(-1,1);c.filter='brightness(.62) saturate(.55) sepia(.075)';}
+    var travel=scene==='hawaii'?110*(t-424.5):Xraw(t)+sx;
     c.drawImage(car.im,-length/2,-drawH,length,drawH);
     s4Wheels(c,car.im,length,travel/(Math.abs(c.getTransform().a)/S),car.wheels);
     if(key==='mazda'){
@@ -9032,11 +9077,7 @@ function s6Cars(scene,t){
   if(scene==='philly'){
     cars.push(Object.assign(s6Travel(t,450,205,339),{y:385,bus:true}));
   }
-  if(scene==='rgn'){
-    // Car enters after the leftward walkers clear. No camera-locked traffic
-    // blocking the sidewalk characters, and no visible jump at entry.
-    cars.push(Object.assign(s6Travel(t,1100,290,531.5),{y:389,model:'mazda',name:'Hao’s Mazda 3'}));
-  }
+  // v22: the hangar's black exhibit limousine stays parked in the plate.
   if(scene==='psp'){
     var west=s6Travel(t,1370,-149,538);
     // The route accelerates over four story-seconds: its integral, not
@@ -9048,19 +9089,17 @@ function s6Cars(scene,t){
     cars.push(Object.assign(east,{y:375,model:'mazda',name:'Hao’s Mazda 3'}));
   }
   if(scene==='lax'){
-    var arrival=s6Travel(t,788,240,575);
-    cars.push(Object.assign(arrival,{y:387,model:'mazda',name:'Hao’s Mazda 3',lamps:t<581,grade:'brightness(.88)'}));
-    var curbTraffic=s6Travel(t,1720,91,575),nearTraffic=s6Travel(t,-590,265,575);
-    var curbRamp=0;
-    // Same world lanes and time window as before; combine the actor passes
-    // here so the ground-contact sort includes both buses AND passenger cars.
-    if(t>=575&&t<592){
-      var d=112*(t-575);
-      cars.push({airport:'shuttle',x:1525+d,y:394,dir:1,dist:d,band:394}); // independent through lane; no hidden second vehicle
-      // The previous coach route never entered the visible panorama.
-    }
-    cars.push(Object.assign(curbTraffic,{y:382+curbRamp,model:'mustang',name:'Curb lane traffic',lamps:true,grade:'brightness(.83) saturate(.75)'}));
-    cars.push(Object.assign(nearTraffic,{y:397,model:'kia',name:'Through lane traffic',lamps:true,grade:'brightness(.83) saturate(.75)'}));
+    // v22 departure: traffic progresses along continuous leftbound lanes.
+    // Leave a full vehicle's sightline between each traveler and traffic.
+    // Do not let the white sedan appear as an isolated stripe through the
+    // shuttle's wheel clearance, or put the traveler on the red Kia's roof.
+    // Ground contacts remain in the common J4 queue, never painted over roofs.
+    var arrival=s6Travel(t,1545,-90,575);
+    cars.push(Object.assign(arrival,{y:382,model:'mazda',name:'Hao’s Mazda 3',lamps:false,grade:'brightness(.76) saturate(.75)'}));
+    var red=s6Travel(t,2050,-72,575);
+    cars.push(Object.assign(red,{y:393,model:'kia',name:'Through lane traffic',lamps:false,grade:'brightness(.79) saturate(.72)'}));
+    // V23: no shuttle on this departure route. The supplied atlas is
+    // geometrically defective; keep only the verified complete sedans.
   }
   return cars.sort(function(a,b){return a.y-b.y});
 }
@@ -9213,12 +9252,13 @@ var j21OldJourneyVehicle=journeyVehicle;
 journeyVehicle=function(c,key,x,y,dir,distance,band,grade){
   if(!/^(sj1|sj2|matsu|osaka|dandong|spring|town|Saijo home)$/.test(CURSEG)||!['kei','taxi'].includes(key)||!ok(S7Cars))return j21OldJourneyVehicle.apply(this,arguments);
   if(!s1Onscreen(x,220))return true;
-  var van=key==='kei',q=van?[239,2,530,330,328,3.40]:[237,422,744,314,313,4.63],
+  var van=key==='kei',q=van?[239,2,530,330,320,3.40]:[237,422,744,314,313,4.63],
       wheels=van?[[90,277,43],[456,277,43]]:[[135,253,50],[563,253,50]],
       ppm=q[2]/q[5],metres=q[4]/ppm,k=fitK(c,x,y,ppm,band),scale=(Math.abs(c.getTransform().d)/S||1)*k;
   return fitRun(c,x,y,ppm,'vehicle',key,metres,function(){
     c.save();c.translate(x,y);c.scale(-dir,1);
-    c.fillStyle='rgba(26,25,25,.25)';ell(c,0,1,q[2]*.44,q[2]*.018);c.fill();
+    c.fillStyle='rgba(26,25,25,.34)';ell(c,0,1,q[2]*.44,q[2]*.025);c.fill();
+    if(van){wheels.forEach(function(w){c.fillStyle='rgba(26,25,25,.48)';ell(c,w[0]-q[2]/2,1,w[2]*.91,4.5);c.fill();});}
     if(grade)c.filter=grade;
     c.drawImage(S7Cars,q[0],q[1],q[2],q[3],-q[2]/2,-q[4],q[2],q[3]);
     wheels.forEach(function(w){var rad=w[2]*.74;c.save();c.translate(w[0]-q[2]/2,w[1]-q[4]);circ(c,0,0,rad);c.clip();c.rotate(Math.abs(distance)/Math.max(.1,scale*w[2]));c.drawImage(S7Cars,q[0]+w[0]-rad,q[1]+w[1]-rad,2*rad,2*rad,-rad,-rad,2*rad,2*rad);c.restore();});
@@ -9424,15 +9464,12 @@ for(var s7i=0;s7i<7;s7i++){
     2100+s7i*202,s7i%2===0?27+s7i:-25-s7i,289+s7i%3,
     {umbrella:S7UmbrellaColors[s7i],shade:.79});
 }
-for(var s7i=0;s7i<22;s7i++){
-  var s7r=rng(782+s7i*431);
-  s7Add('matsu','Storefront pedestrian '+(s7i+1),S7Looks[(s7i*7)%S7Looks.length],
-    156+s7i*172+(s7r()-.5)*47,s7i%3===0?-23-s7r()*12:23+s7r()*15,
-    313.5+s7r()*4.4);
+// v23: a fixed number of well-spaced background pedestrians on the rear pavement.
+for(var s7i=0;s7i<7;s7i++){
+  var look=s7i%2===0?['man',1.72,'sepia(.12) saturate(.82) brightness(.86)']:['woman',1.68,'sepia(.08) saturate(.84) brightness(.88)'];
+  s7Add('matsu','Storefront pedestrian '+(s7i+1),look,140+s7i*525,23,317.6+(s7i%2)*1.1);
 }
-s7Add('matsu','Yukata walker 1',null,2242,30,316,{yukata:1});
-s7Add('matsu','Yukata walker 2',null,2798,-30,318,{yukata:1});
-s7Add('matsu','Yukata walker 3',null,3370,-27,316,{yukata:1});
+s7Add('matsu','Yukata walker 1',null,1995,23,316,{yukata:1});
 s7Add('matsu','Hao boarding the tram',S5Hao,0,-34,316,{board:1});
 s7Add('matsu','Xinyu boarding the tram',S5Xinyu,0,-34,317,{board:2});
 s7Add('dandong','Hao on the promenade',S7SnowHao,1230,34,341.7);
@@ -9445,7 +9482,7 @@ s7Add('dandong','Tan-coated promenade walker',['woman',1.68,'sepia(.10) saturate
 s7Add('dandong','Westbound promenade pedestrian',['man',1.71,'sepia(.15) saturate(.70)'],2320,-22,342.1,{shade:.86});
 s7Add('dandong','Eastbound promenade pedestrian',['man',1.70,'sepia(.18) saturate(.61) brightness(.82)'],1800,28,343.5,{shade:.92});
 s7Add('dandong','Promenade cyclist',['student',1.70,'none'],1520,38,350,{cycle:1});
-s7Add('sj1','Hao with suitcase',['man',1.70,'sepia(.27) saturate(.76)'],1870,38,333,{prop:'suitcase'});
+s7Add('sj1','Hao with suitcase',['man',1.70,'sepia(.16) saturate(.84) contrast(1.05)'],1870,38,333,{prop:'suitcase'});
 s7Add('sj2','Hao carrying the box',S7SnowHao,1350,34,344.8,{prop:'box',shade:.88});
 for(var s7i=0;s7i<5;s7i++){
   s7Add('sj1','Saijo pavement walker '+(s7i+1),s7i===1?['woman',1.70,'saturate(.84)']:
@@ -9473,9 +9510,9 @@ function s7Step(a,t){
   // The approach on the platform goes behind the tram's nose and opaque body.
   var first=a.board===1,doorX=2385+102.5;
   var sill=s7RailY(2385)-23.25;
-  var route=first?[[622.5,doorX+150,356],[624.15,doorX+39,356],[624.42,doorX+18,356],[624.65,doorX+1,344],[624.90,doorX-5,328],[625.12,doorX-6,sill],[625.36,doorX-7,sill],[625.68,doorX-33,sill]]:
-    [[622.5,doorX+220,357],[624.45,doorX+79,357],[625.03,doorX+40,357],[625.28,doorX+18,357],[625.52,doorX+1,343],[625.73,doorX-5,329],[625.90,doorX-6,sill],[626.0,doorX-7,sill],[626.46,doorX-33,sill]];
-  var z=j13MonotoneRoute(route,t);z.dir=-1;z.board=first?sst(625.12,625.68,t):sst(625.90,626.46,t);return z;
+  var route=first?[[622.5,doorX+150,357],[624.15,doorX+39,357],[624.42,doorX,357],[624.65,doorX,345],[624.90,doorX,333],[625.12,doorX,sill],[625.36,doorX,sill],[625.68,doorX,sill]]:
+    [[622.5,doorX+220,358],[624.45,doorX+79,358],[625.15,doorX+55,358],[625.40,doorX+55,358],[626.15,doorX,358],[626.40,doorX,345],[626.62,doorX,333],[626.85,doorX,sill],[627.10,doorX,sill]];
+  var z=j13MonotoneRoute(route,t);z.dir=-1;z.board=first?sst(625.12,625.68,t):sst(626.85,627.10,t);return z;
 }
 function s7YukataWalker(c,a,p,x,y){
   if(!ok(S7Yukata))return;
@@ -9750,7 +9787,7 @@ function s7Rails(c){
   c.restore();
 }
 function s7TramWorld(t){
-  var dt=Math.max(0,t-626.6);
+  var dt=Math.max(0,t-627.60);
   return 2385+47*(dt-1.4*(1-Math.exp(-dt/1.4)));
 }
 var S7TramPP=.25,S7TramWheelX=[407,600,1165,1355],S7TramWheelRadius=[35,36,35,35];
@@ -9775,7 +9812,7 @@ function s7Tram(c,t){
     c.restore();
   });
   // The open far-side door is implied by the lit reveal through the glass.
-  var door=1-sst(626.0,626.58,t);
+  var door=1-sst(627.10,627.58,t);
   if(door>0){
     c.save();
     var dx=1217-882,dy=443-849,dw=150,dh=313,half=dw*.5;
@@ -9790,11 +9827,11 @@ function s7Tram(c,t){
     c.drawImage(S7Tram,1292,443,75,313,dx+half+half*.94*door,dy,75,313);
     c.restore();
     if(door>.6){
-      c.save();c.beginPath();c.rect(dx+8,dy+dh,95,44);c.clip();
-      var metal=c.createLinearGradient(0,dy+dh,0,dy+dh+44);
+      c.save();c.beginPath();c.rect(dx+11,dy+dh,128,99);c.clip();
+      var metal=c.createLinearGradient(0,dy+dh,0,dy+dh+99);
       metal.addColorStop(0,'#9b9688');metal.addColorStop(.3,'#50504b');metal.addColorStop(1,'#282d2e');
-      fr(c,dx+8,dy+dh,95,43,metal);
-      [4,23,41].forEach(function(v){fr(c,dx+8,dy+dh+v,95,3,'#b2a99a');});
+      fr(c,dx+11,dy+dh,128,98,metal);
+      [4,35,64,94].forEach(function(v){fr(c,dx+11,dy+dh+v,128,4,'#b2a99a');});
       c.restore();
     }
   }
@@ -9805,15 +9842,15 @@ function s7Passengers(c,t){
   // Both passengers enter toward the rear (screen-left) from the door;
   // continue their movement through actual cabin windows, then sit.
   // Do not teleport their heads to the opposite side of the door.
-  var first=625.68,second=626.48;
+  var first=625.68,second=627.10;
   c.save();c.beginPath();c.rect(160,-389,145,122);c.rect(-5,-389,145,122);c.clip();
   if(t>=first){
     var walk=sst(first,first+.86,t),sit=sst(first+.72,first+1.18,t);
-    paintedPortrait(c,lerp(262,67,walk),lerp(-344,-301,sit),21,'man');
+    paintedPortrait(c,lerp(408,67,walk),lerp(-344,-301,sit),21,'man');
   }
   if(t>=second){
     var walk2=sst(second,second+.40,t),sit2=sst(second+.30,second+.84,t);
-    paintedPortrait(c,lerp(279,241,walk2),lerp(-344,-301,sit2),21,'woman');
+    paintedPortrait(c,lerp(408,241,walk2),lerp(-344,-301,sit2),21,'woman');
   }
   c.restore();
 }
@@ -9850,22 +9887,16 @@ function s7Matsu(c,t){
     var z=s7Step(a,t),x=PA(z.x),y=s1Y(z.y),tx=PA(s7TramWorld(t)),ty=s1Y(s7RailY(s7TramWorld(t))),k=S7TramPP/ACTSC;
     if(z.board>=1||t<622.5)return;
     var paint=function(){
-      var progress=a.board===1?sst(624.15,625.68,t):sst(625.03,626.46,t);
-      c.save();
-      if(progress>.45){var oc=sst(.45,.98,progress);
-        // The physical door frame masks only the part entering the cabin.
-        // Full-height opening is retained until the second foot is aboard.
-        var open=1-sst(626.0,626.58,t),closed=(1-open)*75*oc;
-        c.beginPath();c.rect(tx+(335-14*(1-oc)+closed)*k,ty-(406+22*(1-oc))*k,
-          (150+130*(1-oc)-2*closed)*k,(313+185*(1-oc))*k);c.clip();
-      }
-      // Prior to the stairs, the actor is on the foreground platform.
-      // In the doorway the same standing height is preserved. The farthest
-      // foot is clipped by the real threshold only after it enters.
-      var kind=a.look[0]==='woman'?'woman':'gray',
-          grade=(a.look[2]==='none'?'saturate(.71)':a.look[2]+' saturate(.66)');
-      j19TransitWalker(c,kind,x,y,s1Y(356),z.dir,z.d,a.phase,grade,progress);
-      c.restore();
+      var align=a.board===1?624.42:626.15,arrive=a.board===1?625.12:626.85;
+      var climb=sst(align,arrive,t),kind=a.look[0]==='woman'?'woman':'man',
+          grade=(a.look[2]==='none'?'saturate(.71)':a.look[2]+' saturate(.81)')+' contrast(1.07)';
+      var reference=s1Y(357),h=1.70*j12LocalPPM(c,x,reference);
+      // Use complete narrow-step phases while on the stair. No door-frame
+      // slicing or scaling; the whole person transfers to a cabin window
+      // only once the step is reached.
+      var cycle=t<align?s1Wrap(z.d/(h*.78)+a.phase,1):.265+.068*climb;
+      if(t<align)b20Shadow(c,x,y+.35,h*.24,1.6,.30);
+      j9GaitAt(c,kind,x,y,h,z.dir,cycle,grade);
     };
     if(!j4Register(c,tx,ty+1,paint,'tram boarding doorway'))paint();
   });
@@ -10158,7 +10189,7 @@ function s8BusStop(){
 function s8BusRuralWorld(t){
   // The actual painted shelter occupies x1619–1810. Register its entrance
   // (x1628) with the aperture at x123 in the bus sprite, not its front bumper.
-  var stop=1708,first=704.7,arrived=711.7,departure=716.4;
+  var stop=1647,first=704.7,arrived=711.7,departure=716.4;
   if(t<arrived){
     var from=panoOff(S8Rural,first)-254,u=clamp((t-first)/(arrived-first),0,1);
     return lerp(from,stop,u+u*u-u*u*u);
@@ -10186,33 +10217,34 @@ function s8BusY(t){
 }
 /* Bus-only matte in source pixels (446 x 151). Keep the roof, bumper and
    both tyre silhouettes; exclude the photographed scenery and road fringe. */
+var J23BusScale=1.32;
 var s8BodyCut=new Path2D('M10.5 15.8 Q10.7 9.7 17 9.2 L412 9.2 Q421.6 9.2 422.8 19.4 L424.5 40 L424.5 108 L423.4 114.2 L348 115.4 L345.5 122 Q344.5 136 332.8 142.2 Q326.5 146.5 318.2 145.1 Q302.9 143.9 297.6 130 Q295.4 125 295.5 122.4 L294.7 120.5 L280 120.5 L277.3 116.7 L120.6 116.6 L119 122.5 L114 123.2 Q111.6 139.8 97 144.3 Q85.8 148.4 76 141.1 Q66.2 135.2 65.4 123.4 L57.7 122.5 L54 117 L10 114.7 L9.3 111 L9.3 98 L10.5 95 Z');
 function s8BusDraw(c,t){
   var x=VW*TX+(s8BusX(t)-VW*TX)/ACTSC,y=s8BusY(t);
   var dark=sst(686.85,688.55,t)*.23+sst(703.4,705.55,t)*.13;
   var contact=s1Y(y),open=s8BusDoor(t);
   var lift=1; // v21 preserve body and wheel proportions across campus/rural cuts.
-  var width=438,length=7.52,height=2.6*lift,ground=j10PlanePPM(CURSEG,y)||((y-(359-HZD))/CAMH);
+  var width=438,length=9.4,height=2.94*lift,ground=j10PlanePPM(CURSEG,y)||((y-(359-HZD))/CAMH);
   // Cull only after the fully projected body and its lamps have exited.
-  var spriteReach=222*fitK(c,x,contact,width/length,359)*ACTSC;
+  var spriteReach=222*fitK(c,x,contact,width/length/J23BusScale,359)*ACTSC;
   if(!s1Onscreen(x,Math.max(spriteReach,ground*length*.5+90)))return;
   c.save();c.translate(x,contact);
   c.scale(1/ACTSC,1/ACTSC);
   s8Glow(c,width/2*ground*length/width+25,-4,65,7,'#ffd19a',dark*.93);
   s8Glow(c,-width/2*ground*length/width-10,-3,36,5,'#f4755f',dark*.65);
   c.restore();
-  fitRun(c,x,contact,width/length,'vehicle','Hiroshima blue-and-white bus',height,function(){
+  fitRun(c,x,contact,width/length/J23BusScale,'vehicle','Hiroshima blue-and-white bus',height,function(){
     c.save();c.translate(x,contact);
     c.fillStyle='rgba(37,27,41,.27)';ell(c,0,1.4,214,5.1);c.fill();
-    [-135,96].forEach(function(wx){c.fillStyle='rgba(44,36,39,.56)';ell(c,wx,-.4,26.5,3.4);c.fill();});
+    [-133,99].forEach(function(wx){c.fillStyle='rgba(44,36,39,.56)';ell(c,wx,-.4,26.5,3.4);c.fill();});
     if(ok(S8Bus)){
       c.filter='brightness('+(1-dark).toFixed(3)+') saturate(.75)';
       function body(){c.save();c.translate(-222,-146);c.clip(s8BodyCut);c.drawImage(S8Bus,0,0);c.restore();}
       if(lift>1.0001){
         c.save();c.beginPath();c.rect(-240,-230,480,201);c.clip();
-        c.translate(0,-29);c.scale(1,lift);c.translate(0,29);body();journeyBusCast(c,t>=683.95&&t<711.92?1:0,t);c.restore();
+        c.translate(0,-29);c.scale(1,lift);c.translate(0,29);body();journeyBusCast(c,t>=683.80&&t<711.92?1:0,t);c.restore();
         c.save();c.beginPath();c.rect(-240,-29,480,42);c.clip();body();c.restore();
-      }else{body();journeyBusCast(c,t>=683.95&&t<711.92?1:0,t);}
+      }else{body();journeyBusCast(c,t>=683.80&&t<711.92?1:0,t);}
       var speedDist=t>=704.7?s8BusRuralWorld(t):
         t<683.8?s8BusX(t)+panoOff(S8Spring,t):s8BusX(t)+X(t)-X(683.8);
       c.filter='none';
@@ -10223,15 +10255,23 @@ function s8BusDraw(c,t){
       if(open>.005){
         // Sliding front entrance in the real door jambs (source x330–364);
         // the cutout must not extend into the windshield or below the chassis.
-        c.save();c.beginPath();c.rect(110,-128,29,106);c.clip();
-        var well=c.createLinearGradient(0,-128,0,-22);
-        well.addColorStop(0,'#34404b');well.addColorStop(.67,'#26292c');well.addColorStop(1,'#494640');
-        fr(c,110,-128,29,106,well);
-        fr(c,110,-46,29,2.8,'#b2a58c');fr(c,110,-34,29,2.5,'#92816a');
-        fr(c,110,-24,29,2,'#c8b69b');
-        c.drawImage(S8Bus,332,35,14.5,82,110-13.5*open,-128,14.5,106);
-        c.drawImage(S8Bus,346.5,35,14.5,82,124.5+13.5*open,-128,14.5,106);
+        c.save();c.beginPath();c.rect(108,-114,35,86);c.clip();
+        var well=c.createLinearGradient(0,-114,0,-28);
+        well.addColorStop(0,'#747f83');well.addColorStop(.55,'#535c60');well.addColorStop(1,'#494640');
+        fr(c,108,-114,35,86,well);
+        fr(c,108,-114,3,86,'#3b444a');fr(c,140,-114,3,86,'#363c40');fr(c,114,-103,1.4,48,'#aaa69a');fr(c,108,-52,35,2.8,'#b2a58c');fr(c,108,-40,35,2.5,'#92816a');
+        fr(c,108,-29,35,2,'#c8b69b');
+        c.drawImage(S8Bus,330,32,17.5,86,108-17.5*open,-114,17.5,86);
+        c.drawImage(S8Bus,347.5,32,17.5,86,125.5+17.5*open,-114,17.5,86);
         c.restore();
+        // Lower retractable step forward of the source wheel arch. It remains
+        // part of the bus, not a mask over a traveler's shoe.
+        if(open>.65){
+          c.fillStyle='#495255';c.beginPath();c.moveTo(126,-28);
+          c.lineTo(143,-28);c.lineTo(149,-6);c.lineTo(128,-6);c.closePath();c.fill();
+          fr(c,126,-28,17,2,'#b4ab9a');fr(c,127,-19,19,3,'#b8ae9c');
+          fr(c,128,-10,21,3,'#a79f90');
+        }
       }
       c.filter='brightness('+(1-dark).toFixed(3)+') saturate(.75)';
       [[-133,-25,25],[99,-25,25]].forEach(function(q){
@@ -10250,10 +10290,8 @@ function circleWheel(c,q,distance){
   // Full tyre silhouette has a stable contact at y=0. Rotating source pixels
   // only inside the hub prevents the sprite's transparent wheel fringe from
   // rotating into, or out of, the road.
-  var tyre=c.createRadialGradient(0,0,8,0,0,r);
-  tyre.addColorStop(0,'#64605a');tyre.addColorStop(.66,'#373633');
-  tyre.addColorStop(.94,'#29292a');tyre.addColorStop(1,'#22252a');
-  c.fillStyle=tyre;circ(c,0,0,r);c.fill();
+  // The source tire already has a complete alpha silhouette and painted
+  // wheel arch. Only rotate the hub, never paint a second tire on top.
   c.save();circ(c,0,0,16.2);c.clip();c.rotate(distance/r);
   c.drawImage(S8Bus,sourceX-16.2,sourceY-16.2,32.4,32.4,-16.2,-16.2,32.4,32.4);
   c.restore();c.restore();
@@ -10276,15 +10314,15 @@ function s8PaperForeground(c,p,rect){
 // threshold to road may be visible below the sill, forward of the wheel.
 function j16BusWheelClear(c,bx,by,k){
   c.beginPath();c.rect(-10000,-10000,20000,20000);
-  c.moveTo(bx+120.8*k,by-26*k);
-  c.arc(bx+96*k,by-26*k,24.8*k,0,Math.PI*2);
+  c.moveTo(bx+124*k,by-25*k);
+  c.arc(bx+99*k,by-25*k,25*k,0,Math.PI*2);
   c.closePath();c.clip('evenodd');
 }
 function j16BusDoorClip(c,bx,by,k,op,outer){
   outer=outer||0;
-  var left=124.5-13.5*op,right=124.5+13.5*op+outer*36,
-      bottom=-29+outer*39;
-  c.beginPath();c.rect(bx+left*k,by-111*k,(right-left)*k,(bottom+111)*k);
+  var left=125.5-17.5*op,right=125.5+17.5*op+outer*36,
+      bottom=-28+outer*39;
+  c.beginPath();c.rect(bx+left*k,by-114*k,(right-left)*k,(bottom+114)*k);
   c.clip();j16BusWheelClear(c,bx,by,k);
 }
 
@@ -10313,17 +10351,17 @@ function j17TailWalker(c,name,p,t,phase,shade,inside,compressed,bodyHeight,trans
 }
 function j17BusContact(c,t,rural){
   var x=rural?PA(s8BusRuralWorld(711.93)):VW*TX+(s8BusX(t)-VW*TX)/ACTSC,
-    y=s1Y(s8BusY(t)),k=fitK(c,x,y,438/7.52,359);
+    y=s1Y(s8BusY(t)),k=fitK(c,x,y,438/9.4/J23BusScale,359);
   return {x:x,y:y,k:k,world:PANOOFF+VW*TX+(x-VW*TX)*ACTSC,
-    door:PANOOFF+VW*TX+(x+124.5*k-VW*TX)*ACTSC,
-    stair:378-22*k*ACTSC};
+    door:PANOOFF+VW*TX+(x+125.5*k-VW*TX)*ACTSC,
+    stair:s8BusY(t)-28*k*ACTSC};
 }
 function j17DoorAperture(c,b,op){
-  c.beginPath();c.rect(b.x+(124.5-13.5*op)*b.k,b.y-111*b.k,27*op*b.k,82*b.k);c.clip();
+  c.beginPath();c.rect(b.x+(125.5-17.5*op)*b.k,b.y-114*b.k,35*op*b.k,86*b.k);c.clip();
   j16BusWheelClear(c,b.x,b.y,b.k);
 }
 function s8SpringCast(c,t){
-  var p=s8SpringPark(),stop=s8BusStop(),toward=j10PlanePPM('spring',378)*7.52*124.5/438,
+  var p=s8SpringPark(),stop=s8BusStop(),toward=j10PlanePPM('spring',378)*9.4*125.5/438*J23BusScale,
       wait=stop+toward+59,door=stop+toward;
   var route=[
     [678.05,p+44,394],[678.64,p+99,396],[679.18,p+168,396],
@@ -10338,29 +10376,16 @@ function s8SpringCast(c,t){
     actor.dir=t<681.72?1:-1;
     if(t>=682.28){
       var b=j17BusContact(c,t,false),op=s8BusDoor(t);
-      var climb=sst(682.65,683.75,t),inner=sst(683.22,683.90,t);
-      actor.x=lerp(door+59,b.door+9,sst(682.28,683.70,t))-18*sst(683.70,684.00,t);
+      var align=sst(682.28,683.05,t),climb=sst(683.05,683.75,t);
+      actor.x=lerp(wait,b.door+8*b.k*ACTSC,align);
       actor.y=lerp(396,b.stair,climb);
-      var xx=PA(actor.x),yy=s1Y(actor.y),ref=s1Y(393),height=1.7*j12LocalPPM(c,xx,ref),
-          cycle=s1Wrap(.30+actor.d/(height*.78),1);
+      var xx=PA(actor.x),yy=s1Y(actor.y),ref=s1Y(393),height=1.7*j12LocalPPM(c,xx,ref);
       var board=function(){
-        c.save();
-        // The standing adult is outside the body until feet reach the raised
-        // sill. Conceal it progressively behind the actual door jamb, never
-        // by changing the height. The wheel has a different, opaque layer.
-        if(inner>.001){
-          var left=lerp(b.x+92*b.k,b.x+(110+13.5*(1-op))*b.k,inner),
-              right=lerp(xx+height*.50,b.x+(139-13.5*(1-op))*b.k,inner),
-              bottom=lerp(yy+height*.04,b.y-20*b.k,inner);
-          c.beginPath();c.rect(left,Math.min(yy-height*1.08,b.y-128*b.k),
-             Math.max(.05,right-left),Math.max(.05,bottom-Math.min(yy-height*1.08,b.y-128*b.k)));c.clip();
-        }
-        if(climb>.30)j16BusWheelClear(c,b.x,b.y,b.k);
-        if(climb<.2)b20Shadow(c,xx,yy+.35,height*.25,1.5,.26);
+        var cycle=t<683.05?s1Wrap(.30+actor.d/(height*.78),1):.267+.068*climb;
+        if(t<683.05)b20Shadow(c,xx,yy+.35,height*.24,1.5,.28);
         j9GaitAt(c,'man',xx,yy,height,-1,cycle,'sepia(.21) saturate(.70) brightness(.87) contrast(1.07)');
-        c.restore();
       };
-      if(op>.02&&!j4Register(c,b.x,b.y+.6,board,'v21 spring upright bus boarding'))board();
+      if(t<683.80&&op>.02&&!j4Register(c,b.x,b.y+.6,board,'v23 whole bus boarding'))board();
     }else j17TailWalker(c,'Hao · rental to bus',actor,t,.11,1,false,1);
   }
   s8BusDraw(c,t);
@@ -10399,11 +10424,13 @@ function s8Swift(c,t){
           c.beginPath();poly.forEach(function(q,i){if(i)c.lineTo(q[0]*k-width/2,q[1]*k-hh);else c.moveTo(q[0]*k-width/2,q[1]*k-hh);});c.closePath();
         }
         c.save();c.translate(-width/2,-hh);c.scale(k,k);c.filter=grade;
-        j14USPoints(c,poly);c.clip();j18Cabin(c,333,28,548,264,true);c.restore();
+        j14USPoints(c,poly);c.clip();j21LaxCabin(c,333,28,548,264,true);c.restore();
         function leaf(){
           c.save();c.translate(-width/2,-hh);c.scale(k,k);c.filter=grade;
-          c.translate(...hinge);c.transform(1-.62*door,-.10*door,0,1,0,0);c.translate(-hinge[0],-hinge[1]);
+          c.translate(...hinge);c.transform(1-.52*door,-.17*door,0,1,0,0);c.translate(-hinge[0],-hinge[1]);
           j14USPoints(c,poly);c.clip();c.drawImage(im,0,0);c.restore();
+          c.save();c.translate(-width/2,-hh);c.scale(k,k);c.translate(...hinge);c.transform(1-.52*door,-.17*door,0,1,0,0);c.translate(-hinge[0],-hinge[1]);
+          c.strokeStyle='rgba(54,58,58,.86)';c.lineWidth=3.2;j14USPoints(c,poly);c.stroke();c.restore();
         }
         var active=t>=676.55&&t<678.05;
         leaf();
@@ -10412,24 +10439,17 @@ function s8Swift(c,t){
           // the subsequent walk. The avatar faces forward throughout; the
           // hips extend only after the leading shoe reaches the path.
           var e=sst(676.55,678.05,t),ax=416*k-width/2,sill=264*k-hh,ground=394-y,
-              h=1.7*j10PlanePPM('spring',393),f=h/230,
-              lead=sst(.05,.57,e),follow=sst(.42,.93,e),rise=sst(.16,.91,e),
-              px=lerp(ax,44,e),hipY=lerp(sill-15*f,ground-116*f,rise),
-              frontX=lerp(ax+8*f,44+13*f,lead),
-              frontY=lerp(sill,ground,lead)-7*f*Math.sin(Math.PI*lead),
-              rearX=lerp(ax-13*f,44-12*f,follow),
-              rearY=lerp(sill,ground,follow)-6*f*Math.sin(Math.PI*follow),
-              footA=[(rearX-px)/f,(rearY-hipY)/f,-.08*Math.sin(Math.PI*follow)],
-              footB=[(frontX-px)/f,(frontY-hipY)/f,.08*Math.sin(Math.PI*lead)],
-              showing=sst(.03,.91,e),
-              L=lerp(333*k-width/2,px-h*.58,showing),
-              R=lerp((546+(333-546)*(1-.62*door))*k-width/2,px+h*.60,showing),
-              T=e<.12?-hh+28*k:Math.min(-hh+28*k,hipY-h*.64),
-              B=lerp(sill+1,ground+3,sst(.13,.91,e));
-          if(lead>.45)b20Shadow(c,px,lerp(sill,ground,rise)+.25,h*.23,1.5,.29*sst(.45,.86,lead));
-          c.save();c.beginPath();c.rect(L,T,Math.max(.05,R-L),Math.max(.05,B-T));c.clip();
-          j19Rig(c,'gray',px,hipY,h,1,[footA,footB],.20*(1-rise),'sepia(.21) saturate(.70) brightness(.87)');
-          c.restore();
+              h=1.7*j10PlanePPM('spring',393),emerge=sst(.06,.76,e),
+              px=lerp(ax+10,44,emerge),foot=lerp(0,ground,sst(.09,.68,e));
+          // The door swings open before the first complete exterior pose.
+          // Two upright strides lead away, never fabricating a headless slice
+          // or kneeling over the sill. A full vehicle-size seat remains visible.
+          if(e>.10){
+            var cycle=.27+.53*emerge;
+            b20Shadow(c,px,foot+.35,h*.23,1.5,.29);
+            j9GaitAt(c,'man',px,foot,h,1,cycle,'sepia(.21) saturate(.70) brightness(.87) contrast(1.07)');
+          }
+
         }
       }
     }else drawCar(c,'swift',0,0,(s8SwiftWorld(t)-s8SpringPark())*.12,{drv:t<677.36},{col:'#929896'});
@@ -10507,41 +10527,38 @@ function s8RuralCast(c,t){
 // layer once he has cleared the vehicle's front and reached the shelter path.
 function s8RuralAlight(c,t,foreground){
   if(t<711.93)return;
-  var bx=PA(s8BusRuralWorld(711.93)),by=s1Y(378),k=fitK(c,bx,by,438/7.52,359),
-      doorX=s8BusRuralWorld(711.93)+124.5*k*ACTSC,
+  var bx=PA(s8BusRuralWorld(711.93)),by=s1Y(378),k=fitK(c,bx,by,438/9.4/J23BusScale,359),
+      doorX=s8BusRuralWorld(711.93)+125.5*k*ACTSC,
       nose=s8BusRuralWorld(711.93)+206*k*ACTSC,
-      farGround=359;
+      farGround=359,step=378-28*k*ACTSC;
   var route=[
-    [711.93,doorX-7,357],[712.20,doorX+1,358],
-    [712.54,doorX+18,367],[712.92,doorX+36,376],
-    [713.56,nose+24,373],[714.12,nose+48,359],
+    [711.93,doorX+8*k*ACTSC,step],[712.20,doorX+8*k*ACTSC,step+9],
+    [712.54,doorX+8*k*ACTSC,367],[712.92,doorX+32,381],
+    [713.56,nose+27,379],[714.12,nose+55,359],
     [715.50,nose+91,farGround],[716.35,nose+115,farGround],
     [719.4,nose+182,farGround],[725.4,nose+306,farGround],
     [731.1,nose+384,farGround],[735.2,nose+442,farGround],[739.4,nose+481,farGround]];
   var q=j13MonotoneRoute(route,t);q.dir=1;
   var xx=PA(q.x),yy=s1Y(q.y),ref=s1Y(359),
       h=1.70*j12LocalPPM(c,xx,ref),
-      emerge=sst(712.12,712.93,t),
-      grade='sepia(.16) saturate(.66) brightness(.79) contrast(1.12)';
+      grade='sepia(.16) saturate(.75) brightness(.83) contrast(1.13)';
   if(!s1Onscreen(xx,90))return;
   var paint=function(){
-    c.save();
-    if(emerge<.999){
-      // Reveal grows outward from the bus doorway, not by scaling the person.
-      var L=lerp(bx+110*k,xx-h*.55,emerge),R=lerp(bx+139*k,xx+h*.55,emerge),
-          T=Math.min(by-128*k,yy-h*1.10),B=lerp(by-20*k,yy+3,emerge);
-      c.beginPath();c.rect(L,T,Math.max(.05,R-L),Math.max(.05,B-T));c.clip();
-      if(emerge>.10)j16BusWheelClear(c,bx,by,k);
-    }
-    if(emerge>.25)b20Shadow(c,xx,yy+.35,h*.23,1.3,.34*sst(.25,.85,emerge));
-    j9GaitAt(c,'man',xx,yy,h,1,s1Wrap(q.d/(h*.78)+.137,1),grade);
-    c.restore();
+    var onStep=t<712.54,cycle=onStep?.265+.068*sst(711.93,712.54,t):s1Wrap(q.d/(h*.78)+.137,1);
+    b20Shadow(c,xx,yy+.35,h*.23,1.3,.30*sst(712.12,712.9,t));
+    j9GaitAt(c,'man',xx,yy,h,1,cycle,grade);
   };
   // Only the doorstep/crossing in front of the parked vehicle is a near
   // layer. After clearance the actor stays on the paved verge, so subsequent
   // moving vehicles pass wholly in front rather than through the person.
   if(t<714.12){if(!j4Register(c,bx,by+.6,paint,'v21 alighting doorway'))paint();}
-  else if(!j4Register(c,xx,yy,paint,'v21 paddy pavement walk'))paint();
+  else {
+    var cx=VW*TX+(s8BusX(t)-VW*TX)/ACTSC,cy=s1Y(s8BusY(t)),
+        ck=fitK(c,cx,cy,438/9.4/J23BusScale,359),
+        L=cx-213*ck,R=cx+203*ck,top=cy-137*ck,bottom=cy-29*ck;
+    if(xx-h*.30>=L&&xx+h*.30<=R&&yy-h>=top&&yy<cy)return;
+    if(!j4Register(c,xx,yy,paint,'v23 paddy pavement walk'))paint();
+  }
 }
 function j13MonotoneRoute(route,t){
   var total=0,i=0;while(i<route.length-2&&t>=route[i+1][0]){
@@ -11673,6 +11690,19 @@ function a20Ground(p,world){
   if(p.img===S1Hutong||p.img===S1Shops)return 339;
   return 352;
 }
+var J23EarlyTiles=new Map();
+function j23EarlyBasketTile(im,f){
+  var id=f[0]+':'+f[1],tile=J23EarlyTiles.get(id);if(tile)return tile;
+  tile=mk(256,256);var g=tile.getContext('2d');g.drawImage(im,f[0],f[1],256,256,0,0,256,256);
+  try{var data=g.getImageData(0,0,256,256),src=new Uint8ClampedArray(data.data),dst=data.data;
+    var at=(x,y)=>(y*256+x)*4;
+    for(var y=103;y<238;y++)for(var x=16;x<240;x++){var i=at(x,y);if(src[i+3]>24)continue;
+      var l=0,r=0,u=0,d=0;for(var k=1;k<=12;k++){if(!l&&src[at(x-k,y)+3]>220)l=k;if(!r&&src[at(x+k,y)+3]>220)r=k;if(!u&&src[at(x,y-k)+3]>220)u=k;if(!d&&src[at(x,y+k)+3]>220)d=k;}
+      if(!((l&&r&&l+r<=(y<175?18:9))||(u&&d&&u+d<=(y<175?25:18))))continue;
+      var opts=[[l,x-l,y],[r,x+r,y],[u,x,y-u],[d,x,y+d]].filter(q=>q[0]);opts.sort((a,b)=>a[0]-b[0]);var nearest=at(opts[0][1],opts[0][2]);for(var ch=0;ch<3;ch++)dst[i+ch]=src[nearest+ch];dst[i+3]=255;
+    }g.putImageData(data,0,0);
+  }catch(e){}J23EarlyTiles.set(id,tile);return tile;
+}
 function a20PaintedWalker(c,key,world,ground,dist,dir,phase,grade,idle,bandOverride){
   var p=PANOACTIVE,y=s1Y(ground),x=s1X(world),band=bandOverride||p.band||a20Ground(p,world);
   if(!s1Onscreen(x,110))return;
@@ -11684,7 +11714,7 @@ function a20PaintedWalker(c,key,world,ground,dist,dir,phase,grade,idle,bandOverr
   var row=A20Art.rows[key],label=A20Names[key]||('Pedestrian '+key);
   if(['bjA','hs25','via','street'].includes(p.id))grade=((grade&&grade!=='none')?grade+' ':'')+'contrast(1.22) saturate(1.12) brightness(.94)';
   if(row&&ok(A20Images[row[0]])){
-    var seq=[0,1,2,3,4,5];
+    var seq=key==='basket'?[0,1,2,4,5]:[0,1,2,3,4,5];
     // S26: idle parents visibly shift weight: pose alternates 5<->4<->3 on a slow
     // per-person cycle, with sway rotation and side shift, feet planted.
     var idleSeq=[5,5,4,5,3,5];
@@ -11696,7 +11726,8 @@ function a20PaintedWalker(c,key,world,ground,dist,dir,phase,grade,idle,bandOverr
       c.fillStyle='rgba(67,47,42,.26)';ell(c,0,.007,.31,.032);c.fill();
       if(grade)c.filter=grade;
       c.scale(k,k*base);
-      c.drawImage(A20Images[row[0]],f[0],f[1],256,256,-f[2],-f[3],256,256);
+      if(key==='basket'){c.filter=(grade?grade+' ':'')+'contrast(1.08) brightness(.83)';c.drawImage(j23EarlyBasketTile(A20Images[row[0]],f),-f[2],-f[3],256,256);}
+      else c.drawImage(A20Images[row[0]],f[0],f[1],256,256,-f[2],-f[3],256,256);
       c.restore();
     },band);
     return;
@@ -11879,7 +11910,21 @@ function a20Vehicle(c,key,x,y,dir,distance,band,grade,boarding){
     g.addColorStop(0,'rgba(44,32,31,.31)');g.addColorStop(1,'rgba(44,32,31,0)');
     c.save();c.scale(1,.034);fr(c,-q[2]*.55,-q[2]*.5,q[2]*1.1,q[2],g);c.restore();
     if(grade)c.filter=grade;
-    c.drawImage(im,q[0],q[1],q[2],q[3],q[0]-n,q[1]-p.base,q[2],q[3]);
+    if(key==='shuttle'&&CURSEG==='lax'){
+      // The original shuttle atlas includes a white rectangular matte beneath
+      // its chassis. Clip to body, step and both true wheel outlines; leave
+      // axle clearance transparent so the road is visible, not solid paper.
+      c.save();c.translate(q[0]-n,q[1]-p.base);c.beginPath();
+      c.moveTo(5,189);c.lineTo(11,13);c.lineTo(38,8);c.lineTo(447,8);
+      c.lineTo(481,12);c.lineTo(513,26);c.lineTo(540,57);
+      c.lineTo(571,95);c.lineTo(598,108);c.lineTo(649,117);
+      c.lineTo(660,122);c.lineTo(660,185);c.lineTo(629,188);
+      c.lineTo(499,188);c.lineTo(499,195);c.lineTo(421,195);
+      c.lineTo(421,188);c.lineTo(5,188);c.closePath();
+      c.moveTo(193+34,182);c.arc(193,182,34,0,TAU);
+      c.moveTo(592+34,181);c.arc(592,181,34,0,TAU);c.clip();
+      c.drawImage(im,q[0],q[1],q[2],q[3],0,0,q[2],q[3]);c.restore();
+    }else c.drawImage(im,q[0],q[1],q[2],q[3],q[0]-n,q[1]-p.base,q[2],q[3]);
     p.hubs.forEach(function(w){
       var r=w[3]||w[2]*.58;
       c.save();c.translate(w[0]-n,w[1]-p.base);circ(c,0,0,r);c.clip();
@@ -11894,16 +11939,10 @@ function a20Vehicle(c,key,x,y,dir,distance,band,grade,boarding){
       function seated(op,aperture,windowMask){
         if(op<=.001)return;
         c.save();poly(windowMask||(aperture?doorPts:glass));c.clip();
-        var W=WS.herocase16;
-        if(ok(W.im)&&W.fw){
-          c.filter=aperture?'brightness(.85) saturate(.83)':'brightness(.76) saturate(.76)';
-          // Same traveler and position behind door opening/glazing. Body
-          // below roof remains visible before the actual door covers it.
-          c.drawImage(W.im,92,0,70,127,196,25,44,78);
-          if(aperture){c.drawImage(W.im,109,122,45,64,206,91,39,21);}
-          c.filter='none';
-          if(!aperture)fr(c,196,20,47,40,'rgba(184,198,196,.16)');
-        }
+        c.fillStyle='rgba(49,54,51,.88)';ell(c,222,38,15,18);c.fill();
+        c.beginPath();c.moveTo(211,51);c.quadraticCurveTo(198,56,197,79);
+        c.lineTo(246,79);c.quadraticCurveTo(245,57,233,52);c.closePath();c.fill();
+        if(!aperture)fr(c,196,20,47,40,'rgba(184,198,196,.14)');
         c.restore();
       }
       var open=boarding.door;
@@ -11912,7 +11951,7 @@ function a20Vehicle(c,key,x,y,dir,distance,band,grade,boarding){
         // Rear passenger door aperture: protect the roof and adjacent trunk.
         c.save();poly(doorPts);c.clip();
         var interior=c.createLinearGradient(162,25,272,130);
-        interior.addColorStop(0,'#56524e');interior.addColorStop(.50,'#3b3935');interior.addColorStop(1,'#262826');
+        interior.addColorStop(0,'#96918a');interior.addColorStop(.50,'#696560');interior.addColorStop(1,'#454442');
         fr(c,157,18,120,116,interior);
         c.fillStyle='#77716a';rrect(c,183,78,63,37,8);c.fill();
         fr(c,181,117,69,5,'#bbb29e');
@@ -11929,7 +11968,7 @@ function a20Vehicle(c,key,x,y,dir,distance,band,grade,boarding){
         c.save();c.translate(274,61);c.transform(kDoor,-.13*open,0,1,0,0);c.translate(-274,-61);
         poly(doorPts);c.clip();c.filter='brightness(.91)';c.drawImage(im,q[0],q[1],q[2],q[3],0,0,q[2],q[3]);c.restore();
         c.strokeStyle='#715131';c.lineWidth=2;c.beginPath();c.moveTo(274+(157-274)*kDoor,61-(157-274)*.13*open);c.lineTo(274+(158-274)*kDoor,132-(158-274)*.13*open);c.stroke();
-        var turningGlass=glass.map(function(q){return [274+(q[0]-274)*kDoor,q[1]-(q[0]-274)*.13*open];});seated(boarding.seated,false,turningGlass);
+        // Occupant stays fixed in registered interior, never in swinging door glass.
       }
       c.restore();
     }
@@ -11972,14 +12011,14 @@ function j7Trolley(c,x,y,distance,w){
 function a20Traffic(c,t){
   if(!PANOACTIVE)return;
   if(s1Plate()===S1Cross)j14TrolleyWire(c,390);
-  if(s1Plate()===S1Cross&&t>=33.0&&t<=40.7){
-    var a=panoOff(A20Cross,33.0),b=panoOff(A20Cross,40.7),start=a-310,end=b+VW+310;
-    var d=(end-start)*(t-33.0)/7.7;
+  if(s1Plate()===S1Cross&&t>=35.3&&t<=42.95){
+    var a=panoOff(A20Cross,35.3),b=panoOff(A20Cross,42.95),start=a-310,end=b+VW+310;
+    var d=(end-start)*(t-35.3)/7.65;
     j7Trolley(c,s1X(start+d),s1Y(390),d,445/ACTSC);
   }
-  if(s1Plate()===S1Cross&&t>=41.05&&t<=48.8){
-    var a=panoOff(A20Cross,41.05),b=panoOff(A20Cross,48.8),start=a-290,end=b+VW+290;
-    var d=(end-start)*(t-41.05)/7.75;
+  if(s1Plate()===S1Cross&&t>=43.25&&t<=49.07){
+    var a=panoOff(A20Cross,43.25),b=panoOff(A20Cross,49.07),start=a-290,end=b+VW+290;
+    var d=(end-start)*(t-43.25)/5.82;
     a20Vehicle(c,'bus',s1X(start+d),s1Y(390),1,d,390,'saturate(.83) sepia(.06)');
   }
   if(PANOACTIVE===A20Airport){
@@ -12020,7 +12059,7 @@ function a20Parked(c){
     c.restore();
   });
 }
-var L13PLAT=190.25,L13STOP=530;
+var L13PLAT=190.25,L13STOP=530-(1680+95*.5)*(.51-795/2068);
 function j8Line13TrainX(t){
   var u=clamp((t-82.6)/(93.9-82.6),0,1);
   var depart=Math.max(0,t-96.68);
@@ -12036,7 +12075,7 @@ function j14PlatformPassenger(c,px,py,dist,inside,dir,units){
   var art=ok(J18PlatformPassenger)?J18PlatformPassenger:J14WalkArt.man;
   if(!ok(art))return;
   var phase=inside>=.999?2:inside===-1?4:Math.floor(s1Wrap(Math.abs(dist)/39,1)*32);
-  var k=44.5/230*(units||1);
+  var k=60.3/230*(units||1);
   c.save();c.translate(px,py);c.scale(dir*k,k);c.imageSmoothingQuality='high';c.globalAlpha=1;c.filter='contrast(1.26) saturate(1.04) brightness(.96)';
   if((inside===-1||inside>=.999)&&ok(J19PlatformStand))c.drawImage(J19PlatformStand,-104,-244,208,256);
   else c.drawImage(art,(phase%8)*208,Math.floor(phase/8)*256,208,256,-104,-J14WalkFeet.man[phase],208,256);
@@ -12044,48 +12083,39 @@ function j14PlatformPassenger(c,px,py,dist,inside,dir,units){
 }
 function a20Train(c,p,t){
   var im=A20Images.metro;if(!ok(im))return;
-  var x=j8Line13TrainX(t)-PANOOFF,w=795,h=w*im.naturalHeight/im.naturalWidth;
-  const k=w/im.naturalWidth,dx=1680,dy=55,dw=95,dh=126;
-  var doorX=L13STOP+(dx+dw*.5)*k-PANOOFF;
-  var baseY=L13PLAT-h+(dy+dh-5)*k;
-  // Passenger walks along the solid platform as the train arrives, toward
-  // the same fixed world stop. The threshold is only a shallow step above
-  // the platform floor (not a full wheel-height jump). Remain visibly within
-  // the open doorway until opaque metal closing leaves occlude him.
-  // V19: short approach completes before the train reaches its stop.
-  // Wait with feet on the near platform, aligned with the actual aperture.
-  // During opening the passenger stays planted; only when doors are fully
-  // open does he take one forward diagonal step (no walk across a solid side).
-  var approach=sst(90.05,92.45,t),d=46*approach;
-  var ingress=sst(94.46,95.91,t),passX=doorX+52-d-6*ingress;
-  // One station platform plane, above the rails and level with the carriage
-  // threshold apart from the small boarding step. No scaling during boarding.
-  var platformY=177.0;
-  var step=sst(0,.95,ingress),passY=lerp(platformY,baseY+.9,step);
-  var gaitDistance=d+16*ingress,pose=t>=92.55&&t<94.46?-1:ingress;
-  // Switch to the aperture clip only when the whole body fits the open door;
-  // at that instant both layers have identical world/foot coordinates.
-  var visible=t<96.64,arrived=ingress>=.95;
+  const k=.51,dx=1680,dy=55,dw=100,dh=126,w=im.naturalWidth*k,h=im.naturalHeight*k;
+  var x=j8Line13TrainX(t)-PANOOFF,trainTop=171.8-(dy+dh-5)*k;
+  var doorX=L13STOP+(dx+dw*.5)*k-PANOOFF,baseY=trainTop+(dy+dh-5)*k;
+  // Full adult approaches and waits outside a near-side station doorway.
+  // The door is tall enough for the adult, and the entry never shrinks him.
+  var approach=sst(90.05,92.45,t),d=68*approach;
+  var ingress=sst(94.47,95.52,t),interior=sst(95.60,96.02,t);
+  var passX=doorX+104-d-36*ingress-(dw*k*.5+23)*interior;
+  var passY=lerp(177.0,baseY+.15,ingress);
+  var gaitDistance=d+36*ingress+24*interior,pose=(t>=92.55&&t<94.47)||(ingress>=.995&&interior<.01)?-1:0;
+  var door=sst(93.94,94.42,t)*(1-sst(96.12,96.64,t));
+  // A fixed train wall, not the moving door leaves, hides the already
+  // boarded passenger as he steps sideways into the carriage interior.
+  var inside=ingress>=.995,visible=t<96.02;
   c.save();
-  if(x+w>=0&&x<=VW)c.drawImage(im,x,L13PLAT-h,w,h);
-  // The train is on the far track behind a raised platform, not underneath
-  // a levitating passenger. Reuse the actual station concrete texture; the
-  // existing front glass/posts are rendered afterward at native registration.
+  if(x+w>=0&&x<=VW){
+    c.save();c.beginPath();c.rect(-10,-100,VW+20,L13PLAT+100);c.clip();
+    c.drawImage(im,x,trainTop,w,h);c.restore();
+  }
   if(ok(p.im)){
     var pk=H/p.im.naturalHeight;
     c.save();
-    c.beginPath();c.rect(0,169.5,VW,L13PLAT-169.5);c.clip();
-    c.drawImage(p.im,PANOOFF/pk,192/pk,VW/pk,12/pk,0,169.5,VW,L13PLAT-169.5);
-    var shade=c.createLinearGradient(0,169.5,0,L13PLAT);
+    c.beginPath();c.rect(0,175.8,VW,L13PLAT-175.8);c.clip();
+    c.drawImage(p.im,PANOOFF/pk,192/pk,VW/pk,12/pk,0,175.8,VW,L13PLAT-175.8);
+    var shade=c.createLinearGradient(0,175.8,0,L13PLAT);
     shade.addColorStop(0,'rgba(194,167,116,.2)');shade.addColorStop(.20,'rgba(48,53,54,.22)');
-    shade.addColorStop(1,'rgba(49,52,57,.55)');c.fillStyle=shade;c.fillRect(0,169.5,VW,L13PLAT-169.5);
-    c.fillStyle='rgba(222,201,153,.65)';c.fillRect(0,169.5,VW,1.1);
+    shade.addColorStop(1,'rgba(49,52,57,.55)');c.fillStyle=shade;c.fillRect(0,175.8,VW,L13PLAT-175.8);
+    c.fillStyle='rgba(222,201,153,.65)';c.fillRect(0,175.8,VW,1.1);
     c.restore();
   }
-  const door=sst(93.94,94.42,t)*(1-sst(96.10,96.64,t));
   if(door>.001){
     c.save();
-    c.translate(x+dx*k,L13PLAT-h+dy*k);c.scale(k,k);
+    c.translate(x+dx*k,trainTop+dy*k);c.scale(k,k);
     c.beginPath();c.rect(0,0,dw,dh);c.clip();
     const carriage=c.createLinearGradient(0,0,0,dh);
     carriage.addColorStop(0,'#675646');carriage.addColorStop(.11,'#a19474');
@@ -12094,19 +12124,18 @@ function a20Train(c,p,t){
     c.fillStyle='#a89d7b';c.fillRect(0,111,dw,3);
     c.fillStyle='#283331';c.fillRect(0,115,dw,11);
     c.fillStyle='#b5ab96';c.fillRect(0,123,dw,3);
-    // When the body has entered the aperture it is painted under the leaves.
-    if(visible&&arrived)j14PlatformPassenger(c,(passX-(x+dx*k))/k,(passY-(L13PLAT-h+dy*k))/k,gaitDistance,pose,-1,1/k);
-    const half=dw/2,slide=half*.86*door;
+    // Body is fully aligned inside the aperture before moving behind the
+    // fixed inner left jamb. No closing door panel ever clips a passenger.
+    if(visible&&inside)j14PlatformPassenger(c,(passX-(x+dx*k))/k,(passY-(trainTop+dy*k))/k,gaitDistance,pose,-1,1/k);
+    const half=dw/2,slide=half*.985*door;
     c.drawImage(im,dx,dy,half,dh,-slide,0,half,dh);
     c.drawImage(im,dx+half,dy,half,dh,half+slide,0,half,dh);
     c.restore();
   }
-  if(visible&&!arrived&&passX>-70&&passX<VW+70){
-    // A narrow foot contact shadow shares the platform plane.
-    c.save();c.fillStyle='rgba(37,30,26,.31)';ell(c,passX,passY+.35,8,1.25);c.fill();c.restore();
+  if(visible&&!inside&&passX>-70&&passX<VW+70){
+    c.save();c.fillStyle='rgba(37,30,26,.31)';ell(c,passX,passY+.35,10,1.25);c.fill();c.restore();
     j14PlatformPassenger(c,passX,passY,gaitDistance,pose,-1);
   }
-  // The platform edge/canopy remain foreground, never an extra passenger.
   if(ok(p.im)){
     var pk=H/p.im.naturalHeight;
     c.drawImage(p.im,PANOOFF/pk,(L13PLAT-.8)/pk,VW/pk,5/pk,0,L13PLAT-.8,VW,5);
@@ -12228,9 +12257,9 @@ function a20March(c,t){
   // [world lead position, pavement depth, real stature, width, unique art,
   // gait wavelength in logical distance, initial phase, local paint grade]
   var people=[
-    [410,359,1.84,1.04,6,46,.08,'contrast(1.23) saturate(1.16)'],
-    [543,362,1.75,1.03,2,46,.11,'contrast(1.38) saturate(1.14) brightness(.88)'],
-    [690,356,1.71,.99,0,46,.10,'contrast(1.22) saturate(1.08)']
+    [410,359,1.84,1.02,6,46,.07,'contrast(1.23) saturate(1.16)'],
+    [543,362,1.75,1.00,2,46,.32,'contrast(1.38) saturate(1.14) brightness(.88)'],
+    [690,356,1.71,1.00,0,46,.57,'contrast(1.22) saturate(1.08)']
   ];
   var roster=people.map(function(q){
     return [q[0]+march,q[1],Math.abs(march+245)/q[5]+q[6],q[2],q[7],q[3],q[4]];
@@ -12255,10 +12284,10 @@ function j10ExamWaiter(c,a,t){
 }
 function a20ExamCast(c,t){
   var actors=[];
-  for(var i=0;i<14;i++){
-    var rr=rng(9780+i*193),at=-5.7+i*.95,lane=Math.floor(i/2)%3,side=i%2===0?-1:1,age=t-at;
+  for(var i=0;i<12;i++){
+    var rr=rng(9780+i*193),at=-5.7+i*1.18,lane=Math.floor(i/2)%3,side=i%2===0?-1:1,age=t-at;
     if(age>13)continue;
-    var strideSpeed=20,walk=Math.max(0,age)*strideSpeed;
+    var strideSpeed=24,walk=Math.max(0,age)*strideSpeed;
     var gateX=side<0?674+lane*11:806-lane*11;
     var origin=gateX+side*(126+lane*23);
     var approach=clamp(walk/(126+lane*23),0,1),inside=Math.max(0,age-(126+lane*23)/strideSpeed);
@@ -12283,10 +12312,10 @@ function a20ExamCast(c,t){
   /* S21 §5: parents waiting on both sides of the No.171 gate, standing, facing the gate */
   var S21Waiters=['elder','market','news','business','summer','fan','cage','camera','woman','dress',
     'art','lavender','mp3','fashion','builder','man','student','market',0,1,2,3,4,5,6,7];
-  for(var w=0;w<38;w++){
+  for(var w=0;w<28;w++){
     var r=rng(10290+w*977),sd=w%2,slot=Math.floor(w/2),rank=Math.floor(slot/7),col=slot%7;
-    var m=sd?1:-1,wx=743+m*(174+col*70+(rank%2)*35+rank*5+(r()-.5)*10);
-    var wg=300+rank*16+(r()-.5)*3;
+    var m=sd?1:-1,wx=743+m*(198+col*81+(rank%2)*40+rank*5+(r()-.5)*8);
+    var wg=300+rank*23+(r()-.5)*2;
     var phase0=r()*6.283,rhythm=r(),watch=r()*3;
     var hue=(r()-.5)*22,bright=.88+r()*.20,sat=.72+r()*.29;
     var grade='hue-rotate('+hue.toFixed(1)+'deg) brightness('+bright.toFixed(3)+') saturate('+sat.toFixed(3)+')';
@@ -12567,7 +12596,7 @@ var B20Art={};
 var B20NightPlate='sepia(.15) saturate(.86) brightness(.98)';
 var B20NightRoad='sepia(.16) saturate(.73) brightness(.58)';
 var B20NightActor='sepia(.21) saturate(.78) brightness(.79)';
-var B20DayActor='sepia(.07) saturate(.88) brightness(.97)';
+var B20DayActor='sepia(.07) saturate(.94) contrast(1.08) brightness(.91)';
 var B20NightScenes=new Set(['vegas','vegas2','usn','osaka','sj2','sea','ktown','kt2','sale']);
 function b20Night(p){return p&&(B20NightScenes.has(p.id)||p===S8Rural);}
 function b20Shadow(c,x,y,w,h,opacity){
@@ -12575,7 +12604,7 @@ function b20Shadow(c,x,y,w,h,opacity){
   // A diffuse ambient shadow plus a denser contact core at the foot/tyre
   // plane. Use a neutral cool pigment at night and warm earth in daylight.
   var night=typeof PANOACTIVE!=='undefined'&&PANOACTIVE&&(PANOACTIVE.dark||B20NightScenes.has(CURSEG)),
-      ink=night?'#171b25':'#332b28',a=Math.min(.52,opacity*1.22);
+      ink=night?'#171b25':'#332b28',a=Math.min(.54,opacity*1.28);
   c.save();c.translate(x,y);c.scale(1,h/w);
   var g=c.createRadialGradient(0,0,0,0,0,w);
   g.addColorStop(0,rgba(ink,a));g.addColorStop(.28,rgba(ink,a*.91));
@@ -12603,6 +12632,17 @@ var J20MidCast=new Image();J20MidCast.src='assets/journey-v20/mid/late-cast.webp
 var J20MidMaterial=new Set(['arc','psp','rgn','ljl','lp','lax','canal','waik']);
 var J18DogWalk=new Image();J18DogWalk.src='assets/journey-v18/ghosts/dog-walk.webp';PANOIMGS.push(J18DogWalk);
 var J12GaitRows=['dog','jogger','scrubs','grocer','yoga','raincoat','camera','trench','beach','emerald','winter','umbrella','schoolgirl','schoolboy','trolley','yakiimo'];
+var J23OpaquePoseCache=new Map();
+function j23OpaquePose(im,sx,sy,w,h){
+ var key=im.src+':'+sx+':'+sy+':'+w+':'+h, tile=J23OpaquePoseCache.get(key);
+ if(tile)return tile;
+ tile=mk(w,h);var gc=tile.getContext('2d');gc.drawImage(im,sx,sy,w,h,0,0,w,h);
+ var id=gc.getImageData(0,0,w,h),d=id.data;
+ for(var i=3;i<d.length;i+=4){var v=d[i];if(v<25)d[i]=0;else if(v>=185)d[i]=255;else d[i]=Math.round(255*sst(25,185,v));}
+ gc.putImageData(id,0,0);J23OpaquePoseCache.set(key,tile);
+ if(J23OpaquePoseCache.size>300)J23OpaquePoseCache.delete(J23OpaquePoseCache.keys().next().value);
+ return tile;
+}
 function j12Gait(c,key,cycle,x,y,height,dir,grade){
   if(CURSEG==='bjA'&&/^school(boy|girl)$/.test(key)&&ok(J19EarlyPupilGait)){
     var row=key==='schoolgirl'?0:1,f=Math.floor(s1Wrap(cycle,1)*24),k=height/100;
@@ -12620,7 +12660,7 @@ function j12Gait(c,key,cycle,x,y,height,dir,grade){
   var frame=Math.floor(s1Wrap(cycle,1)*24),k=height/100;
   c.save();c.translate(x,y);c.scale(dir*k,k);c.filter=grade||'none';c.imageSmoothingQuality='high';
   var gait=J20MidMaterial.has(CURSEG)&&ok(J20MidOpaqueGait)?J20MidOpaqueGait:CURSEG==='usc2'&&row===0&&ok(J18DogWalk)?J18DogWalk:J12GaitImage;
-  c.drawImage(gait,(frame%8)*144,(row*3+Math.floor(frame/8))*112,144,112,-60,-100,144,112);
+  c.drawImage(j23OpaquePose(gait,(frame%8)*144,(row*3+Math.floor(frame/8))*112,144,112),-60,-100,144,112);
   c.restore();return true;
 }
 var J19EarlyPupilGait=new Image();J19EarlyPupilGait.src='assets/journey-v19/early/school-pupils-gait.webp';PANOIMGS.push(J19EarlyPupilGait);
@@ -12640,7 +12680,7 @@ function b20Sprite(c,key,frame,x,y,height,dir,grade){
   var k=height/f[6];
   c.save();c.translate(x,y);c.scale(dir,1);
   c.filter=grade||'none';c.imageSmoothingQuality='high';
-  c.drawImage(im,f[0],f[1],f[2],f[3],-f[4]*k,-f[5]*k,f[2]*k,f[3]*k);
+  c.drawImage(j23OpaquePose(im,f[0],f[1],f[2],f[3]),-f[4]*k,-f[5]*k,f[2]*k,f[3]*k);
   c.restore();
 }
 function b20Actor(c,key,x,ground,distance,dir,phase,band,grade){
@@ -12666,11 +12706,9 @@ function b20Actor(c,key,x,ground,distance,dir,phase,band,grade){
     if(CURSEG==='town'&&PANOACTIVE&&PANOACTIVE.s8==='campus'){
       var campusGrade='sepia(.12) saturate(.82) brightness(.84) contrast(1.08)';
       b20Sprite(c,key,frame,x,ground,height,dir,campusGrade);
-      b20Sprite(c,key,frame,x,ground,height,dir,campusGrade);
     }else if(!j12Gait(c,key,cycle,x,ground,height,dir,grade)){
       b20Sprite(c,key,frame,x,ground,height,dir,grade);
-      if(v16Museum||v16Airport)b20Sprite(c,key,frame,x,ground,height,dir,grade);
-    }else if(v16Museum||v16Airport)j12Gait(c,key,cycle,x,ground,height,dir,grade);
+    }
     if(key==='yakiimo'){
       c.save();
       for(var i=0;i<3;i++){
@@ -12815,6 +12853,16 @@ function b20Cast(c,t,id){
   if(!p||p.vig||!q||t<q[0]||t>=q[1])return;
   var mid=(q[0]+q[1])*.5,anchor=panoOff(p,mid),band=q[2];
   var grade=id==='lax'?'sepia(.12) saturate(.85) brightness(.82) contrast(1.12)':b20Night(p)?B20NightActor:B20DayActor;
+  // v22 departure: one distinct additional traveller on the same real
+  // curb path, with separate start, pace and gait. Formerly three duplicate
+  // positions handed silhouettes from one overlapping person to the next.
+  if(id==='lax'){
+    var d=-43*(t-575),world=2345+d,ground=361.5;
+    b20Behind(c,ground,world,function(g){
+      b20ActorWorld(g,'man',world,ground,d,-1,.66,361,grade);
+    });
+    return;
+  }
   // Feet measured against the visible pavement of these replacement plates,
   // not against the old scene's flat band. None of these casts contains the hero.
   var pavements={dc:361,malibu:363,pand:368,philly:359,lp:364,arc:371,lax:361,matsu:321,osaka:291,sj1:329,sj2:346.1,campus:341,rural:358,ljl:300,vegas:365.4,vegas2:338};
@@ -13050,8 +13098,11 @@ function b20VehicleSheet(c,key,x,y,dir,distance,ppm,grade){
 function b20PaintedCar(c,im,wheels,x,y,dir,distance,ppm,length,grade){
   if(!ok(im))return false;
   length*=fgVehScale(ppm);
+  // The fore-road lane is narrow in these two views. Scale both dimensions
+  // together and use the full circle wheels with grounded tire shadows.
+  if(CURSEG==='sf'||CURSEG==='vegas')length*=.90;
   var w=length*ppm,h=w*im.naturalHeight/im.naturalWidth;
-  b20Shadow(c,x,y+.4,w*.51,3.75,.32);
+  b20Shadow(c,x,y+.4,w*.51,3.75,(CURSEG==='sf'||CURSEG==='vegas')?.46:/freeway/.test(CURSEG)?.39:.32);
   c.save();c.translate(x,y);c.scale(dir,1);
   s4TireContacts(c,im,w,wheels);
   c.filter=grade||B20DayActor;c.drawImage(im,-w*.5,-h,w,h);
@@ -13159,6 +13210,7 @@ s8WinterCar=function(c,t,x,y,dir){
 };
 
 s6Actors=function(c,t,id){
+  if(id==='rgn')return; // the new photo-coordinate cast owns this scene
   if(!PANOACTIVE||PANOACTIVE.id!==id)return;
   var hero=s6Hero(id,t);
   if(id==='usn'&&hero){
@@ -13552,10 +13604,17 @@ a3walk=function(c){
    Rejoin only the skyline between copies, retaining the complete large hotel
    and fountain, the Luxor, the sign, and all later landmarks. Reuse local
    source pixels in the original plate; no global palette or exposure change. */
+var J22VegasPhoto=new Image();J22VegasPhoto.src='assets/journey-v22/vegas-single-fountain.jpg';PANOIMGS.push(J22VegasPhoto);
 var J5VegasStitch=null;
 var j5VegasOldStrip=panoStrip;
 panoStrip=function(c,p,t,x0,x1){
   if(p.img!=='v11_assets/31.jpg'||!ok(p.im))return j5VegasOldStrip(c,p,t,x0,x1);
+  if(ok(J22VegasPhoto)){
+    var im22=J22VegasPhoto,k22=H/im22.naturalHeight,span22=im22.naturalWidth*k22,
+        photo22=Math.max(0,span22-VW)*sst(215.5,238.4,t),a22=Math.max(0,x0),b22=Math.min(VW,x1);
+    if(b22>a22)c.drawImage(im22,(photo22+a22)/k22,0,(b22-a22)/k22,im22.naturalHeight,a22,0,b22-a22,H);
+    return Math.min(panoOff(p,t),3290-VW);
+  }
   if(!J5VegasStitch){
     var im=p.im,w=im.naturalWidth,h=im.naturalHeight,L=1373,R=1923,feather=30;
     if(w!==3840||h!==400)return j5VegasOldStrip(c,p,t,x0,x1);
@@ -13740,7 +13799,7 @@ s4MazdaSalesman=j4Queue(s4MazdaSalesman,j4XY);
 s4LoadCycle=j4Queue(s4LoadCycle,function(c,t,o){
   var index=Math.floor(t/o.period);
   if(index<0||index>=S4Cargo.length)return null;
-  var p=(t-index*o.period)/o.period,u=p<.13?0:p<.57?sst(.13,.57,p):p<.70?1:1-sst(.70,1,p);
+  var p=(t-index*o.period)/o.period,u=p<.13?0:p<.57?sst(.13,.57,p):(p<.70||o.unload&&index===2)?1:1-sst(.70,1,p);
   var q=s4PathPoint(o.route,u);
   // At the rear loading lip the hands and package are in the opening
   // itself. Queue this small atomic group just in front of the truck's
@@ -13811,7 +13870,7 @@ Object.assign(J10Projection,{
 // Keep distinct scene cast on narrow pavements; no pedestrians on train deck.
 B20Casts.lax[3]=['camera','woman','elder'];
 B20Casts.sj1[3]=['yakiimo'];
-B20Casts.matsu[3]=['winter','trolley','schoolgirl','business'];
+B20Casts.matsu[3]=[];
 B20Casts.sj2[3]=['winter'];
 B20Casts.campus[3]=['schoolgirl','winter','grocer','business','elder','trench'];
 var j11EastCast=b20Cast;
@@ -13870,24 +13929,28 @@ b20Cast=function(c,t,id){
     b20Behind(c,y,x,function(g){b20ActorWorld(g,key,x,y,d,dir,phase,band,B20DayActor);});
   };
   if(id==='rgn'){
-    // At scene entry walkers occupy the clear promenade. Their complete
-    // continuous paths leave the camera window before the vehicle enters.
-    var routes=[['camera',1090,-34,378,.31],['elder',1300,-30,381,.75],['student',1480,-38,380,.2]];
-    routes.forEach(function(r){
-      var d=(t-524.5)*r[2],x=r[1]+d;
-      var y=r[3]-3*sst(1660,1800,x);
-      draw(r[0],x,y,d,Math.sign(r[2]),r[4],355);
+    // v22: the displayed photo is the coherent 553px crop, starting
+    // at source x=1910. Routes therefore follow its foreground apron,
+    // below the museum ropes/display, in actual photo coordinates.
+    var left=1910+18*sst(524.5,538.5,t),time=clamp(t-524.5,0,14);
+    var unit=VW/553;
+    var routes=[['camera',1930,16.2,358,.31],['student',2440,-15.8,377,.20]];
+    routes.sort(function(a,b){return a[3]-b[3];}).forEach(function(r){
+      var d=time*r[2]*unit,x=(r[1]-left)*unit+d;
+      // Gait distance is absolute physical path progress, facing travel.
+      // The preserved exhibit limousine is already baked in the plate.
+      b20ActorWorld(c,r[0],PANOOFF+x,r[3],d,Math.sign(r[2]),r[4],355,
+        'sepia(.06) saturate(.95) brightness(.88) contrast(1.07)');
     });
     return;
   }
   if(id==='psp'){
-    var paths=[['student',300,29,334,.33,0],['elder',520,-20,338,.75,0],
-      ['camera',3610,21,338,.18,1],['trench',3810,-19,336,.57,1]];
+    var paths=[['man',300,29,334,.33,0],['woman',520,-20,338,.75,0],
+      ['man',3610,21,338,.18,1],['woman',3810,-19,336,.57,1]];
     paths.forEach(function(r){
       var d=(t-(r[5]?553:541))*r[2],x=r[1]+d;
-      var opacity=r[5]?sst(3370,3430,x)*(1-sst(3810,3880,x)):sst(100,150,x)*(1-sst(885,945,x));
-      if(opacity<=0)return;
-      c.save();c.globalAlpha*=opacity;draw(r[0],x,r[3],d,Math.sign(r[2]),r[4],338);c.restore();
+      if(!s1Onscreen(PA(x),100))return;
+      draw(r[0],x,r[3],d,Math.sign(r[2]),r[4],338);
     });
     return;
   }
@@ -13912,7 +13975,7 @@ s6Actors=function(c,t,id){
   // Distinct pavement tracks remain clear of the full width of fountain steps,
   // lamps and hedge beds. Visitor continues continuously beyond the frame.
   var d=(t-510.0)*21,x=1795+d;
-  b20ActorWorld(c,'student',x,363,d,1,.15,330,'sepia(.12) saturate(.90) contrast(1.08)');
+  b20ActorWorld(c,'woman',x,363,d,1,.15,330,'sepia(.10) saturate(.95) contrast(1.10) hue-rotate(335deg)');
   var visitor=s6Travel(t,1050,43,503.4);
   s6Person(c,Object.assign(visitor,{name:'Courtyard visitor west',y:370,look:['woman',1.66,'sepia(.12) saturate(.84) contrast(1.10)'],phase:.64,walkingBand:330}),t);
   var hero=s6Hero(id,t);
@@ -13934,7 +13997,7 @@ var J11Coverage={
 Object.keys(J11Coverage).forEach(function(k){if(!J10Projection[k])J10Projection[k]=J11Coverage[k];});
 // A named scene is calibrated in one set of stage units. Never use arbitrary
 // foreground vehicle shrink: it inverts depth against nearby pedestrians.
-window.JourneyProjection={revision:'v21',units:'logical-stage-pixels-per-metre',profiles:J10Projection,
+window.JourneyProjection={revision:'v23',units:'logical-stage-pixels-per-metre',profiles:J10Projection,
  at:function(scene,ground){return j10PlanePPM(scene,ground);}};
 
 /* V12: camera/contact model. The 400-unit stage is calibrated against the
@@ -13958,7 +14021,7 @@ var J12Planes={
  'Temple City · night loading':[300,31,381,44],
  'Koreatown · move-in':[300,31,384,46],
  'Koreatown · later night':[300,32,371,44],
- 'I-10 · BMW and freeway traffic':[225,11,366,37],
+ 'I-10 · BMW and freeway traffic':[225,17,366,39],
  'Parking lot · BMW breakdown and tow':[327,28,382,39],
  'dc':[326,30,383,43],
  'Chinese dealership · BMW sale':[310,31,378,43],
@@ -13969,14 +14032,14 @@ var J12Planes={
  'Huntington Library · Liu Fang Yuan':[252,35,381,60],
  'Arcadia · bungalow':[322,41,367,51],
  'hawaii':[331,39,374,52], 'waik':[360,37,389,50],
- 'poke':[320,38,380,51], 'alam':[345,31,385,46],
+ 'poke':[320,46,380,75], 'alam':[345,31,385,46],
  'vegas2':[320,30,388,43], 'usn':[275,27,389,45],
  'rgn':[327,32,383,43], 'psp':[332,30,375,43],
  'ljl':[294,31,375,50], 'lp':[350,35,387,46],
  'lax':[300,22,389,34], 'osaka':[291,31,309,36],
- 'sj1':[300,32,386,47], 'matsu':[305,31,330,40],
+ 'sj1':[300,43,386,52], 'matsu':[305,31,330,40],
  'dandong':[348,30,370,38], 'sj2':[321.5,33,369,45],
- 'Saijo home':[253,28,390,42], 'spring':[328,30,383,40],
+ 'Saijo home':[253,40,390,57], 'spring':[328,30,383,40],
  'town':[340,32,383,43], 'campus':[290,29,365,43],
  'rural':[322,30,388,43], 'pepp':[325,30,385,43],
  'malibu':[292,27,381,43], 'ktown':[310,32,389,45],
@@ -13998,7 +14061,7 @@ var J13Planes={
  'El Monte · Accord purchase':[314,43,368,48], 'Private roadside · BMW purchase':[337,43,371,48],
  'Temple City · remote Accord sale':[337,42,383,47], 'Temple City · night loading':[337,41,381,47],
  'Koreatown · move-in':[337,41,384,48], 'Koreatown · later night':[337,41,371,47],
- 'Chinese dealership · BMW sale':[349,42,378,47], 'Mexican-run dealership · Mazda 3 purchase':[349,42,378,47],
+ 'Chinese dealership · BMW sale':[349,62,378,63], 'Mexican-run dealership · Mazda 3 purchase':[349,48,378,51],
  'Parking lot · BMW breakdown and tow':[349,40,382,46],
  'Malibu · seaside road':[339,39,381,44], 'Pepperdine · freeway drive':[340,35,381,43],
  'sf':[340,40,385,48], 'pand':[344,39,390,47], 'dc':[332,36,385,43],
@@ -14029,7 +14092,7 @@ function j12WorldPPM(c,x,y){
   return j10PlanePPM(CURSEG,g)||Math.max(g-(BANDY()-HZD),3)/CAMH;
 }
 function j12LocalPPM(c,x,y){return j12WorldPPM(c,x,y)/(Math.abs(c.getTransform().d)/S||1);}
-window.JourneyProjection={revision:'v21',units:'logical-stage-pixels-per-metre',profiles:J10Projection,
+window.JourneyProjection={revision:'v23',units:'logical-stage-pixels-per-metre',profiles:J10Projection,
  at:function(scene,ground){return j10PlanePPM(scene,ground);},plateProfiles:J12PlatePlanes};
 
 // Explicit readiness checks for newly animated assets. An unready atlas
@@ -14155,13 +14218,13 @@ drawCar=function(c,key,x,y,rot,occ,over){
 };
 var J20SFRoadLane=s3RoadCar;
 s3RoadCar=function(c,car,t){
-  var adjusted=Object.assign({},car,{y:Math.min(391,car.y+17)});
+  var adjusted=Object.assign({},car,{y:Math.min(391,car.y+21)});
   return J20SFRoadLane(c,adjusted,t);
 };
-var J9_CLOCK='playback-seconds-v21';
+var J9_CLOCK='playback-seconds-v23';
 root.setAttribute('data-journey-clock',J9_CLOCK);
 function j9FrameState(){
-  return Object.freeze({clock:J9_CLOCK,revision:'v21',time:tNow,duration:ENDP,
+  return Object.freeze({clock:J9_CLOCK,revision:'v23',time:tNow,duration:ENDP,
     sourceTime:j8SourceAt(tNow),sourceDuration:J8SOURCEEND,engineTime:j8EngineAt(tNow),
     ready:LDready,pending:pendingSeek,ended:ended,playing:playing});
 }
@@ -14186,7 +14249,7 @@ function j9CaptureAt(seconds){
   });
 }
 window.JourneyFilm={
-  revision:'v21',clock:J9_CLOCK,play:play,pause:pause,seek:seek,render:seek,captureAt:j9CaptureAt,
+  revision:'v23',clock:J9_CLOCK,play:play,pause:pause,seek:seek,render:seek,captureAt:j9CaptureAt,
   seekSource:function(t){return Number.isFinite(t)&&seek(j8PlaybackAt(t));},
   toPlaybackTime:j8PlaybackAt,toSourceTime:j8SourceAt,toEngineTime:j8EngineAt,
   get duration(){return ENDP;},get sourceDuration(){return J8SOURCEEND;},
