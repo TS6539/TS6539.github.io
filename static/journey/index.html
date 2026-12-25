@@ -2732,7 +2732,7 @@ function panoOff(p,t){var im=p.im,dispW=im.naturalWidth*H/im.naturalHeight,off,a
     off=lerp(west,east,sst(365.0,373.0,t))-VW*TX;
   }else if(p.id==='poke'){
     // Wide terrace native scale. Keep the cafe's architecture in view while the pair crosses its clear front apron.
-    off=1375+140*sst(449.8,454.8,t);
+    off=1375+108*sst(449.8,454.8,t); // steady traverse, no backward relative drift late in the cafe walk
   }else if(p.id==='psp'){
     var west=628+(X(t)-X(539.3)),east=3050+(X(t)-X(555.6));
     off=lerp(west,east,sst(544.7,552.3,t))-VW*TX;
@@ -2740,13 +2740,14 @@ function panoOff(p,t){var im=p.im,dispW=im.naturalWidth*H/im.naturalHeight,off,a
   }else if(p.lm!=null)off=p.lm-VW*TX+(X(t)-X(p.at));else off=(p.o||0)+(X(t)-X(p.r!=null?p.r:p.t0));
   if(p.id==='lax')off=clamp(off,1330,Math.max(1330,2510-VW)); // continuous central blue-hour panel
   if(p.id==='dc')off=clamp(620+40*sst(320.1,331.6,t),590,Math.max(590,1570-VW)); // single Jefferson Memorial panel
-  if(p.id==='waik')off=lerp(1418,2400-VW,sst(444.8,449.8,t)); // v35 scroll within clean Waikiki center
+  if(p.id==='waik')off=lerp(1370,2400-VW,sst(444.8,449.8,t)); // v35 scroll within clean Waikiki center
   if(String(im.src||'').includes('journey-v20/plates/')){
     var j20CleanWindow={usc1:[1320,2519],hawaii:[1320,2578],sj1:[1320,2519],sj2:[1320,2519]}[p.id];
     if(j20CleanWindow)off=clamp(off,j20CleanWindow[0],Math.max(j20CleanWindow[0],j20CleanWindow[1]-VW));
     // V35 Hawai'i center photograph has a seam on either side; scroll
     // across its coherent 1320..2578 world span, not a static crop.
     if(p.id==='hawaii')off=lerp(1518,2578-VW,sst(424.5,436.5,t));
+    if(p.id==='sj2')off=lerp(1320,Math.min(1384,2519-VW),sst(653.65,668.8,t));
     if(p.id==='sea')off=Math.max(0,dispW-VW)*(.17+.63*sst(734,751,t));
   }
   if(p.id==='vegas2')off=Math.max(off,529);
@@ -3030,7 +3031,7 @@ function j17HnlWide(c,p,t){
    c.drawImage(im,x,y,ww,hh);
    PANOOFF=0;return;
  }
- var k=H/1320*(1+.095*close),cam=1600+85*sst(416.65,424.65,t)+10.4*close+80*(clamp((pt-613.22)/(622.72-613.22),0,1)-.40),x=VW*.50-cam*k,y=-H*.0345*close,foot=1010; // v33: restrained easing into the identical approved wide lei framing
+ var k=H/1320*(1+.095*close),cam=1600+85*sst(416.65,424.65,t)+10.4*close+80*(clamp((pt-613.22)/(622.72-613.22),0,1)-.40),x=clamp(VW*.50-cam*k,VW-3200*k,0),y=-H*.0345*close,foot=1010; // v37: preserve wide framing, never expose unpainted right edge
  c.save();c.translate(x,y);c.scale(k,k);c.imageSmoothingQuality='high';
  c.save();c.filter='brightness('+(1-.028*close)+') saturate('+(1-.052*close)+')';c.drawImage(J16HNL['terminal-wide.webp'],0,0,3200,1320);c.restore();
  var car=S5Cars.mustang.im,cw=1080,ch=cw*331/950;
@@ -7749,7 +7750,7 @@ function s4AccordSale(c,t){
       hold:[3.38,4.02],prop:'keys',from:0,pocket:.26,y:337,shade:.96,hideRight:4.28});
     else {
       var q=j14USRoute(512,350,4.28,9.35,p,.26);
-      s4Person(c,'landlord',q.x,337,-1,q.d,p,{shade:.96});
+      s4Person(c,'landlord',q.x,337,-1,q.d,p,{shade:.96,phase:.36});
     }
     j14USCar(c,'accord',carX,383,{art:'accord',driver:p>7.34,dist:roll*560,lights:.14*sst(7.20,7.44,p),shade:.94,board:p>=6.28?{u:clamp((p-6.28)/.78,0,1),grade:'brightness(.96)'}:null},door,sst(6.51,7.06,p));
     var portal=j17USPortal(c,'accord',740,383),lane=356;
@@ -10437,6 +10438,12 @@ function journeyGardenVisitor(c,key,name,x,y,velocity,t,phase){
     j19GaitTile(c,J36PhotoGait.visitor,Math.floor(cycle*64),x,y,h,Math.sign(velocity),'sepia(.045) saturate(.86) brightness(.93)',cycle);
     return;
   }
+  if(CURSEG==='Huntington Library · Library and Great Lawn'&&name==='Terrace visitor'&&ok(J35PhotoGait.woman)){
+    var hh=metres*j10PlanePPM(CURSEG,y),walk=s1Wrap(Math.abs(velocity*t)/(hh*158/235)+phase,1);
+    b20Shadow(c,x,y+.2,hh*.22,1.3,.31,'human');
+    j19GaitTile(c,J35PhotoGait.woman,Math.floor(walk*64),x,y,hh,Math.sign(velocity),'sepia(.06) saturate(.92) brightness(.96)',walk);
+    return;
+  }
   fitRun(c,x,y,1,'person',name,metres,function(){
     journeyCrowdPerson(c,key,x,y,metres,Math.abs(velocity*t)/stride+phase,Math.sign(velocity),'none',{shadow:true});
   },y);
@@ -11304,12 +11311,12 @@ function s7Tram(c,t){
   c.restore();
 }
 function j34TramPortrait(c,x,y,r,kind){
-  var choice=j14WalkChoice(kind),im=choice.image;
-  if(!ok(im)||!choice.newRig){paintedPortrait(c,x,y,r,kind);return;}
+  var im=J19Gait['base-'+kind]; // one seated identity for the entire moving tram, independent of render context
+  if(!ok(im))return;
   var f=20,sx=f%8*208,sy=Math.floor(f/8)*256;
   // A face and shoulder, not a shrunken entire standing body; use the
   // identical head, hair, backpack and colored coat in the boarding atlas.
-  var tile=j23OpaquePose(im,sx,sy,208,155),k=1.02*r/37;
+  var tile=j23OpaquePose(im,sx,sy,208,155),k=.92*r/37; // fixed carriage-local adult head scale
   c.save();c.translate(x,y-71*k);c.scale(-k,k);
   c.globalAlpha=1;c.globalCompositeOperation='source-over';
   c.filter=(kind==='woman'?S5Xinyu[2]:S5Hao[2])+' saturate(.81) contrast(1.07) contrast(1.045) saturate(1.025)';
@@ -11331,11 +11338,23 @@ function s7Passengers(c,t){
   if(t>=first){
     var walk=sst(first,first+.86,t),sit=sst(first+.72,first+1.18,t);
     // V33: adult seated head/shoulder scale in the existing glazed aperture.
-    j34TramPortrait(c,lerp(408,67,walk),lerp(-337,-307,sit),37,'man');
+    j34TramPortrait(c,lerp(408,67,walk),lerp(-337,-277,sit),37,'man');
   }
   if(t>=second){
     var walk2=sst(second,second+.40,t),sit2=sst(second+.30,second+.84,t);
-    j34TramPortrait(c,lerp(408,241,walk2),lerp(-337,-307,sit2),37,'woman');
+    j34TramPortrait(c,lerp(408,241,walk2),lerp(-337,-277,sit2),37,'woman');
+  }
+  // Actual original glazing in coordinate space of the carriage. A mild
+  // glass transmission layer allows the seated torsos to remain readable;
+  // the native opaque horizontal mullions always pass in front of faces.
+  if(t>=first&&ok(S7Tram)){
+    c.save();c.globalAlpha=.24;
+    [[877,460,145,122],[1042,460,145,122]].forEach(function(a){
+      c.drawImage(S7Tram,a[0],a[1],a[2],a[3],a[0]-882,a[1]-849,a[2],a[3]);
+    });c.globalAlpha=1;
+    [[877,510,145,8],[1042,510,145,8]].forEach(function(a){
+      c.drawImage(S7Tram,a[0],a[1],a[2],a[3],a[0]-882,a[1]-849,a[2],a[3]);
+    });c.restore();
   }
   c.restore();
 }
@@ -13901,6 +13920,25 @@ function j14PlatformPassenger(c,px,py,dist,inside,dir,units){
   c.restore();
 }
 var J31OutsidePlatform=null;
+// V37: the newly boarded passenger moves along the actual interior corridor
+// and sits in the adjacent window. Position and scale belong to the train,
+// not the world camera; all glass and structural trim are in front.
+function j37MetroSeated(c,im,t,x,top,k){
+  if(t<95.6||!ok(J19PlatformStand))return;
+  var enter=sst(95.60,96.45,t),settle=sst(96.12,96.62,t);
+  var cx=lerp(1730,1584,enter),sy=lerp(74,91,settle),q=.47;
+  c.save();c.translate(x,top);c.scale(k,k);
+  c.beginPath();c.roundRect(1493,65,130,58,3);c.clip();
+  // One opaque head/neck/shoulder surface, no independent head scaling.
+  var tile=j28Pose(J19PlatformStand,0,0,208,256,'board29');
+  c.save();c.translate(cx,sy);c.scale(-q,q);
+  c.filter='brightness(.86) saturate(.78) contrast(.96)';
+  c.drawImage(tile,0,0,208,155,-104,-15,208,155);c.restore();
+  // Reapply the actual original glass reflections and horizontal divider.
+  c.globalAlpha=.27;c.drawImage(im,1493,65,130,58,1493,65,130,58);
+  c.globalAlpha=1;c.drawImage(im,1493,85,130,5,1493,85,130,5);
+  c.restore();
+}
 function a20Train(c,p,t){
   J31OutsidePlatform=null;
   var im=A20Images.metro;if(!ok(im))return;
@@ -13923,7 +13961,7 @@ function a20Train(c,p,t){
   c.save();
   if(x+w>=0&&x<=VW){
     c.save();c.beginPath();c.rect(-10,82,VW+20,L13PLAT-82);c.clip();
-    c.drawImage(im,x,trainTop,w,h);c.restore();
+    c.drawImage(im,x,trainTop,w,h);j37MetroSeated(c,im,t,x,trainTop,k);c.restore();
   }
   if(ok(p.im)){
     var pk=H/p.im.naturalHeight;
@@ -15184,6 +15222,12 @@ function b20Actor(c,key,x,ground,distance,dir,phase,band,grade){
   var v16Museum=(CURSEG==='rgn'||CURSEG==='psp'||CURSEG==='arc')&&['camera','elder','student','summer','grocer'].includes(key0);
   var v16Airport=CURSEG==='lax'; // campus walkers are real opaque materials, one render per actor
   if(v16Museum||v16Airport)grade=((grade||'none')==='none'?'':grade+' ')+(v16Airport?'contrast(1.06) brightness(.99) saturate(.97)':'contrast(1.16) brightness(.87) saturate(1.08)');
+  if(CURSEG==='psp'&&['man','woman'].includes(key0)&&ok(J35PhotoGait[key0])){
+    var photoCycle=s1Wrap(Math.abs(distance)/(height*j19Stride(key0)/235)+phase,1);
+    b20Shadow(c,x,ground+.35,height*.25,1.65,.32,'human');
+    return j19GaitTile(c,J35PhotoGait[key0],Math.floor(photoCycle*64),x,ground,height,dir,
+      'sepia(.06) saturate(.94) brightness(1.04) contrast(1.08)',photoCycle);
+  }
   if(['canal','waik'].includes(CURSEG)&&key0==='beach'&&ok(J36PhotoGait.visitor)){
     var visitCycle=s1Wrap(Math.abs(distance)/(height*169/235)+phase,1);
     b20Shadow(c,x,ground+.35,height*.27,2.1,.30,'human');
@@ -16617,7 +16661,7 @@ var J11Coverage={
 Object.keys(J11Coverage).forEach(function(k){if(!J10Projection[k])J10Projection[k]=J11Coverage[k];});
 // A named scene is calibrated in one set of stage units. Never use arbitrary
 // foreground vehicle shrink: it inverts depth against nearby pedestrians.
-window.JourneyProjection={revision:'v36',units:'logical-stage-pixels-per-metre',profiles:J10Projection,
+window.JourneyProjection={revision:'v37',units:'logical-stage-pixels-per-metre',profiles:J10Projection,
  at:function(scene,ground){return j10PlanePPM(scene,ground);}};
 
 /* V12: camera/contact model. The 400-unit stage is calibrated against the
@@ -16649,13 +16693,13 @@ var J12Planes={
  'philly':[354,19,389,30], 'Hollywood Boulevard':[350,34,389,46],
  'arc':[332,30,383,44],
  'Huntington Library · Rose Garden':[350,44,381,55],
- 'Huntington Library · Liu Fang Yuan':[252,25,381,42],
+ 'Huntington Library · Liu Fang Yuan':[252,27,381,47],
  'Huntington Library · Library and Great Lawn':[232,26,390,46],
  'Arcadia · bungalow':[322,41,367,51],
  'hawaii':[331,30,374,52], 'canal':[367,33,391,46], 'waik':[360,33,389,46],
- 'poke':[320,30,380,54], 'alam':[345,31,385,46],
+ 'poke':[320,32,380,59], 'alam':[345,31,385,46],
  'vegas2':[320,30,388,43], 'usn':[275,27,389,45],
- 'rgn':[327,49,383,57], 'psp':[332,25,375,30],
+ 'rgn':[327,49,383,57], 'psp':[332,29,375,33],
  'ljl':[294,31,375,41], 'lp':[350,35,387,40],
  'lax':[300,22,389,34], 'osaka':[291,31,309,36],
  'sj1':[300,43,386,52], 'matsu':[305,31,330,40],
@@ -16713,7 +16757,7 @@ function j12WorldPPM(c,x,y){
   return j10PlanePPM(CURSEG,g)||Math.max(g-(BANDY()-HZD),3)/CAMH;
 }
 function j12LocalPPM(c,x,y){return j12WorldPPM(c,x,y)/(Math.abs(c.getTransform().d)/S||1);}
-window.JourneyProjection={revision:'v36',units:'logical-stage-pixels-per-metre',profiles:J10Projection,
+window.JourneyProjection={revision:'v37',units:'logical-stage-pixels-per-metre',profiles:J10Projection,
  at:function(scene,ground){return j10PlanePPM(scene,ground);},plateProfiles:J12PlatePlanes};
 
 // Explicit readiness checks for newly animated assets. An unready atlas
@@ -17415,10 +17459,10 @@ CanvasRenderingContext2D.prototype.drawImage=function(im){
   return j30NativeDrawImage.apply(this,args);
 };
 
-var J9_CLOCK='playback-seconds-v36';
+var J9_CLOCK='playback-seconds-v37';
 root.setAttribute('data-journey-clock',J9_CLOCK);
 function j9FrameState(){
-  return Object.freeze({clock:J9_CLOCK,revision:'v36',time:tNow,duration:ENDP,
+  return Object.freeze({clock:J9_CLOCK,revision:'v37',time:tNow,duration:ENDP,
     sourceTime:j8SourceAt(tNow),sourceDuration:J8SOURCEEND,engineTime:j8EngineAt(tNow),
     ready:LDready,pending:pendingSeek,ended:ended,playing:playing});
 }
@@ -17445,7 +17489,7 @@ function j9CaptureAt(seconds){
   });
 }
 window.JourneyFilm={
-  revision:'v36',clock:J9_CLOCK,play:play,pause:pause,seek:seek,render:seek,captureAt:j9CaptureAt,
+  revision:'v37',clock:J9_CLOCK,play:play,pause:pause,seek:seek,render:seek,captureAt:j9CaptureAt,
   seekSource:function(t){return Number.isFinite(t)&&seek(j8PlaybackAt(t));},
   toPlaybackTime:j8PlaybackAt,toSourceTime:j8SourceAt,toEngineTime:j8EngineAt,
   get duration(){return ENDP;},get sourceDuration(){return J8SOURCEEND;},
