@@ -389,14 +389,14 @@
         f.y += f.vy; f.x += Math.sin(t * f.sw + f.ph) * 0.55;
         var c = colAt(f.x);
         if (c && f.y >= c.y - c.depth - 1 && f.y < c.y + 6) {
-          c.depth = Math.min(c.max, c.depth + 0.9); flakes.splice(i, 1); continue;
+          c.depth = Math.min(c.max, c.depth + 0.15); flakes.splice(i, 1); continue;
         }
         if (f.y > H + 8) { flakes.splice(i, 1); continue; }
         ctx.fillStyle = 'rgba(255,255,255,0.85)';
         ctx.beginPath(); ctx.arc(f.x, f.y, f.r * 0.8, 0, 7); ctx.fill();
       }
       for (var j = 0; j < cols.length; j++)
-        cols[j].depth = Math.min(cols[j].max, cols[j].depth + cols[j].max * dt / 2.0);
+        cols[j].depth = Math.min(cols[j].max, cols[j].depth + cols[j].max * dt / 12.0);
       for (var k = clumps.length - 1; k >= 0; k--) {
         var cl = clumps[k];
         cl.vy += 0.16; cl.x += cl.vx; cl.y += cl.vy; cl.a -= 0.008;
