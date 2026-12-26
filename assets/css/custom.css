@@ -1393,6 +1393,15 @@ body.journey-lit .v4-home .v4-film-frame {
   color: #f5f1e8; text-align: center;
 }
 .season-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; will-change: transform; }
+/* Christmas/winter pine artwork (ChatGPT, Hao approved 2026-12-26).
+   Tree on the right, text in the calm left-center; twinkling lamps
+   and warm light spill are drawn on .season-canvas by the JS. */
+html[data-season-scene="christmas"] .season-intro,
+html[data-season-scene="winter"] .season-intro {
+  background: #08122e url("/images/season-winter-pine.webp") right center / cover no-repeat;
+}
+html[data-season-scene="christmas"] .season-text,
+html[data-season-scene="winter"] .season-text { margin-right: 24vw; }
 .season-fade {
   position: absolute; inset: 0; z-index: 1; opacity: 0; pointer-events: none;
   background: linear-gradient(transparent 30%, var(--v3-bg, #faf9f6));
@@ -1442,6 +1451,10 @@ body.journey-lit .v4-home .v4-film-frame {
 
 @media (max-width: 640px) {
   .season-text { padding: 24svh 1.25rem 5.5rem; margin-top: 0; }
+  html[data-season-scene="christmas"] .season-intro,
+  html[data-season-scene="winter"] .season-intro { background-position: 72% center; }
+  html[data-season-scene="christmas"] .season-text,
+  html[data-season-scene="winter"] .season-text { margin-right: 0; }
   .season-name { font-size: clamp(2.55rem, 11.5vw, 3.2rem); }
   .season-greeting { font-size: clamp(1.8rem, 8vw, 2.3rem); }
   .season-welcome { font-size: .72rem; letter-spacing: .34em; text-indent: .34em; }

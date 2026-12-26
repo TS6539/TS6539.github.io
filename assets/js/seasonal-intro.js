@@ -54,6 +54,68 @@
       particle: 'snow', pcolor: '255,255,255' }
   };
   var pal = PALETTES[scene] || PALETTES.winter;
+  // Christmas/winter use the pine artwork as CSS background; this
+  // canvas then only adds twinkling lamps and their light spill.
+  var pineScene = scene === 'christmas' || scene === 'winter';
+  var nameEl2 = section.querySelector('.season-name');
+  // Lamp positions in artwork coordinates (fractions of 1672x941).
+  var LAMPS = [
+    [0.815,0.135],[0.868,0.148],[0.925,0.162],[0.972,0.185],
+    [0.712,0.218],[0.775,0.228],[0.838,0.242],[0.905,0.262],[0.968,0.288],
+    [0.705,0.335],[0.778,0.352],[0.852,0.368],[0.928,0.392],
+    [0.612,0.462],[0.692,0.478],[0.772,0.492],[0.848,0.512],[0.938,0.538],
+    [0.742,0.618],[0.818,0.638],[0.888,0.662]
+  ];
+  var lastGlow = -1;
+  function drawPineLights(t) {
+    ctx.clearRect(0, 0, W, H);
+    // Same cover transform as the CSS background (right center on
+    // desktop, 72% center on mobile) so lamps sit on the artwork.
+    var iw = 1672, ih = 941, sc = Math.max(W / iw, H / ih);
+    var posX = W < 640 ? 0.72 : 1;
+    var ox = (W - iw * sc) * posX, oy = (H - ih * sc) / 2;
+    function px(x) { return ox + x * iw * sc; }
+    function py(y) { return oy + y * ih * sc; }
+    var breath = 0.5 + 0.5 * Math.sin(t * 0.9);
+    ctx.globalCompositeOperation = 'lighter';
+    // Warm wash from the tree toward the text and snow around it.
+    var wash = ctx.createRadialGradient(px(0.86), py(0.42), 10, px(0.86), py(0.42), Math.max(W, H) * 0.62);
+    wash.addColorStop(0, 'rgba(255,186,92,' + (0.055 + 0.045 * breath).toFixed(3) + ')');
+    wash.addColorStop(1, 'rgba(255,186,92,0)');
+    ctx.fillStyle = wash; ctx.fillRect(0, 0, W, H);
+    for (var i = 0; i < LAMPS.length; i++) {
+      var lx = px(LAMPS[i][0]), ly = py(LAMPS[i][1]);
+      if (lx < -60 || lx > W + 60 || ly < -60 || ly > H + 60) continue;
+      var tw = 0.45 + 0.55 * Math.pow(0.5 + 0.5 * Math.sin(t * (1.6 + (i % 5) * 0.37) + i * 2.39), 2);
+      var r = (17 + 21 * tw) * Math.min(1.4, sc + 0.35);
+      var g = ctx.createRadialGradient(lx, ly, 0, lx, ly, r);
+      g.addColorStop(0, 'rgba(255,214,140,' + (0.30 * tw).toFixed(3) + ')');
+      g.addColorStop(0.35, 'rgba(255,186,92,' + (0.11 * tw).toFixed(3) + ')');
+      g.addColorStop(1, 'rgba(255,186,92,0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(lx, ly, r, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = 'rgba(255,232,180,' + (0.55 + 0.45 * tw).toFixed(3) + ')';
+      ctx.beginPath(); ctx.arc(lx, ly, 1.6 + 1.5 * tw, 0, Math.PI * 2); ctx.fill();
+    }
+    // Lamp light shimmering on the sea.
+    seed = 4242;
+    for (var s3 = 0; s3 < 42; s3++) {
+      var sx = px(0.04 + rnd() * 0.68), sy = py(0.915 + rnd() * 0.055);
+      var sw = (14 + rnd() * 46) * sc;
+      var sa = 0.05 + 0.16 * Math.pow(0.5 + 0.5 * Math.sin(t * (1.1 + rnd()) + s3 * 1.7), 2);
+      ctx.fillStyle = 'rgba(255,205,130,' + sa.toFixed(3) + ')';
+      ctx.fillRect(sx, sy, sw, 1.4);
+    }
+    ctx.globalCompositeOperation = 'source-over';
+    // The lamps warm the right edge of the name, breathing with them.
+    if (nameEl2 && !reduced) {
+      var gv = Math.round(breath * 50) / 50;
+      if (gv !== lastGlow) {
+        lastGlow = gv;
+        nameEl2.style.textShadow = (14 + 10 * gv) + 'px 0 ' + (34 + 22 * gv) +
+          'px rgba(255,186,92,' + (0.08 + 0.11 * gv).toFixed(3) + '), 0 2px 18px rgba(3,6,16,.8)';
+      }
+    }
+  }
 
   var W = 0, H = 0, DPR = 1, canopy = null, particles = [], raf = 0, running = false, t0 = 0;
   // Deterministic pseudo-random so the tree is the same every visit.
@@ -167,6 +229,11 @@
   function frame(now) {
     if (!running) return;
     var t = (now - t0) / 1000;
+    if (pineScene) {
+      drawPineLights(reduced ? 2.4 : t);
+      if (!reduced) raf = requestAnimationFrame(frame);
+      return;
+    }
     var grad = ctx.createLinearGradient(0, 0, 0, H);
     grad.addColorStop(0, pal.sky[0]); grad.addColorStop(0.55, pal.sky[1]); grad.addColorStop(1, pal.sky[2]);
     ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
@@ -226,7 +293,7 @@
     W = section.clientWidth; H = section.clientHeight;
     canvas.width = W * DPR; canvas.height = H * DPR;
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-    drawCanopy(); makeParticles();
+    if (!pineScene) { drawCanopy(); makeParticles(); }
     if (reduced) { running = true; t0 = performance.now(); frame(t0); running = false; }
   }
 
@@ -258,7 +325,7 @@
       ticking = false;
       var rect = section.getBoundingClientRect();
       var p = Math.min(1, Math.max(0, -rect.top / Math.max(1, rect.height)));
-      if (!reduced) canvas.style.transform = 'translateY(' + (p * rect.height * 0.22).toFixed(1) + 'px)';
+      if (!reduced && !pineScene) canvas.style.transform = 'translateY(' + (p * rect.height * 0.22).toFixed(1) + 'px)';
       if (fade) fade.style.opacity = Math.min(1, Math.max(0, (p - 0.6) / 0.4)).toFixed(3);
     });
   }
