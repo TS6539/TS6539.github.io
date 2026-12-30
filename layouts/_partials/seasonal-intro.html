@@ -1,6 +1,6 @@
 {{/* Seasonal opening (2026-12-24): full-height first section of the
      homepage, not a gate. Native scroll, navigation stays visible,
-     one scene per visitor (localStorage), reduced-motion still.
+     always visible on return scroll, reduced-motion still.
      Scene is chosen by the date in Hiroshima (Asia/Tokyo) in the
      browser, because a static Hugo build cannot roll over by itself.
      The inline script below runs before the section paints so a
@@ -9,8 +9,10 @@
 <script>
 (function () {
   try {
-    var parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Tokyo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()).split('-');
-    var y = +parts[0], m = +parts[1], d = +parts[2], md = m * 100 + d, scene;
+    var parts = {};
+    new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Tokyo', year: 'numeric', month: '2-digit', day: '2-digit' })
+      .formatToParts(new Date()).forEach(function (part) { parts[part.type] = part.value; });
+    var y = +parts.year, m = +parts.month, d = +parts.day, md = m * 100 + d, scene;
     if (md >= 1224 && md <= 1228) scene = 'christmas';
     else if (md >= 1229 || md <= 107) scene = 'newyear';
     else if (y === 2027 && md >= 205 && md <= 212) scene = 'lunar';
@@ -20,6 +22,7 @@
     else if (md >= 901 && md <= 1130) scene = 'autumn';
     else scene = 'winter';
     document.documentElement.dataset.seasonScene = scene;
+    document.documentElement.classList.remove('season-seen');
     /* Welcome always present (Hao 2026-12-30): scroll down past it,
        scroll back up and it is there again. No once-only hiding. */
   } catch (e) { /* no storage / no Intl: show the section, JS engine falls back */ }
@@ -27,14 +30,15 @@
 </script>
 <section class="season-intro" id="season-intro" aria-label="{{ i18n "site_season_welcome" }}">
   <canvas class="season-canvas" aria-hidden="true"></canvas>
+  <canvas class="season-ground" aria-hidden="true"></canvas>
   <div class="season-fade" aria-hidden="true"></div>
   <div class="season-text">
-    <p class="season-welcome">{{ i18n "site_season_welcome" }}</p>
-    <p class="season-name">Tianshi Hao</p>
-    <p class="season-name-alt" lang="zh">郝天時</p>
+    <p class="season-welcome" data-season-catch>{{ i18n "site_season_welcome" }}</p>
+    <p class="season-name" data-season-catch>Tianshi Hao</p>
+    <p class="season-name-alt" data-season-catch lang="zh">郝天時</p>
     <p class="season-rule" aria-hidden="true"></p>
-    <p class="season-greeting" data-greeting></p>
-    <p class="season-line">{{ i18n "site_season_line" }}</p>
+    <p class="season-greeting" data-season-catch data-greeting></p>
+    <p class="season-line" data-season-catch>{{ i18n "site_season_line" }}</p>
   </div>
   <canvas class="season-snow" aria-hidden="true"></canvas>
   <a class="season-cue" href="#home-content" aria-label="{{ i18n "site_season_cue_aria" }}">

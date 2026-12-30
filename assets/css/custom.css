@@ -1384,7 +1384,7 @@ body.journey-lit .v4-home .v4-film-frame {
 /* Seasonal opening (2026-12-24): full-height first homepage section.
    Canvas scene in assets/js/seasonal-intro.js; fonts pairing A
    (Cormorant Garamond 600 / Great Vibes / Jost caps). */
-.season-seen .season-intro { display: none; }
+
 .season-intro {
   position: relative; overflow: clip; isolation: isolate;
   min-height: calc(100svh - 4rem);
@@ -1411,39 +1411,18 @@ html[data-season-scene="lunar"] .season-intro {
 }
 html[data-season-scene="newyear"] .season-text,
 html[data-season-scene="lunar"] .season-text { margin-left: 22vw; text-shadow: 0 2px 18px rgba(20,26,40,.65); }
-/* Welcome gate scene alive (Hao 2026-12-30): slow breathing zoom on
-   the artwork, warm window light flicker for lived-in warmth. */
-html[data-season-scene="newyear"] .season-intro,
-html[data-season-scene="lunar"] .season-intro { background: #2c3448; }
-html[data-season-scene="newyear"] .season-intro::before,
-html[data-season-scene="lunar"] .season-intro::before {
-  content: ""; position: absolute; inset: -3%; z-index: 0;
-  background: url("/images/season-newyear-persimmon.webp") center / cover no-repeat;
-  animation: season-breathe 36s ease-in-out infinite alternate;
-}
-html[data-season-scene="newyear"] .season-intro::after,
-html[data-season-scene="lunar"] .season-intro::after {
-  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
-  background:
-    radial-gradient(ellipse 16% 12% at 33% 56%, rgba(255,176,84,.34), transparent 70%),
-    radial-gradient(ellipse 10% 4% at 27% 76%, rgba(255,190,100,.30), transparent 70%);
-  animation: season-lamp 4.6s ease-in-out infinite;
-}
-@keyframes season-breathe { from { transform: scale(1) translateY(0); } to { transform: scale(1.055) translateY(-0.8%); } }
-@keyframes season-lamp { 0%,100% { opacity: .72; } 38% { opacity: 1; } 55% { opacity: .84; } 72% { opacity: .96; } }
-@media (prefers-reduced-motion: reduce) {
-  html[data-season-scene="newyear"] .season-intro::before,
-  html[data-season-scene="lunar"] .season-intro::before,
-  html[data-season-scene="newyear"] .season-intro::after,
-  html[data-season-scene="lunar"] .season-intro::after { animation: none; }
-}
-
+html[data-season-scene="newyear"] .season-canvas,
+html[data-season-scene="lunar"] .season-canvas { display: none; }
+/* Gate camera is fixed: footprints, snow and the window light share
+   exactly the same background cover transform. */
+.season-ground { position: absolute; inset: 0; width: 100%; height: 100%;
+  z-index: 1; pointer-events: none; }
 .season-fade {
-  position: absolute; inset: 0; z-index: 1; opacity: 0; pointer-events: none;
+  position: absolute; inset: 0; z-index: 2; opacity: 0; pointer-events: none;
   background: linear-gradient(transparent 30%, var(--v3-bg, #faf9f6));
 }
 .dark .season-fade { background: linear-gradient(transparent 30%, #111418); }
-.season-text { position: relative; z-index: 2; padding: 18svh 1.5rem 6rem; margin-top: 10svh; text-shadow: 0 2px 18px rgba(3,6,16,.8); animation: season-rise 1.4s ease both; }
+.season-text { position: relative; z-index: 3; padding: 18svh 1.5rem 6rem; margin-top: 10svh; text-shadow: 0 2px 18px rgba(3,6,16,.8); animation: season-rise 1.4s ease both; }
 @keyframes season-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 .season-welcome {
   font-family: Jost, ui-sans-serif, system-ui, sans-serif;
@@ -1469,9 +1448,9 @@ html[data-season-scene="lunar"] .season-intro::after {
   font-style: italic; font-size: clamp(1.15rem, 2.6vw, 1.55rem);
   color: rgba(245,241,232,.92); margin: 1rem 0 0;
 }
-.season-snow { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; }
+.season-snow { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 4; pointer-events: none; }
 .season-cue {
-  position: absolute; z-index: 2; left: 50%; bottom: 1.6rem; transform: translateX(-50%);
+  position: absolute; z-index: 5; left: 50%; bottom: 1.6rem; transform: translateX(-50%);
   display: grid; justify-items: center; gap: .35rem;
   font-family: Jost, ui-sans-serif, system-ui, sans-serif;
   font-size: .72rem; letter-spacing: .38em; text-indent: .38em; text-transform: uppercase;
@@ -1494,26 +1473,14 @@ html[data-season-scene="lunar"] .season-intro::after {
   html[data-season-scene="newyear"] .season-intro,
   html[data-season-scene="lunar"] .season-intro { background-position: 68% center; }
   html[data-season-scene="newyear"] .season-text,
-  html[data-season-scene="lunar"] .season-text { margin-right: 0; }
+  html[data-season-scene="lunar"] .season-text { margin-left: 0; }
   .season-name { font-size: clamp(2.55rem, 11.5vw, 3.2rem); }
   .season-greeting { font-size: clamp(1.8rem, 8vw, 2.3rem); }
   .season-welcome { font-size: .72rem; letter-spacing: .34em; text-indent: .34em; }
 }
 
-/* Year-of-the-Sheep lamb surprise (Hao 2026-12-30): after a wait it
-   slips in from the right, trots a little way, and leaves. */
-.season-lamb {
-  position: absolute; z-index: 2; right: -190px; bottom: 2.5%;
-  width: min(170px, 34vw); pointer-events: none; opacity: 0;
+/* Animation is decor, never a loading gate. */
+.season-intro[data-season-active="false"] .season-cue svg { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .season-intro .season-text { opacity: 1; transform: none; }
 }
-.season-lamb.go { animation: season-lamb 13s ease-in-out forwards; }
-@keyframes season-lamb {
-  0% { transform: translateX(0) translateY(0); opacity: 0; }
-  6% { opacity: 1; }
-  38% { transform: translateX(-34vw) translateY(-6px); }
-  46% { transform: translateX(-37vw) translateY(0); }
-  58% { transform: translateX(-40vw) translateY(-6px); }
-  92% { opacity: 1; }
-  100% { transform: translateX(-112vw) translateY(0); opacity: 0; }
-}
-@media (prefers-reduced-motion: reduce) { .season-lamb { display: none; } }

@@ -5,7 +5,7 @@
 (function () {
   'use strict';
   var section = document.getElementById('season-intro');
-  if (!section || document.documentElement.classList.contains('season-seen')) return;
+  if (!section) return;
   var canvas = section.querySelector('.season-canvas');
   var ctx = canvas.getContext('2d');
   var scene = document.documentElement.dataset.seasonScene || 'winter';
@@ -309,12 +309,12 @@
     W = section.clientWidth; H = section.clientHeight;
     canvas.width = W * DPR; canvas.height = H * DPR;
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-    if (persimmonScene) { makeParticles(); } else if (!pineScene) { drawCanopy(); makeParticles(); }
-    if (reduced) { running = true; t0 = performance.now(); frame(t0); running = false; }
+    if (!persimmonScene && !pineScene) { drawCanopy(); makeParticles(); }
+    if (reduced && !persimmonScene) { running = true; t0 = performance.now(); frame(t0); running = false; }
   }
 
   function setRunning(on) {
-    if (reduced) return;
+    if (reduced || persimmonScene) return;
     if (on && !running) { running = true; t0 = performance.now() - (t0 ? performance.now() - t0 : 0); raf = requestAnimationFrame(frame); }
     if (!on && running) { running = false; cancelAnimationFrame(raf); }
   }
@@ -349,280 +349,344 @@
   onScroll();
 })();
 
-/* Snow on the name (2026-12-25, Hao approved demo; design with Claude
-   Opus 5.6 Extra). Christmas/winter only: snow accumulates on the top
-   edges of the "Tianshi Hao" glyphs, pointer brush sweeps a trench,
-   hard scroll shakes slabs off, then it re-accumulates. Overlay
-   canvas, pointer-events none; reduced motion gets a static cap. */
+
+/* Winter weather: one clock and two transparent layers, using actual text
+   glyph silhouettes rather than text-box rectangles. All dimensions are in
+   CSS pixels; time is in visible seconds, including after a tab is resumed. */
 (function () {
   'use strict';
   var section = document.getElementById('season-intro');
-  if (!section || document.documentElement.classList.contains('season-seen')) return;
+  if (!section) return;
   var scene = document.documentElement.dataset.seasonScene || 'winter';
-  if (scene !== 'christmas' && scene !== 'winter' && scene !== 'newyear' && scene !== 'lunar') return;
-  var nameEl = section.querySelector('.season-name');
-  var snow = section.querySelector('.season-snow');
-  if (!nameEl || !snow) return;
-  var ctx = snow.getContext('2d');
-  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var W = 0, H = 0, DPR = 1, cols = [], flakes = [], clumps = [];
-  var t0 = performance.now(), lastNow = t0, raf = 0, running = false;
-  var COLW = 2, MAXD = 20;
-
-  function measure() {
-    var prev = cols; cols = [];
-    var r = nameEl.getBoundingClientRect(), sr = section.getBoundingClientRect();
-    // Subtract the text rise-animation offset so caps land on the
-    // settled glyph tops, not the mid-animation position.
-    var ty = 0, tr = getComputedStyle(nameEl.parentElement).transform;
-    if (tr && tr !== 'none') { var parts = tr.match(/matrix\(([^)]+)\)/); if (parts) ty = parseFloat(parts[1].split(',')[5]) || 0; }
-    var cs = getComputedStyle(nameEl);
-    var fs = parseFloat(cs.fontSize);
-    MAXD = Math.min(20, fs * 0.19);
-    var off = document.createElement('canvas');
-    off.width = Math.ceil(r.width); off.height = Math.ceil(r.height);
-    if (!off.width || !off.height) return;
-    var o = off.getContext('2d');
-    o.font = cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
-    o.textAlign = 'center'; o.textBaseline = 'alphabetic';
-    var m = o.measureText(nameEl.textContent);
-    var asc = m.actualBoundingBoxAscent || r.height * 0.72;
-    o.fillStyle = '#fff';
-    o.fillText(nameEl.textContent, r.width / 2, (r.height + asc - (m.actualBoundingBoxDescent || 0)) / 2);
-    var img;
-    try { img = o.getImageData(0, 0, off.width, off.height).data; } catch (e) { return; }
-    var tops = [];
-    for (var x = 0; x < off.width; x += COLW) {
-      var top = -1;
-      for (var y = 0; y < off.height; y++) {
-        if (img[(y * off.width + x) * 4 + 3] > 90) { top = y; break; }
+  var gate = scene === 'newyear' || scene === 'lunar';
+  if (!gate && scene !== 'winter' && scene !== 'christmas') return;
+  var snow = section.querySelector('.season-snow'), ground = section.querySelector('.season-ground');
+  if (!snow || !ground) return;
+  var ctx = snow.getContext('2d'), gc = ground.getContext('2d');
+  var mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var W=0,H=0,DPR=1,clock=0,last=0,raf=0,visible=true,ready=false,capRows=[],flakes=[],tracks=[],reveal=0;
+  var rng = 38418;
+  function rand() { rng = (Math.imul(1664525,rng)+1013904223)>>>0; return rng/4294967296; }
+  function clamp(v,a,b) { return Math.min(b,Math.max(a,v)); }
+  function smooth(v) { v=clamp(v,0,1); return v*v*(3-2*v); }
+  function canvas(w,h) { var c=document.createElement('canvas'); c.width=w;c.height=h;return c; }
+  function rgba(r,g,b,a) { return 'rgba('+r+','+g+','+b+','+a+')'; }
+  function resizeCanvas(c,cx) {
+    c.width=Math.round(W*DPR); c.height=Math.round(H*DPR);cx.setTransform(DPR,0,0,DPR,0,0);
+  }
+  var oldCaps=[];
+  function measureCaps() {
+    if (!W||!H) return;
+    var sr=section.getBoundingClientRect();
+    oldCaps=capRows;
+    capRows=[];
+    section.querySelectorAll('[data-season-catch], .season-name, .season-name-alt, .season-welcome, .season-line, .season-greeting').forEach(function(el) {
+      if (!el.textContent.trim()) return;
+      var style=getComputedStyle(el),fs=parseFloat(style.fontSize),er=el.getBoundingClientRect();
+      var pad=10, scale=2, mw=Math.ceil(er.width+2*pad),mh=Math.ceil(er.height+2*pad);
+      if(mw<1||mh<1)return;
+      var mask=canvas(mw*scale,mh*scale),m=mask.getContext('2d',{willReadFrequently:true});
+      m.scale(scale,scale);m.font=style.fontStyle+' '+style.fontWeight+' '+style.fontSize+' '+style.fontFamily;
+      m.textBaseline='alphabetic';m.fillStyle='#fff';
+      var walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),node,rows=new Map();
+      while((node=walker.nextNode())) {
+        var segments=typeof Intl.Segmenter==='function' ? Array.from(new Intl.Segmenter(undefined,{granularity:'grapheme'}).segment(node.nodeValue)) : Array.from(node.nodeValue).map(function(segment,index){return {segment:segment,index:index};});
+        segments.forEach(function(s){
+          var range=document.createRange();range.setStart(node,s.index);range.setEnd(node,s.index+s.segment.length);
+          var r=range.getBoundingClientRect();if(!r.width||!r.height)return;
+          var key=Math.round(r.top*2)/2, row=rows.get(key);
+          if(!row){row={left:r.left,right:r.right,top:r.top,bottom:r.bottom,chars:[]};rows.set(key,row);}
+          row.left=Math.min(row.left,r.left);row.right=Math.max(row.right,r.right);row.chars.push({text:s.segment,r:r});
+        });
       }
-      tops.push(top);
-    }
-    for (var i = 0; i < tops.length; i++) {
-      if (tops[i] < 0) continue;
-      var l = tops[i - 2], rr = tops[i + 2];
-      var slope = Math.max(l < 0 ? 9 : Math.abs(tops[i] - l), rr < 0 ? 9 : Math.abs(tops[i] - rr));
-      var hold = Math.max(0.12, 1 - slope / 7);
-      var ratio = 0;
-      if (prev.length) {
-        var pc = prev[Math.min(prev.length - 1, cols.length)];
-        ratio = pc.depth / Math.max(1, pc.max);
-      }
-      cols.push({ x: r.left - sr.left + i * COLW, y: r.top - ty - sr.top + tops[i] - fs * 0.03,
-        depth: reduced ? MAXD * hold : MAXD * hold * ratio, max: MAXD * hold });
-    }
-    for (var pass = 0; pass < 2; pass++) for (var j = 1; j < cols.length - 1; j++) {
-      if (Math.abs(cols[j].x - cols[j - 1].x) <= COLW * 1.5 && Math.abs(cols[j + 1].x - cols[j].x) <= COLW * 1.5)
-        cols[j].max = (cols[j - 1].max + cols[j].max * 2 + cols[j + 1].max) / 4;
-    }
-  }
-  function colAt(x) {
-    var best = null, bd = 1e9;
-    for (var i = 0; i < cols.length; i++) { var d = Math.abs(cols[i].x - x); if (d < bd) { bd = d; best = cols[i]; } }
-    return bd <= COLW * 2 ? best : null;
-  }
-  function shed(c, amount, vx) {
-    var take = Math.min(c.depth, amount); if (take <= 0.4) return;
-    c.depth -= take;
-    clumps.push({ x: c.x, y: c.y - take, vx: (vx || 0) + (Math.random() - 0.5) * 0.6, vy: 0.2, r: 1.6 + take * 0.55, a: 0.95 });
-  }
-  function brush(x, y, speed) {
-    if (reduced) return;
-    var R = 34 + Math.min(30, speed * 0.9);
-    for (var i = 0; i < cols.length; i++) {
-      var c = cols[i], dx = c.x - x, dy = (c.y - c.depth) - y, d = Math.hypot(dx, dy);
-      if (d < R) shed(c, c.depth * (1 - d / R) * Math.min(1, 0.35 + speed / 28), dx * 0.03);
-    }
-  }
-  var lastY = window.scrollY, lastT = performance.now(), shakeCool = 0;
-  function shake(force) {
-    if (reduced || force < 0.55 || !running) return;
-    var now = performance.now(); if (now - shakeCool < 450) return; shakeCool = now;
-    var frac = Math.min(0.92, 0.3 + force * 0.45);
-    for (var i = 0; i < cols.length; i++)
-      if (Math.random() < frac) shed(cols[i], cols[i].depth * (0.45 + Math.random() * 0.55), (Math.random() - 0.5) * 1.4);
-  }
-  window.addEventListener('scroll', function () {
-    var now = performance.now(), dt = Math.max(16, now - lastT);
-    var v = Math.abs(window.scrollY - lastY) / dt; lastY = window.scrollY; lastT = now;
-    shake(v / 2.6);
-  }, { passive: true });
-  window.addEventListener('wheel', function (e) { shake(Math.abs(e.deltaY) / 260); }, { passive: true });
-  var px = null, py = null;
-  section.addEventListener('pointermove', function (e) {
-    var r = section.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
-    if (px !== null) brush(x, y, Math.hypot(x - px, y - py));
-    px = x; py = y;
-  });
-  function spawnFlake(anywhere) {
-    flakes.push({ x: Math.random() * W, y: anywhere ? Math.random() * H : -6,
-      r: 0.9 + Math.random() * 2.2, vy: 0.45 + Math.random() * 0.85,
-      ph: Math.random() * 7, sw: 0.4 + Math.random() });
-  }
-  function frame(now) {
-    if (!running && !reduced) return;
-    var t = (now - t0) / 1000, dt = Math.min(1, Math.max(0, (now - lastNow) / 1000)); lastNow = now;
-    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-    ctx.clearRect(0, 0, W, H);
-    if (!reduced) {
-      while (flakes.length < (W < 640 ? 55 : 120)) spawnFlake(flakes.length < 40);
-      for (var i = flakes.length - 1; i >= 0; i--) {
-        var f = flakes[i];
-        f.y += f.vy; f.x += Math.sin(t * f.sw + f.ph) * 0.55;
-        var c = colAt(f.x);
-        if (c && f.y >= c.y - c.depth - 1 && f.y < c.y + 6) {
-          c.depth = Math.min(c.max, c.depth + 0.15); flakes.splice(i, 1); continue;
+      rows.forEach(function(row){
+        var text=row.chars.map(function(ch){return ch.text;}).join('');
+        if(style.textTransform==='uppercase')text=text.toLocaleUpperCase();
+        if('letterSpacing' in m) m.letterSpacing=style.letterSpacing==='normal'?'0px':style.letterSpacing;
+        var metrics=m.measureText(text), ascent=metrics.fontBoundingBoxAscent||fs*.8, descent=metrics.fontBoundingBoxDescent||fs*.2;
+        var baseline=(row.top+row.bottom+ascent-descent)/2-er.top+pad;
+        var x=row.left-er.left+pad,y=baseline;
+        // DOM Range gives the actual line width after indentation/centering.
+        // Use per-grapheme placement for wide letter spacing on old engines.
+        if(!('letterSpacing' in m)&&parseFloat(style.letterSpacing)>0) {
+          row.chars.forEach(function(ch){m.fillText(style.textTransform==='uppercase'?ch.text.toLocaleUpperCase():ch.text,ch.r.left-er.left+pad,y);});
+        } else { m.fillText(text,x,y,row.right-row.left+2); }
+      });
+      var pix=m.getImageData(0,0,mask.width,mask.height).data;
+      var step=fs<32?.8:1.5, raw=[],max=clamp(fs*.068,1.05,5.2), x0=er.left-sr.left-pad, y0=er.top-sr.top-pad;
+      // Each column must have material under its top, and adjacent similar
+      // top values. No bridges across open spaces nor tall vertical stems.
+      for(var x=1;x<mw-1;x+=step) {
+        var xx=Math.round(x*scale),top=-1;
+        for(var y=1;y<mask.height-3;y++){
+          if(pix[(y*mask.width+xx)*4+3]>(fs<32?80:130) && pix[((y+1)*mask.width+xx)*4+3]>(fs<32?62:95)){top=y/scale;break;}
         }
-        if (f.y > H + 8) { flakes.splice(i, 1); continue; }
-        ctx.fillStyle = 'rgba(255,255,255,0.85)';
-        ctx.beginPath(); ctx.arc(f.x, f.y, f.r * 0.8, 0, 7); ctx.fill();
+        raw.push({x:x+x0,y:top<0?-999:top+y0});
       }
-      for (var j = 0; j < cols.length; j++)
-        cols[j].depth = Math.min(cols[j].max, cols[j].depth + cols[j].max * dt / 12.0);
-      for (var k = clumps.length - 1; k >= 0; k--) {
-        var cl = clumps[k];
-        cl.vy += 0.16; cl.x += cl.vx; cl.y += cl.vy; cl.a -= 0.008;
-        if (cl.y > H + 10 || cl.a <= 0) { clumps.splice(k, 1); continue; }
-        ctx.fillStyle = 'rgba(244,248,255,' + cl.a + ')';
-        ctx.beginPath(); ctx.arc(cl.x, cl.y, cl.r, 0, 7); ctx.fill();
+      var prev=oldCaps.find(function(r){return r.key===el.className;});
+      var list=[];
+      raw.forEach(function(p,i){
+        if(p.y===-999||!raw[i-1]||!raw[i+1])return;
+        var a=raw[i-1].y,b=raw[i+1].y;
+        var tol=fs<32?2.4:3.2;
+        if((a===-999||Math.abs(a-p.y)>tol)&&(b===-999||Math.abs(b-p.y)>tol))return;
+        var d=prev?prev.mean*max:Math.min(max,clock/105*max*.3);
+        list.push({x:p.x,y:p.y,depth:mq.matches?max*.44:d,max:max*(.76+.24*rand()),index:i});
+      });
+      capRows.push({key:el.className,cols:list,mean:prev?prev.mean:0,step:step});
+    });
+    ready=true;
+  }
+  function resetFlake(f,initial){
+    f.x=rand()*W;f.y=initial?rand()*H:-8-rand()*50;
+    f.r=.55+Math.pow(rand(),2)*1.75;f.v=15+rand()*23;f.phase=rand()*6.283;f.a=.19+rand()*.37;f.wind=-4+rand()*9;
+  }
+  function deposit(f,oldY){
+    if(!ready)return false;
+    for(var j=0;j<capRows.length;j++){
+      var cols=capRows[j].cols, lo=0, hi=cols.length;
+      while(lo<hi){var mid=(lo+hi)>>1;if(cols[mid].x<f.x-2.3)lo=mid+1;else hi=mid;}
+      for(var i=lo;i<cols.length && cols[i].x<=f.x+2.3;i++){
+        var c=cols[i];
+        if(Math.abs(c.x-f.x)>2.3)continue;
+        var surface=c.y-c.depth;
+        if(oldY<=surface&&f.y>=surface) {
+          for(var k=Math.max(0,i-2);k<=Math.min(i+2,cols.length-1);k++){
+            var n=cols[k],d=Math.abs(n.x-c.x);
+            if(d<4&&Math.abs(n.y-c.y)<2.4)n.depth=Math.min(n.max,n.depth+.085*(1-d/4)*f.r);
+          }
+          return true;
+        }
       }
     }
-    ctx.fillStyle = 'rgba(233,244,255,0.98)';
-    ctx.shadowColor = 'rgba(190,214,245,0.55)'; ctx.shadowBlur = 5;
-    var run = [];
-    function flush() {
-      if (run.length < 2) { run = []; return; }
-      ctx.beginPath();
-      ctx.moveTo(run[0].x, run[0].y + 1.5);
-      for (var i = 0; i < run.length; i++) ctx.lineTo(run[i].x, run[i].y - run[i].depth);
-      for (var j = run.length - 1; j >= 0; j--) ctx.lineTo(run[j].x, run[j].y + 1.5);
-      ctx.closePath(); ctx.fill(); run = [];
-    }
-    for (var n = 0; n < cols.length; n++) {
-      if (cols[n].depth < 0.5) { flush(); continue; }
-      if (run.length && cols[n].x - run[run.length - 1].x > COLW * 2.2) flush();
-      run.push(cols[n]);
-    }
-    flush(); ctx.shadowBlur = 0;
-    if (!reduced && running) raf = requestAnimationFrame(frame);
+    return false;
   }
-  function resize() {
-    DPR = Math.min(2, window.devicePixelRatio || 1);
-    W = section.clientWidth; H = section.clientHeight;
-    snow.width = W * DPR; snow.height = H * DPR;
-    measure();
-    if (reduced) frame(performance.now());
-  }
-  function setRunning(on) {
-    if (reduced) return;
-    if (on && !running) { running = true; lastNow = performance.now(); raf = requestAnimationFrame(frame); }
-    if (!on && running) { running = false; cancelAnimationFrame(raf); }
-  }
-  var rt;
-  window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(resize, 180); });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(resize);
-  resize();
-  // Re-measure after the text rise animation settles (transform offset).
-  setTimeout(resize, 1600);
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function (entries) {
-      setRunning(entries[0].isIntersecting && !document.hidden);
-    }, { threshold: 0.02 }).observe(section);
-  } else setRunning(true);
-  document.addEventListener('visibilitychange', function () {
-    if (document.hidden) setRunning(false);
-    else if (section.getBoundingClientRect().bottom > 0) setRunning(true);
-  });
-})();
-
-/* Snow pile that grows under falling snow at lower left of the gate
-   scene; brushing it with the pointer uncovers a little snowman
-   (Hao 2026-12-30). Pile stays, snowman stays once revealed. */
-(function () {
-  'use strict';
-  var section = document.getElementById('season-intro');
-  if (!section || document.documentElement.classList.contains('season-seen')) return;
-  var scene = document.documentElement.dataset.seasonScene || 'winter';
-  if (scene !== 'newyear' && scene !== 'lunar') return;
-  var snow = document.createElement('canvas');
-  snow.className = 'season-snow';
-  snow.style.zIndex = '1';
-  section.appendChild(snow);
-  var ctx = snow.getContext('2d');
-  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var grow = reduced ? 1 : 0, reveal = 0, raf = 0, last = performance.now();
-  function draw(now) {
-    var dt = Math.min(50, now - last); last = now;
-    if (grow < 1) grow = Math.min(1, grow + dt / 26000);
-    var W = section.clientWidth, H = section.clientHeight;
-    var DPR = Math.min(2, window.devicePixelRatio || 1);
-    if (snow.width !== W * DPR) { snow.width = W * DPR; snow.height = H * DPR; }
-    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-    ctx.clearRect(0, 0, W, H);
-    var cx = W * 0.13, base = H * 0.965, maxW = Math.min(210, W * 0.2), maxH = maxW * 0.34;
-    var w = maxW * (0.25 + 0.75 * grow), h = maxH * grow;
-    ctx.save();
-    if (h > 2) {
-      var g = ctx.createLinearGradient(0, base - h, 0, base);
-      g.addColorStop(0, 'rgba(255,255,255,0.96)'); g.addColorStop(1, 'rgba(203,216,238,0.92)');
-      ctx.fillStyle = g;
-      ctx.beginPath();
-      ctx.moveTo(cx - w / 2, base);
-      ctx.quadraticCurveTo(cx - w * 0.28, base - h * 1.15, cx, base - h);
-      ctx.quadraticCurveTo(cx + w * 0.3, base - h * 1.1, cx + w / 2, base);
-      ctx.closePath(); ctx.fill();
+  function weather(dt){
+    ctx.clearRect(0,0,W,H);
+    if(!mq.matches){
+      flakes.forEach(function(f){
+        var oldY=f.y;
+        f.x+=(f.wind+Math.sin(clock*.55+f.phase)*6)*dt;f.y+=f.v*dt;
+        if(f.x<-7)f.x=W+7;if(f.x>W+7)f.x=-7;
+        if(deposit(f,oldY)||f.y>H+8)resetFlake(f,false);
+        ctx.fillStyle=rgba(239,243,249,f.a);
+        ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,6.283);ctx.fill();
+      });
     }
-    if (reveal > 0) {
-      var a = Math.min(1, reveal), s = maxW / 210;
-      ctx.globalAlpha = a;
-      var by = base - 6 * s;
-      ctx.fillStyle = '#f7faff';
-      ctx.beginPath(); ctx.arc(cx, by - 26 * s, 30 * s, 0, Math.PI * 2); ctx.fill();
-      ctx.beginPath(); ctx.arc(cx, by - 72 * s, 21 * s, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#26303f';
-      ctx.beginPath(); ctx.arc(cx - 7 * s, by - 78 * s, 2.4 * s, 0, Math.PI * 2); ctx.fill();
-      ctx.beginPath(); ctx.arc(cx + 7 * s, by - 78 * s, 2.4 * s, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#e8762c';
-      ctx.beginPath(); ctx.moveTo(cx, by - 72 * s); ctx.lineTo(cx + 20 * s, by - 68 * s); ctx.lineTo(cx, by - 66 * s); ctx.closePath(); ctx.fill();
-      ctx.strokeStyle = '#8a5a33'; ctx.lineWidth = 3 * s; ctx.lineCap = 'round';
-      ctx.beginPath(); ctx.moveTo(cx - 24 * s, by - 34 * s); ctx.lineTo(cx - 52 * s, by - 58 * s); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(cx + 24 * s, by - 34 * s); ctx.lineTo(cx + 52 * s, by - 62 * s); ctx.stroke();
-      ctx.fillStyle = '#26303f';
-      [-38, -26, -14].forEach(function (dy) { ctx.beginPath(); ctx.arc(cx, by + dy * s, 2.6 * s, 0, Math.PI * 2); ctx.fill(); });
-      ctx.fillStyle = '#b3312a';
-      ctx.fillRect(cx - 16 * s, by - 56 * s, 32 * s, 8 * s);
-      ctx.fillRect(cx + 6 * s, by - 52 * s, 8 * s, 24 * s);
-    }
-    ctx.restore();
-    if (grow < 1 || (reveal > 0 && reveal < 1)) raf = requestAnimationFrame(draw);
+    capRows.forEach(function(row){
+      var sum=0;
+      row.cols.forEach(function(p){
+        // Fine, near-invisible powder as well as visible flake impacts.
+        // Slow and bounded: at most a few glyph-relative pixels after minutes.
+        if(!mq.matches)p.depth=Math.min(p.max,p.depth+dt*p.max/190);
+        sum+=p.depth/p.max;
+      });
+      row.mean=row.cols.length?sum/row.cols.length:0;
+      var last=null;
+      row.cols.forEach(function(p){
+        if(p.depth<.16){last=null;return;}
+        var a=p.depth/p.max;
+        ctx.fillStyle=rgba(224,231,241,.43+.47*Math.min(1,a*2));
+        ctx.beginPath();
+        if(last && p.index===last.index+1 && Math.abs(p.y-last.y)<2.8 && last.depth>.16){
+          ctx.moveTo(last.x,last.y+.15);ctx.lineTo(last.x,last.y-last.depth);
+          ctx.quadraticCurveTo((last.x+p.x)*.5,(last.y-last.depth+p.y-p.depth)*.5-.12,p.x,p.y-p.depth);
+          ctx.lineTo(p.x,p.y+.15);
+        } else {
+          ctx.ellipse(p.x,p.y-p.depth*.42,row.step*.5,Math.max(.23,p.depth*.62),0,0,6.283);
+        }
+        ctx.closePath();ctx.fill();last=p;
+      });
+    });
   }
-  section.addEventListener('pointermove', function (e) {
-    var r = section.getBoundingClientRect();
-    var x = e.clientX - r.left, y = e.clientY - r.top;
-    if (grow > 0.35 && Math.abs(x - r.width * 0.13) < 90 && y > r.height * 0.8 && reveal === 0) {
-      reveal = 0.01; last = performance.now();
-      (function fade(now) { reveal = Math.min(1, reveal + 0.02); draw(now); if (reveal < 1) requestAnimationFrame(fade); })(performance.now());
+  // The exact same 1536x1024 cover geometry as the gate artwork.
+  var sc=1,ox=0,oy=0,windowX=0,windowY=0, floorY=0,lambW=0,moundX=0,moundY=0;
+  function position(){
+    sc=Math.max(W/1536,H/1024);
+    ox=(W-1536*sc)*(W<=640?.68:.5);oy=(H-1024*sc)*.5;
+    windowX=ox+1536*sc*.503;windowY=oy+1024*sc*.535;
+    floorY=clamp(oy+1024*sc*.91,H*.82,H*.965);
+    lambW=clamp(143*sc,75,155);
+    moundX=clamp(ox+1536*sc*.235,76,W*.30);
+    moundY=clamp(oy+1024*sc*.96,H*.89,H*.98);
+  }
+  function ellipse(c,x,y,rx,ry,fill){
+    c.fillStyle=fill;c.beginPath();c.ellipse(x,y,rx,ry,0,0,6.283);c.fill();
+  }
+  function shadow(c,x,y,rx,ry,a){
+    c.save();c.translate(x,y);c.scale(rx,ry);
+    var g=c.createRadialGradient(0,0,0,0,0,1);g.addColorStop(0,rgba(24,35,65,a));g.addColorStop(.55,rgba(32,45,75,a*.6));g.addColorStop(1,rgba(32,45,75,0));
+    ellipse(c,0,0,1,1,g);c.restore();
+  }
+  // Use the original painted lamb body, with independently articulated legs.
+  // Source coordinates in normalized 478x420 space, identical to the artwork.
+  var lamb=new Image();lamb.src='/images/season-lamb.webp';
+  var actor=canvas(550,470),ac=actor.getContext('2d');
+  var body=canvas(478,420),bc=body.getContext('2d'),bodyReady=false;
+  lamb.onload=function(){
+    bc.save();bc.beginPath();
+    // Trace the lower fleece edge; the fixed legs are excluded.
+    bc.moveTo(0,0);bc.lineTo(478,0);bc.lineTo(478,270);
+    bc.bezierCurveTo(454,268,432,269,421,277);bc.bezierCurveTo(403,269,396,280,383,288);
+    bc.bezierCurveTo(364,278,350,291,334,290);bc.bezierCurveTo(313,283,303,297,284,294);
+    bc.bezierCurveTo(259,302,233,288,209,299);bc.bezierCurveTo(189,296,176,286,157,289);
+    bc.bezierCurveTo(134,268,103,278,78,264);bc.lineTo(0,262);bc.closePath();bc.clip();
+    bc.drawImage(lamb,0,0,478,420);bc.restore();bodyReady=true;
+    if(mq.matches&&visible)render(0);
+  };
+  // Sagittal leg solver: diagonally paired trot, constant backward contact
+  // relative to the travelling body, and a smooth lifted recovery arc.
+  var stride=.47, stance=.55, period=.68;
+  function legState(travel,t,root,side,phase,bob){
+    var u=(t/period+phase)%1, move=478*stride, dx, lift=0;
+    if(u<stance) dx=-move*stance/2+move*u;
+    else {
+      var v=(u-stance)/(1-stance);
+      dx=move*stance/2-move*stance*smooth(v)+move*(1-stance)*Math.sin(v*Math.PI*2)/(2*Math.PI)*.35;
+      lift=48*Math.pow(Math.sin(v*Math.PI),1.3);
     }
-  });
-  raf = requestAnimationFrame(draw);
-})();
-
-/* Lamb surprise after a patient wait, gate scenes only. */
-(function () {
-  'use strict';
-  var section = document.getElementById('season-intro');
-  if (!section || document.documentElement.classList.contains('season-seen')) return;
-  var scene = document.documentElement.dataset.seasonScene || 'winter';
-  if (scene !== 'newyear' && scene !== 'lunar') return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  setTimeout(function () {
-    var img = document.createElement('img');
-    img.className = 'season-lamb';
-    img.src = '/images/season-lamb.webp';
-    img.alt = '';
-    section.appendChild(img);
-    requestAnimationFrame(function () { img.classList.add('go'); });
-    setTimeout(function () { img.remove(); }, 13500);
-  }, 9000);
+    var foot={x:root+dx,y:420-lift}, hip={x:root,y:263+bob};
+    var vx=foot.x-hip.x,vy=foot.y-hip.y,dist=Math.hypot(vx,vy);
+    var l1=91,l2=93,dd=Math.min(l1+l2-.2,dist),a=(l1*l1-l2*l2+dd*dd)/(2*dd),hh=Math.sqrt(Math.max(0,l1*l1-a*a));
+    var ux=vx/dist,uy=vy/dist, bend=side==='front'?-1:1;
+    return {hip:hip,knee:{x:hip.x+a*ux+bend*(-uy)*hh,y:hip.y+a*uy+bend*ux*hh},foot:foot,contact:u<stance,phase:u};
+  }
+  // Hand-painted brush-like limb texture baked once, not generated per frame.
+  var limbTex=canvas(64,120),lc=limbTex.getContext('2d');
+  var grad=lc.createLinearGradient(0,0,64,0);grad.addColorStop(0,'#7d7e8c');grad.addColorStop(.25,'#b3acaa');grad.addColorStop(.54,'#d4c4b0');grad.addColorStop(.86,'#c1bbc1');grad.addColorStop(1,'#83869a');lc.fillStyle=grad;lc.fillRect(0,0,64,120);
+  for(var i=0;i<260;i++){
+    var lx=rand()*64,ly=rand()*120;lc.strokeStyle=rand()<.52?rgba(247,233,208,.18+rand()*.22):rgba(95,99,120,.10+rand()*.20);
+    lc.lineWidth=1.2+rand()*3.5;lc.beginPath();lc.moveTo(lx-3,ly-3);lc.quadraticCurveTo(lx+3,ly-6,lx+5,ly+3);lc.stroke();
+  }
+  function leg(c,s,far){
+    function segment(a,b,wa,wb){
+      var len=Math.hypot(b.x-a.x,b.y-a.y);c.save();c.translate(a.x,a.y);c.rotate(Math.atan2(b.y-a.y,b.x-a.x)-Math.PI/2);
+      c.beginPath();c.moveTo(-wa/2,-7);c.bezierCurveTo(-wa*.58,len*.25,-wb*.52,len*.76,-wb/2,len+4);
+      c.quadraticCurveTo(0,len+9,wb/2,len+4);c.bezierCurveTo(wb*.55,len*.70,wa*.53,len*.24,wa/2,-7);c.closePath();c.clip();
+      c.drawImage(limbTex,-wa*.6,-9,wa*1.2,len+20);if(far){c.fillStyle='rgba(49,62,92,.26)';c.fillRect(-wa,-10,2*wa,len+24);}
+      c.restore();
+    }
+    segment(s.hip,s.knee,62,41);segment(s.knee,s.foot,41,28);
+    c.save();c.translate(s.foot.x,s.foot.y);
+    var hg=c.createLinearGradient(-14,-13,12,0);hg.addColorStop(0,far?'#555466':'#817168');hg.addColorStop(1,'#454a54');
+    c.fillStyle=hg;c.beginPath();c.moveTo(-17,-4);c.quadraticCurveTo(-15,-16,-5,-18);c.lineTo(11,-13);c.lineTo(12,-2);c.quadraticCurveTo(-2,1,-17,-4);c.fill();c.restore();
+  }
+  var prevContacts=[false,false,false,false],lambStarted=false;
+  function paintLamb(t){
+    if(!bodyReady)return;
+    var unit=lambW/478,speed=478*stride*unit/period;
+    var start=11,et=t-start;
+    if(mq.matches){et=(W*.28)/speed;}
+    var center=W+lambW*.65-et*speed;
+    if(et<0||center < -lambW*.7)return;
+    var px=center-lambW/2,floor=floorY;
+    var bob= mq.matches?0:-3-6*Math.cos((et/period)*Math.PI*4);
+    var state=[legState(0,et,151,'front',0,bob),legState(0,et,352,'hind',.5,bob),legState(0,et,160,'front',.5,bob),legState(0,et,371,'hind',0,bob)];
+    var dx=(center-windowX)/Math.max(1,W), warmth=.12*Math.exp(-Math.abs(dx)*4);
+    // Warm local window wash and cast shadow extending away from the lamp.
+    shadow(gc,center+Math.sign(dx)*lambW*.15,floor+lambW*.012,lambW*.6,lambW*.067,.40);
+    state.forEach(function(s,i){
+      var fx=px+s.foot.x*unit,fy=floor+(i<2?-lambW*.026:0);
+      if(s.contact){
+        shadow(gc,fx,fy,lambW*.055,lambW*.021,.51);
+        if(!prevContacts[i]&&lambStarted&&!mq.matches&&fx>0&&fx<W){tracks.push({x:fx,y:fy,born:clock,sz:lambW});if(tracks.length>64)tracks.shift();}
+      }
+      prevContacts[i]=s.contact;
+    });lambStarted=true;
+    ac.clearRect(0,0,550,470);ac.save();ac.translate(30,24);
+    ac.save();ac.translate(0,-11);leg(ac,state[0],true);leg(ac,state[1],true);ac.restore();
+    leg(ac,state[2],false);leg(ac,state[3],false);ac.drawImage(body,0,bob);
+    ac.restore();
+    // Directional illumination is clipped to the actual animal alpha.
+    ac.globalCompositeOperation='source-atop';
+    var shade=ac.createLinearGradient(windowX<center?0:550,0,windowX<center?550:0,0);
+    shade.addColorStop(0,rgba(255,188,105,warmth+.04));shade.addColorStop(.48,rgba(173,183,211,.07));shade.addColorStop(1,rgba(32,48,88,.22));
+    ac.fillStyle=shade;ac.fillRect(0,0,550,470);ac.globalCompositeOperation='source-over';
+    gc.drawImage(actor,px-30*unit,floor-444*unit,550*unit,470*unit);
+  }
+  function paintTracks(){
+    tracks=tracks.filter(function(p){return clock-p.born<16;});
+    tracks.forEach(function(p){
+      var a=.48*Math.pow(1-(clock-p.born)/16,1.35),s=p.sz/100;
+      ellipse(gc,p.x-1*s,p.y+.8*s,3.7*s,1.65*s,rgba(49,66,99,a));
+      ellipse(gc,p.x+2.2*s,p.y+1*s,2.3*s,1.25*s,rgba(52,65,98,a*.86));
+      ellipse(gc,p.x-.5*s,p.y+2.1*s,4.2*s,.7*s,rgba(184,200,226,a*.55));
+    });
+  }
+  // Textured mound/snowman: paint once in a fixed-resolution cache, then
+  // composite at the artwork's depth. Irregular contours, cool shadow bloom,
+  // low-contrast directional brush flecks, no vector-white circles.
+  var mound=canvas(270,110),mc=mound.getContext('2d'),man=canvas(220,225),sm=man.getContext('2d');
+  function snowShape(c,path,x,y,rx,ry){
+    c.save();c.beginPath();path(c);c.clip();
+    var g=c.createRadialGradient(x+rx*.36,y-ry*.42,3,x,y,rx*1.28);
+    g.addColorStop(0,'#b8c9dc');g.addColorStop(.4,'#a5b9d2');g.addColorStop(.77,'#8399bd');g.addColorStop(1,'#5c7298');
+    c.fillStyle=g;c.fillRect(x-rx*1.2,y-ry*1.3,rx*2.5,ry*2.6);
+    for(var i=0;i<680;i++){
+      var bx=x-rx+rand()*2*rx,by=y-ry+rand()*2*ry;
+      c.strokeStyle=rand()<.57?rgba(224,230,235,.05+rand()*.12):rgba(69,89,127,.05+rand()*.1);
+      c.lineWidth=.6+rand()*1.9;c.beginPath();c.moveTo(bx,by);c.quadraticCurveTo(bx+2,by-2,bx+3+rand()*5,by+.4);c.stroke();
+    }c.restore();
+  }
+  snowShape(mc,function(c){c.moveTo(4,104);c.bezierCurveTo(29,96,33,83,55,78);c.bezierCurveTo(78,73,96,29,131,24);c.bezierCurveTo(164,13,181,45,202,54);c.bezierCurveTo(224,60,225,84,266,94);c.quadraticCurveTo(260,108,4,104);},135,79,135,63);
+  mc.globalCompositeOperation='destination-in';var feather=mc.createLinearGradient(0,75,0,110);feather.addColorStop(0,'#fff');feather.addColorStop(.62,'rgba(255,255,255,.87)');feather.addColorStop(1,'rgba(255,255,255,0)');mc.fillStyle=feather;mc.fillRect(0,0,270,110);mc.globalCompositeOperation='source-over';
+  function ball(cx,cy,rx,ry){snowShape(sm,function(c){c.moveTo(cx-rx,cy);c.bezierCurveTo(cx-rx*.9,cy-ry*.8,cx-rx*.45,cy-ry,cx+rx*.08,cy-ry);c.bezierCurveTo(cx+rx*.78,cy-ry*.91,cx+rx,cy-ry*.34,cx+rx*.99,cy);c.bezierCurveTo(cx+rx*.9,cy+ry*.7,cx+rx*.55,cy+ry,cx,cy+ry*.99);c.bezierCurveTo(cx-rx*.62,cy+ry*.88,cx-rx*.95,cy+ry*.54,cx-rx,cy);},cx,cy,rx,ry);}
+  sm.lineCap='round';sm.strokeStyle='#615449';sm.lineWidth=4;
+  sm.beginPath();sm.moveTo(79,138);sm.lineTo(45,108);sm.lineTo(36,83);sm.moveTo(45,108);sm.lineTo(25,105);sm.moveTo(142,139);sm.lineTo(176,110);sm.lineTo(192,86);sm.moveTo(176,110);sm.lineTo(199,105);sm.stroke();
+  ball(110,174,57,46);ball(110,114,43,39);ball(108,63,35,33);
+  sm.strokeStyle='#a24a40';sm.lineWidth=11;sm.beginPath();sm.moveTo(78,89);sm.quadraticCurveTo(114,101,141,89);sm.stroke();sm.strokeStyle='#813d38';sm.lineWidth=10;sm.beginPath();sm.moveTo(130,97);sm.quadraticCurveTo(138,119,132,137);sm.stroke();
+  [84,127].forEach(function(x){ellipse(sm,x,57,3.8,4.1,'#434654');});[120,145,167].forEach(function(y){ellipse(sm,110,y,3.2,3.7,'#525764');});
+  sm.fillStyle='#bc8865';sm.beginPath();sm.moveTo(108,67);sm.lineTo(128,71);sm.lineTo(110,77);sm.fill();
+  function paintGround(){
+    gc.clearRect(0,0,W,H);if(!gate)return;
+    // The painted warm lattice window is x=.503, y=.535 in the original.
+    var g=gc.createRadialGradient(windowX,windowY,0,windowX,windowY,115*sc);
+    g.addColorStop(0,rgba(255,188,100,.085));g.addColorStop(1,rgba(255,188,100,0));gc.fillStyle=g;gc.fillRect(0,0,W,H);
+    paintTracks();
+    var scale=clamp(sc,.56,1.3), grow=mq.matches?.72:.24+.76*smooth(clock/130),mw=126*scale,mh=45*scale*grow;
+    shadow(gc,moundX,moundY,mw*.60,8*scale,.27);
+    gc.drawImage(mound,moundX-mw/2,moundY-mh,mw,mh);
+    if(reveal){var sh=98*scale;gc.globalAlpha=mq.matches?1:smooth((clock-reveal)/1.9);gc.drawImage(man,moundX-sh*.44,moundY-sh-3*scale,sh*.977,sh);gc.globalAlpha=1;}
+    if(!mq.matches)paintLamb(clock);
+  }
+  function render(dt){paintGround();weather(dt);}
+  function resize(){
+    W=section.clientWidth;H=section.clientHeight;if(!W||!H)return;
+    DPR=Math.min(2,window.devicePixelRatio||1);resizeCanvas(snow,ctx);resizeCanvas(ground,gc);
+    position();tracks=[];flakes=[];var count=clamp(Math.round(W*H/11500),32,100);
+    for(var i=0;i<count;i++){var f={};resetFlake(f,true);flakes.push(f);}
+    if(ready||mq.matches)measureCaps();render(0);
+  }
+  function frame(now){
+    if(!visible||document.hidden||mq.matches){raf=0;last=0;return;}
+    if(last && now-last<30){raf=requestAnimationFrame(frame);return;}
+    var dt=last?clamp((now-last)/1000,0,.10):0;last=now;clock+=dt;
+    if(clock>1.6&&!ready)measureCaps();
+    render(dt);raf=requestAnimationFrame(frame);
+  }
+  function running(){
+    var on=visible&&!document.hidden;
+    section.dataset.seasonActive=String(on);
+    if(on&&!mq.matches){if(!raf){last=0;raf=requestAnimationFrame(frame);}}
+    else {if(raf)cancelAnimationFrame(raf);raf=0;last=0;if(on&&mq.matches){measureCaps();render(0);}}
+  }
+  var timer;
+  function resized(){clearTimeout(timer);timer=setTimeout(resize,140);}
+  // Do not continually remeasure layout. Fonts and actual container changes
+  // are the only measurement triggers after the introductory transition.
+  window.addEventListener('resize',resized,{passive:true});
+  if('ResizeObserver' in window)new ResizeObserver(resized).observe(section);
+  if(document.fonts)document.fonts.ready.then(function(){if(ready||mq.matches)measureCaps();});
+  if('IntersectionObserver' in window)new IntersectionObserver(function(entries){visible=entries[0].isIntersecting;running();},{threshold:.01}).observe(section);
+  document.addEventListener('visibilitychange',running);
+  if(mq.addEventListener)mq.addEventListener('change',running);else if(mq.addListener)mq.addListener(running);
+  // Gentle local brushing on text; pointer or touch can uncover the snowman.
+  function pointer(e){
+    if(e.pointerType==='touch'&&e.type==='pointermove')return;
+    var r=section.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+    if(!mq.matches)capRows.forEach(function(row){row.cols.forEach(function(p){var d=Math.hypot(x-p.x,y-p.y);if(d<14)p.depth=Math.max(0,p.depth-(1-d/14)*.45);});});
+    if(gate&&!reveal&&Math.abs(x-moundX)<70&&Math.abs(y-moundY)<85){reveal=Math.max(.001,clock);if(mq.matches)render(0);}
+  }
+  section.addEventListener('pointermove',pointer,{passive:true});section.addEventListener('pointerdown',pointer,{passive:true});
+  resize();running();
 })();
