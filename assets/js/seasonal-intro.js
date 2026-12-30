@@ -359,7 +359,7 @@
   var section = document.getElementById('season-intro');
   if (!section || document.documentElement.classList.contains('season-seen')) return;
   var scene = document.documentElement.dataset.seasonScene || 'winter';
-  if (scene !== 'christmas' && scene !== 'winter') return;
+  if (scene !== 'christmas' && scene !== 'winter' && scene !== 'newyear' && scene !== 'lunar') return;
   var nameEl = section.querySelector('.season-name');
   var snow = section.querySelector('.season-snow');
   if (!nameEl || !snow) return;
@@ -534,4 +534,95 @@
     if (document.hidden) setRunning(false);
     else if (section.getBoundingClientRect().bottom > 0) setRunning(true);
   });
+})();
+
+/* Snow pile that grows under falling snow at lower left of the gate
+   scene; brushing it with the pointer uncovers a little snowman
+   (Hao 2026-12-30). Pile stays, snowman stays once revealed. */
+(function () {
+  'use strict';
+  var section = document.getElementById('season-intro');
+  if (!section || document.documentElement.classList.contains('season-seen')) return;
+  var scene = document.documentElement.dataset.seasonScene || 'winter';
+  if (scene !== 'newyear' && scene !== 'lunar') return;
+  var snow = document.createElement('canvas');
+  snow.className = 'season-snow';
+  snow.style.zIndex = '1';
+  section.appendChild(snow);
+  var ctx = snow.getContext('2d');
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var grow = reduced ? 1 : 0, reveal = 0, raf = 0, last = performance.now();
+  function draw(now) {
+    var dt = Math.min(50, now - last); last = now;
+    if (grow < 1) grow = Math.min(1, grow + dt / 26000);
+    var W = section.clientWidth, H = section.clientHeight;
+    var DPR = Math.min(2, window.devicePixelRatio || 1);
+    if (snow.width !== W * DPR) { snow.width = W * DPR; snow.height = H * DPR; }
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    var cx = W * 0.13, base = H * 0.965, maxW = Math.min(210, W * 0.2), maxH = maxW * 0.34;
+    var w = maxW * (0.25 + 0.75 * grow), h = maxH * grow;
+    ctx.save();
+    if (h > 2) {
+      var g = ctx.createLinearGradient(0, base - h, 0, base);
+      g.addColorStop(0, 'rgba(255,255,255,0.96)'); g.addColorStop(1, 'rgba(203,216,238,0.92)');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.moveTo(cx - w / 2, base);
+      ctx.quadraticCurveTo(cx - w * 0.28, base - h * 1.15, cx, base - h);
+      ctx.quadraticCurveTo(cx + w * 0.3, base - h * 1.1, cx + w / 2, base);
+      ctx.closePath(); ctx.fill();
+    }
+    if (reveal > 0) {
+      var a = Math.min(1, reveal), s = maxW / 210;
+      ctx.globalAlpha = a;
+      var by = base - 6 * s;
+      ctx.fillStyle = '#f7faff';
+      ctx.beginPath(); ctx.arc(cx, by - 26 * s, 30 * s, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(cx, by - 72 * s, 21 * s, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#26303f';
+      ctx.beginPath(); ctx.arc(cx - 7 * s, by - 78 * s, 2.4 * s, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(cx + 7 * s, by - 78 * s, 2.4 * s, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#e8762c';
+      ctx.beginPath(); ctx.moveTo(cx, by - 72 * s); ctx.lineTo(cx + 20 * s, by - 68 * s); ctx.lineTo(cx, by - 66 * s); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = '#8a5a33'; ctx.lineWidth = 3 * s; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(cx - 24 * s, by - 34 * s); ctx.lineTo(cx - 52 * s, by - 58 * s); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(cx + 24 * s, by - 34 * s); ctx.lineTo(cx + 52 * s, by - 62 * s); ctx.stroke();
+      ctx.fillStyle = '#26303f';
+      [-38, -26, -14].forEach(function (dy) { ctx.beginPath(); ctx.arc(cx, by + dy * s, 2.6 * s, 0, Math.PI * 2); ctx.fill(); });
+      ctx.fillStyle = '#b3312a';
+      ctx.fillRect(cx - 16 * s, by - 56 * s, 32 * s, 8 * s);
+      ctx.fillRect(cx + 6 * s, by - 52 * s, 8 * s, 24 * s);
+    }
+    ctx.restore();
+    if (grow < 1 || (reveal > 0 && reveal < 1)) raf = requestAnimationFrame(draw);
+  }
+  section.addEventListener('pointermove', function (e) {
+    var r = section.getBoundingClientRect();
+    var x = e.clientX - r.left, y = e.clientY - r.top;
+    if (grow > 0.35 && Math.abs(x - r.width * 0.13) < 90 && y > r.height * 0.8 && reveal === 0) {
+      reveal = 0.01; last = performance.now();
+      (function fade(now) { reveal = Math.min(1, reveal + 0.02); draw(now); if (reveal < 1) requestAnimationFrame(fade); })(performance.now());
+    }
+  });
+  raf = requestAnimationFrame(draw);
+})();
+
+/* Lamb surprise after a patient wait, gate scenes only. */
+(function () {
+  'use strict';
+  var section = document.getElementById('season-intro');
+  if (!section || document.documentElement.classList.contains('season-seen')) return;
+  var scene = document.documentElement.dataset.seasonScene || 'winter';
+  if (scene !== 'newyear' && scene !== 'lunar') return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  setTimeout(function () {
+    var img = document.createElement('img');
+    img.className = 'season-lamb';
+    img.src = '/images/season-lamb.webp';
+    img.alt = '';
+    section.appendChild(img);
+    requestAnimationFrame(function () { img.classList.add('go'); });
+    setTimeout(function () { img.remove(); }, 13500);
+  }, 9000);
 })();
