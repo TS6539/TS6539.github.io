@@ -82,7 +82,7 @@ for(var i=0;i<12;i++)L.push(['J15',8,{mem:i,c:1}]);for(;i<17;i++)L.push(['J15',1
 /* closing memories: picture(s), centre and zoom inside the finished frame, two subtitle lines each */
 var M=[[["a", ["After school. My mother."], ["B2", "fuxue", 1, 0.5, 0.5, 0.62, 0.5]]],
 [["b", ["Beijing, childhood", "A kite."], ["B3", "B3n", 4, 0.6, 0.6, 0.5, 0.66]]],
-[["c", ["Beijing, junior high school"], ["B4", "s/61", 2, 0.27, 0.47, 0.62, 0.5, 1]]],
+[["c", ["Beijing, junior high school"], ["B4", "s/61", 3, 0.33, 0.52, 0.62, 0.5]]],
 [["d", ["No. 25 High School"], ["B4", "s/63", 0, 0.2, 0.43, 0.62, 0.5]]],
 [["e", ["Beijing, June 2015", "Gaokao."], ["B7", "q01gate", 1.5, 0.24, 0.46, 0.62, 0.52]]],
 [["f", ["Litang Road", "My father beside me."], ["B10", "litang", 8, 0.4, 0.4, 0.68, 0.46]]],
@@ -95,38 +95,31 @@ var M=[[["a", ["After school. My mother."], ["B2", "fuxue", 1, 0.5, 0.5, 0.62, 0
 [["m", ["Honolulu, 2025"], ["U30", "p/98", 1.2, 0.4, 0.4, 0.66, 0.42]], ["n", ["New York, October 2025", "As dense as Beijing."], ["U35", "s/133", 0, 0.5, 0.5, 0.6, 0.6]]],
 [["o", ["Arcadia, December 2025", "Five or six boxes."], ["U42", "s/106", 1, 0.5, 0.58, 0.64, 0.5]], ["p", ["LAX, December 2025", "I parked it as if I would be back."], ["U43", "laxrain", 0, 0.46, 0.46, 0.62, 0.5]]],
 [["q", ["Los Angeles, December 2025"], ["U43", "laxsec", 1.5, 0.24, 0.62, 0.62, 0.5]], ["r", ["Kansai, December 2025. My girlfriend."], ["J1", "p/109", 3.7, 0.42, 0.38, 0.62, 0.44]]],
-[["s", ["Japan, 2025", "Dinner for two."], ["J2", "gfhome", 0, 0.4, 0.35, 0.5, 0.7, 1]], ["t", ["Osaka to Saijo, March 2026", "Middle seat."], ["J8", "truck", 8, 0.5, 0.5, 0.56, 0.62]]],
+[["s", ["Japan, 2025", "Dinner for two."], ["J2", "n/J2_250.webp", 1, 0.5, 0.5, 0.62, 0.5]], ["t", ["Osaka to Saijo, March 2026", "Middle seat."], ["J8", "expwy", 6, 0.62, 0.62, 0.66, 0.42]]],
 [["u", ["Saijo, March 2026", "A small hammer."], ["J10", "s/116", 3, 0.5, 0.5, 0.66, 0.6]], ["v", ["Hiroshima University, 2026", "First visit."], ["J5", "hubldg", 7, 0.5, 0.5, 0.62, 0.5]]]];
-/* JP2-B a scene can get a new picture while a closing memory goes on showing the old one: window.J32MemScene[name the memory asks for] is the scene as it was (used for J2.webp, her old house) */
-function LK(q){if(!q.k&&window.J32MemScene&&J32MemScene[q[2][1]])q.k=J32MemScene[q[2][1]];if(!q.k){for(var i=0;i<E.length;i++)if(E[i].id===q[2][0]&&(E[i].p.go||E[i].p.mod||'').indexOf(q[2][1])>=0){q.k=E[i];break;}if(!q.k){console.error('memory without a scene',q[0]);q.k=E[0];}}return q.k;}
-function MF(q){var e=LK(q);if(e.p.mod==='truck')return window.J32MovingTruck.files;return window.J32Travel.files(e.p,h_.cv.width,h_.cv.height,e.n);}
+function LK(q){if(!q.k){for(var i=0;i<E.length;i++)if(E[i].id===q[2][0]&&E[i].p.go&&E[i].p.go.indexOf(q[2][1])>=0){q.k=E[i];break;}if(!q.k){console.error('memory without a scene',q[0]);q.k=E[0];}}return q.k;}
+function MF(q){var e=LK(q);return window.J32Travel.files(e.p,h_.cv.width,h_.cv.height,e.n);}
 var h_=null;
 /* second cut */
 (function(N){for(var id in N){var I=[];L.forEach(function(q,i){if(q[0]===id)I.push(i);});var old=I.map(function(i){return L[i];}),a=0,b=0;old.forEach(function(q){a+=q[1];});
  var nw=N[id].map(function(q,i){b+=q[0];if(!/^keep/.test(q[1]))return [id,q[0],q[1]];var k=+q[1].slice(4),o=old[k][2];if(o.c&&N[id][i-1]&&N[id][i-1][1]!=='keep'+(k-1)){var z={};for(var y in o)if(y!=='c')z[y]=o[y];o=z;}return [id,q[0],o];});if(Math.abs(a-b)>1e-6&&!(window.J32Free||{})[id]){console.error('length',id,a,b);continue;}L.splice.apply(L,[I[0],I.length].concat(nw));}})(window.J32New||{});
 var T=0,E=L.map(function(q,i){var o={i:i,id:q[0],s:T,n:q[1],p:q[2]};T+=q[1];return o;});
-/* JP2-C sharper pictures. window.J32SHARP is the list of the pictures that exist in double size, for example ['n/kyoto.webp']; the big file is assets/journey-32/sharp/n__kyoto.webp.
-   Every place in a picture (people, masks, lamps, wind, camera) goes on counting in the size of the small one: the big one says it is half as large as it is, and a piece that is cut out of it is
-   cut at the double place. If the big file is missing, the small one is taken. Pictures that are not in the list go the old way, and with an empty list nothing here runs. */
-var SH_=0;function SHARPCUT(){if(SH_)return;SH_=1;var P=CanvasRenderingContext2D.prototype,D=P.drawImage;P.drawImage=function(im,a,b,w,h,x,y,W,H){var k=im&&im._big;if(k){if(arguments.length===9)return D.call(this,im,a*k,b*k,w*k,h*k,x,y,W,H);if(arguments.length===3)return D.call(this,im,a,b,im.naturalWidth,im.naturalHeight);}return D.apply(this,arguments);};}
-function BIG(o,src,n){SHARPCUT();var N=HTMLImageElement.prototype,real=function(k){return Object.getOwnPropertyDescriptor(N,k).get.call(o);};o._big=2;['naturalWidth','naturalHeight'].forEach(function(k){Object.defineProperty(o,k,{get:function(){return real(k)/(o._big||1);}});});
- var small=function(){o._big=0;o.onload=null;o.onerror=function(){o.bad=true;};o.src=src;};o.onerror=small;o.onload=function(){if(real('naturalWidth')<2)small();};o.src=A+'sharp/'+n.replace(/\//g,'__');}
-var IM={};function img(src){var o=IM[src];if(!o){o=IM[src]=new Image();var n=src.indexOf(A)===0?src.slice(A.length):'';if(n&&(window.J32SHARP||[]).indexOf(n)>=0)BIG(o,src,n);else{o.onerror=function(){o.bad=true;};o.src=src;}}return o;}
+var IM={},ACCESS=0;function img(src){var o=IM[src];if(!o){o=IM[src]=new Image();o.onerror=function(){o.bad=true;};o.src=src;var alt=(window.J32Hi||{})[src];if(alt)o._hi=img(alt);}o._used=++ACCESS;if(o._hi)o._hi._used=ACCESS;return o;}
 if(window.J32Travel)window.J32Travel.img=img;
-function ready(o){return o.bad||o.complete&&o.naturalWidth>0;}
+function ready(o){return !!(o&&o.complete&&o.naturalWidth>0&&(!o._hi||o._hi.complete&&o._hi.naturalWidth>0));}
 function has(o){return !o.bad&&o.complete&&o.naturalWidth>0;}
 function srcOf(p){return p.plate||p.art&&A+p.art+'.webp';}
 function find(t){var a=0,b=E.length-1;while(a<b){var m=(a+b+1)>>1;if(E[m].s<=t)a=m;else b=m-1;}return E[a];}
 function st(a,b,x){x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x);}
 function mix(a,b,u){return a+(b-a)*u;}
 /* The approved walk, three people. Stride per height is each person's own. */
-var W={adult:.659206,gray:.710501,blue:.779472},WI={};['blue_cream','blue_rose','blue_green'].forEach(function(k){W[k]=W.blue;});['gray_navy','gray_olive','gray_brown'].forEach(function(k){W[k]=W.gray;});for(var k in W)WI[k]=img(A+'walk/'+(k==='adult'?'hao_navy':k)+'96.webp');
+var W={adult:.659206,gray:.710501,blue:.779472},WI={};['blue_cream','blue_rose','blue_green'].forEach(function(k){W[k]=W.blue;});['gray_navy','gray_olive','gray_brown'].forEach(function(k){W[k]=W.gray;});
 var WALK={ratio:W,force:null,
  pick:function(b,n){return [b,b==='blue'?'blue_cream':'gray_navy',b==='blue'?'blue_rose':'gray_olive',b==='blue'?'blue_green':'gray_brown'][b==='blue'?1+n%3:n%4];},
  who:function(im){var s=im&&im.src||'';if(/fig-boy/.test(s))return null;
   if(this.force)return this.force;
   if(/woman|mother|xinyu|beach|summer/.test(s))return 'blue';if(/visitor|father/.test(s))return 'gray';return 'adult';},
- draw:function(c,who,cycle,x,y,h,dir,grade){var im=WI[who];if(!has(im))return false;
+ draw:function(c,who,cycle,x,y,h,dir,grade){var im=WI[who];if(!im||!has(im))return false;
   var u=((cycle%1)+1)%1,f=Math.floor(u*96)%96,k=h/391;
   c.save();c.translate(x,y);c.scale((dir<0?-1:1)*k,k);c.imageSmoothingQuality='high';
   if(grade&&grade!=='none')c.filter=grade.replace(/hue-rotate\([^)]*\)/g,'').trim()||'none';
@@ -154,7 +147,6 @@ window.J32Make=function(h){h_=h;
  }
  function draw(e,t){ // t is local seconds, may run a little past the look for a join
   var p=e.p,c=h.ctx,w=h.cv.width,hh=h.cv.height;
-  var md=MOD_(p);if(md){if(!md.files.every(function(f){return ready(img(f));}))return false;p._t=t;p._n=e.n;c.save();c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.filter='none';c.globalCompositeOperation='source-over';md.draw(c,w,hh,(p.road||0)+t,img);c.restore();return true;}
   if(p.v!=null&&!p.go){var ok=h.v40(p.v+t*(p.r||1));if(ok===false)return false;if(p.fx){c.save();c.setTransform(1,0,0,1,0,0);fx(c,w,hh,p,t);c.restore();}return true;}
   if(p.go||p.land||p.fly||p.toff||p.truck){var z2={img:img,has:has,st:st,mix:mix},fl=window.J32Travel.files(p,w,hh,e.n);if(!fl.every(function(f){return ready(img(f));}))return false;
    c.save();c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.filter='none';c.globalCompositeOperation='source-over';
@@ -178,18 +170,20 @@ window.J32Make=function(h){h_=h;
  /* The ending, first drawn with plain shapes. T is seconds since 28:00. */
  function ROAD(c,w,hh,T){window.J32Road(c,w,hh,T,{img:img,has:has,st:st,mix:mix});}
  function MEM(c,w,hh,n,t,len){window.J32Mem(c,w,hh,n,t,len,{img:img,has:has,st:st,mix:mix,M:M,LK:LK,dir:A+'mem/',card:card});}
- function MOD_(p){return p.mod==='truck'?window.J32MovingTruck:p.road!=null&&!p.go?window.J32SunsetDrive:null;}
- function warm(t){for(var wk in WP)img(A+'n/'+WP[wk]);var e=find(Math.min(T-1e-6,t));for(var i=e.i;i<E.length&&E[i].s<t+22;i++){var s=srcOf(E[i].p);if(s)img(s);if(E[i].p.life)window.J32Travel.lifeFiles(E[i].p.life).forEach(img);if(E[i].p.go||E[i].p.land||E[i].p.fly||E[i].p.toff||E[i].p.truck)window.J32Travel.files(E[i].p,h.cv.width,h.cv.height,E[i].n).forEach(img);if(E[i].p.v!=null&&!E[i].p.go)h.manage(E[i].p.v);if(MOD_(E[i].p))MOD_(E[i].p).files.forEach(img);if(E[i].p.car){img(A+CT[E[i].p.car].f);img(A+'driver.png');img(A+'road_strip.webp');}if(E[i].p.mem>=0)M[E[i].p.mem].forEach(function(q){MF(q).forEach(img);});}}
+ function warm(t){for(var wk in WP)img(A+'n/'+WP[wk]);var e=find(Math.min(T-1e-6,t));for(var i=Math.max(0,e.i-1);i<E.length&&E[i].s<t+22;i++){var s=srcOf(E[i].p);if(s)img(s);if(E[i].p.life)window.J32Travel.lifeFiles(E[i].p.life).forEach(img);if(E[i].p.go||E[i].p.land||E[i].p.fly||E[i].p.toff||E[i].p.truck)window.J32Travel.files(E[i].p,h.cv.width,h.cv.height,E[i].n).forEach(img);if(E[i].p.v!=null&&!E[i].p.go)h.manage(E[i].p.v);if(E[i].p.road!=null)J32RoadFiles.forEach(img);if(E[i].p.car){img(A+CT[E[i].p.car].f);img(A+'driver.png');img(A+'road_strip.webp');}if(E[i].p.mem>=0)M[E[i].p.mem].forEach(function(q){MF(q).forEach(img);});}}
+ function prune(){var size=0,arr=Object.keys(IM).map(function(k){var im=IM[k];size+=4*(im.naturalWidth||0)*(im.naturalHeight||0);return [k,im];}).sort(function(a,b){return a[1]._used-b[1]._used;});
+ for(var i=0;i<arr.length&&size>1400e6;i++){var v=arr[i],o=v[1];if(ACCESS-o._used<220||!o.complete)continue;size-=4*o.naturalWidth*o.naturalHeight;delete IM[v[0]];}
+ }
  function memReady(e){return !(e.p.mem>=0)||M[e.p.mem].every(function(q){return MF(q).every(function(f){return ready(img(f));});});}
  /* A near object (trunk, wall, column) crosses from right to left and carries the next place in behind it. */
  var WP={tree:'w_tree.webp',brick:'w_brick.webp',stone:'w_stone.webp',palm:'w_palm.webp',wood:'w_wood.webp',red:'w_red.webp'},JW=.92;
  function wipeOf(e,q){if(e.p.c||e.p.road!=null||e.p.mem!=null||q.p.mem!=null)return null;var j=e.p.j;if(j==='d')return null;return A+'n/'+(WP[j]||(/^B/.test(e.id)?(e.i%2?WP.tree:WP.stone):/^U/.test(e.id)?(e.i%3===0?WP.brick:e.i%3===1?WP.palm:WP.stone):(e.i%2?WP.wood:WP.stone)));}
- var FI=null;function render(t){FI=null;var ok=render0(t);if(ok!==false&&FI&&window.J32Finish)window.J32Finish(h.cv,h.ctx,FI[0],FI[1],FI[2],FI[3]);return ok;}
+ var FI=null;function render(t){FI=null;var ok=render0(t);if(ok!==false&&FI&&window.J32Finish)window.J32Finish(h.cv,h.ctx,FI[0],FI[1],FI[2],FI[3]);if(ok!==false)prune();return ok;}
  function render0(t){
-  t=Math.max(0,Math.min(T,t));for(var k in WI)if(!ready(WI[k]))return false;
+  t=Math.max(0,Math.min(T,t));
   var e=find(Math.min(T-1e-6,t)),l=t-e.s,J=e.p.J||.5;
   if(t>=T){e=E.filter(function(q){return q.p.road===34;})[0];l=6;} // rest on the torii, never on black
-  if(!memReady(e)||e.p.car&&!(ready(img(A+CT[e.p.car].f))&&ready(img(A+'driver.png'))&&ready(img(A+'road_strip.webp'))))return false;
+  if(!memReady(e)||e.p.road!=null&&J32RoadFiles.filter(function(f){return !ready(img(f));}).length||e.p.car&&!(ready(img(A+CT[e.p.car].f))&&ready(img(A+'driver.png'))&&ready(img(A+'road_strip.webp'))))return false;
   var wq=e.i&&l<JW&&t<T?wipeOf(e,E[e.i-1]):null;if(wq){var wi=img(wq);if(!ready(wi))return false;if(has(wi)){
     var q=E[e.i-1];if(draw(q,q.n+l)===false)return false;var w=h.cv.width,hh=h.cv.height;
     B=buf(B);var g=B.getContext('2d');g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='copy';g.drawImage(h.cv,0,0);
@@ -205,7 +199,7 @@ window.J32Make=function(h){h_=h;
   }
   FI=[e,e,-1,0];return draw(e,l)!==false;
  }
- return {END:T,render:render,manage:warm,looks:E,find:find,walk:WALK};
+ return {END:T,render:render,manage:warm,looks:E,find:find,walk:WALK,missing:function(){return Object.keys(IM).filter(function(f){return IM[f].bad;});}};
 };
 window.J32Walk=WALK;window.J32Looks=E;window.J32Total=T;
 })();
@@ -258,23 +252,23 @@ window.J32Road=function(c,w,hh,T,q){
  if(cx<W+40){var cy=398,dim=1-.42*rim;
   c.save();c.translate(cx,0);
   c.fillStyle='rgba(0,0,0,'+(.55)+')';c.save();c.filter='blur('+(4*k).toFixed(1)+'px)';c.beginPath();c.ellipse(228,637,214,6.5,0,0,7);c.fill();c.restore();
-  var hb=im('cars/hb_d.webp'),hn=im('cars/hb_n.webp'),TV=window.J32Travel,nt=st(42,54,T),sc=328/619.5,bx=64-173.4*sc,by=638-310.4*sc,wa=wheel/(57*sc);
-  c.save();c.translate(bx,by+Math.sin(T*8.3)*.25);c.scale(sc,sc);TV.seat(c,q,'drv_sea',T,[441-11,35],195,(.92-.42*nt)*dim);
+  var hb=im('cars/hb9_d.webp'),hn=im('cars/hb9_n.webp'),TV=window.J32Travel,nt=st(42,54,T),sc=328/697,bx=64-200*sc,by=638-390*sc,wa=wheel/(89*sc);
+  c.save();c.translate(bx,by+Math.sin(T*8.3)*.25);c.scale(sc,sc);
   c.filter=dim<1?'brightness('+dim.toFixed(3)+')':'none';c.drawImage(hb,0,0);if(nt>0){c.globalAlpha=nt;c.drawImage(hn,0,0);c.globalAlpha=1;}c.restore();
-  c.save();c.translate(bx,by);c.scale(sc,sc);c.filter=dim<1?'brightness('+dim.toFixed(3)+')':'none';[[173.4,253.8],[792.6,252.8]].forEach(function(u,i_){TV.wheel(c,nt>.5?hn:hb,[u[0],u[1]],59,wa,NEAR/(57*sc)/24);});c.filter='none';c.restore();
+  c.save();c.translate(bx,by);c.scale(sc,sc);c.filter=dim<1?'brightness('+dim.toFixed(3)+')':'none';[[200,301],[897,301]].forEach(function(u,i_){TV.wheel(c,nt>.5?hn:hb,[u[0],u[1]],64,wa,NEAR/(89*sc)/24);});c.filter='none';c.restore();
   c.restore();
-  if(lamp>0){c.save();c.globalCompositeOperation='lighter';var r=c.createRadialGradient(cx+14,549,2,cx+14,549,58);r.addColorStop(0,'rgba(255,40,24,'+(.42*lamp)+')');r.addColorStop(1,'rgba(255,20,10,0)');c.fillStyle=r;c.fillRect(cx-50,485,130,130);
+  if(false&&lamp>0){c.save();c.globalCompositeOperation='lighter';var r=c.createRadialGradient(cx+14,549,2,cx+14,549,58);r.addColorStop(0,'rgba(255,40,24,'+(.42*lamp)+')');r.addColorStop(1,'rgba(255,20,10,0)');c.fillStyle=r;c.fillRect(cx-50,485,130,130);
    var r2=c.createRadialGradient(cx+482,575,2,cx+482,575,54);r2.addColorStop(0,'rgba(255,238,205,'+(.6*lamp)+')');r2.addColorStop(1,'rgba(255,225,180,0)');c.fillStyle=r2;c.fillRect(cx+424,517,120,120);c.restore();}
  }
  c.restore();
 };
-window.J32RoadFiles=['end_far.webp','end_torii.png','end_hill.webp','end_hills.png','end_rail.png','end_ground.webp','cars/hb_d.webp','cars/hb_n.webp','act/drv_sea.webp','spr/boatf.png','spr/ferry3.png','spr/boatr.png','spr/pelican.webp'].map(function(n){return A+n;});
+window.J32RoadFiles=['end_far.webp','end_torii.png','end_hill.webp','end_hills.png','end_rail.png','end_ground.webp','cars/hb9_d.webp','cars/hb9_n.webp','spr/boatf.png','spr/ferry3.png','spr/boatr.png','spr/pelican.webp'].map(function(n){return A+n;});
 /* ---- closing memories on the white line ---- */
 var edge={};
 var MC=[null,null,null];
 function live(k,m,t,iw,ih,q){var e=q.LK(m),r=m[2],f=r[6],W=Math.round(iw/f),H=Math.round(W*.44),v=MC[k]||(MC[k]=document.createElement('canvas')),b=MC[2]||(MC[2]=document.createElement('canvas'));if(b.width!==W||b.height!==H){b.width=W;b.height=H;}if(v.width!==iw||v.height!==ih){v.width=iw;v.height=ih;}
- var tt=r[7]?r[2]+t:Math.min(e.n-.05,r[2]+t),g=b.getContext('2d'),p=e.p,sv={};g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.filter='none';if(!p._mem){var c={};for(var z in p)c[z]=p[z];['_k','_P','_pt','_ps','_x0'].forEach(function(z){delete c[z];});if(p._x0!=null)c.x=p._x0;if(c.cam)c.cam=c.cam.slice();p._mem=c;}
- if(p.mod==='truck')window.J32MovingTruck.draw(g,W,H,tt,q.img);else window.J32Travel.draw0(g,W,H,p._mem,tt,e.n,q);
+ var tt=Math.min(e.n-.05,r[2]+t),g=b.getContext('2d'),p=e.p,sv={};g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.filter='none';if(!p._mem){var c={};for(var z in p)c[z]=p[z];['_k','_P','_pt','_ps','_x0'].forEach(function(z){delete c[z];});if(p._x0!=null)c.x=p._x0;if(c.cam)c.cam=c.cam.slice();p._mem=c;}
+ window.J32Travel.draw0(g,W,H,p._mem,tt,e.n,q);
  g=v.getContext('2d');g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.clearRect(0,0,iw,ih);var u=Math.min(1,t/7.5),cx=(r[3]+(r[4]-r[3])*u)*W,x=Math.max(0,Math.min(W-iw,cx-iw/2)),y=Math.max(0,Math.min(H-ih,r[5]*H-ih/2));g.drawImage(b,x,y,iw,ih,0,0,iw,ih);
  g.globalCompositeOperation='destination-in';var l=g.createLinearGradient(0,0,iw,0);l.addColorStop(0,'rgba(0,0,0,0)');l.addColorStop(.12,'#000');l.addColorStop(.88,'#000');l.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=l;g.fillRect(0,0,iw,ih);
  var n=g.createLinearGradient(0,0,0,ih);n.addColorStop(0,'rgba(0,0,0,0)');n.addColorStop(.22,'#000');n.addColorStop(1,'#000');g.fillStyle=n;g.fillRect(0,0,iw,ih);g.globalCompositeOperation='source-over';return v;}
