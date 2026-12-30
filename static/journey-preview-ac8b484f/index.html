@@ -17740,5 +17740,13 @@ Rice field frogs recorded by <a href="https://freesound.org/people/Robin_Dupuy/s
 &ldquo;Subway Door Open.wav&rdquo; and &ldquo;Subway Door Close.wav&rdquo; by tweeterdj (Freesound), <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, edited &middot;
 Original music and further sounds by Dot, played with the TimGM6mb SoundFont by Tim Brechbill and David Bolton.
 </footer>
+<script>
+(function(){var bar=document.querySelector('#journey-film .jf-controls');if(!bar)return;
+var el=document.createElement('span');el.className='jf-time';
+el.style.cssText='color:#e8e6ee;font:12px/1 system-ui,sans-serif;min-width:86px;text-align:center;flex:0 0 auto';
+bar.appendChild(el);
+function fmt(t){t=Math.max(0,Math.floor(t));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0');}
+setInterval(function(){if(window.JourneyFilm)el.textContent=fmt(JourneyFilm.time)+' / '+fmt(JourneyFilm.duration);},250);})();
+</script>
 </body>
 </html>
