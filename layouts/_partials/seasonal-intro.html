@@ -20,12 +20,8 @@
     else if (md >= 901 && md <= 1130) scene = 'autumn';
     else scene = 'winter';
     document.documentElement.dataset.seasonScene = scene;
-    var replay = /[?&]season=replay/.test(location.search);
-    if (!replay && (location.hash || localStorage.getItem('season-seen-' + scene + '-' + y))) {
-      document.documentElement.classList.add('season-seen');
-    } else {
-      localStorage.setItem('season-seen-' + scene + '-' + y, '1');
-    }
+    /* Welcome always present (Hao 2026-12-30): scroll down past it,
+       scroll back up and it is there again. No once-only hiding. */
   } catch (e) { /* no storage / no Intl: show the section, JS engine falls back */ }
 })();
 </script>
