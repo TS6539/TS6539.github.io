@@ -57,6 +57,7 @@
   // Christmas/winter use the pine artwork as CSS background; this
   // canvas then only adds twinkling lamps and their light spill.
   var pineScene = scene === 'christmas' || scene === 'winter';
+  var persimmonScene = scene === 'newyear' || scene === 'lunar';
   var nameEl2 = section.querySelector('.season-name');
   // Lamp positions in artwork coordinates (fractions of 1672x941).
   var LAMPS = [
@@ -234,6 +235,21 @@
       if (!reduced) raf = requestAnimationFrame(frame);
       return;
     }
+    if (persimmonScene) {
+      ctx.clearRect(0, 0, W, H);
+      for (var j = 0; j < particles.length; j++) {
+        var q = particles[j];
+        if (!reduced) {
+          q.y += q.vy; q.x += Math.sin(t * q.sw + q.ph) * 0.55;
+          if (q.y > H + 8) { q.y = -8; q.x = Math.random() * W; }
+          if (q.x < -8) q.x = W + 8; if (q.x > W + 8) q.x = -8;
+        }
+        ctx.fillStyle = 'rgba(255,255,255,0.8)';
+        ctx.beginPath(); ctx.arc(q.x, q.y, q.r * 0.8, 0, Math.PI * 2); ctx.fill();
+      }
+      if (!reduced) raf = requestAnimationFrame(frame);
+      return;
+    }
     var grad = ctx.createLinearGradient(0, 0, 0, H);
     grad.addColorStop(0, pal.sky[0]); grad.addColorStop(0.55, pal.sky[1]); grad.addColorStop(1, pal.sky[2]);
     ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
@@ -293,7 +309,7 @@
     W = section.clientWidth; H = section.clientHeight;
     canvas.width = W * DPR; canvas.height = H * DPR;
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-    if (!pineScene) { drawCanopy(); makeParticles(); }
+    if (persimmonScene) { makeParticles(); } else if (!pineScene) { drawCanopy(); makeParticles(); }
     if (reduced) { running = true; t0 = performance.now(); frame(t0); running = false; }
   }
 
@@ -325,7 +341,7 @@
       ticking = false;
       var rect = section.getBoundingClientRect();
       var p = Math.min(1, Math.max(0, -rect.top / Math.max(1, rect.height)));
-      if (!reduced && !pineScene) canvas.style.transform = 'translateY(' + (p * rect.height * 0.22).toFixed(1) + 'px)';
+      if (!reduced && !pineScene && !persimmonScene) canvas.style.transform = 'translateY(' + (p * rect.height * 0.22).toFixed(1) + 'px)';
       if (fade) fade.style.opacity = Math.min(1, Math.max(0, (p - 0.6) / 0.4)).toFixed(3);
     });
   }

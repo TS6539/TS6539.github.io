@@ -1335,7 +1335,7 @@ body.journey-lit .v4-home .v4-film-frame {
 .dark .v4-home .v4-je-stage { background: linear-gradient(#171a1f 0%, #1b1f26 100%); }
 .v4-home .v4-je-layer { position: absolute; left: -4%; width: 108%; bottom: -20svh; pointer-events: none; will-change: transform, opacity; }
 .v4-home .v4-je-layer img { width: 100%; display: block; }
-.v4-home .v4-je-skyback { bottom: -30svh; }
+.v4-home .v4-je-skyback { bottom: -14svh; }
 .v4-home .v4-je-skyhiro { bottom: -34svh; }
 .v4-home .v4-je-person { width: 11%; left: 46.5%; bottom: 9svh; }
 .v4-home .v4-je-title {
@@ -1343,14 +1343,14 @@ body.journey-lit .v4-home .v4-film-frame {
   align-items: center; justify-content: center; padding-bottom: 42svh;
   text-align: center; pointer-events: none; will-change: transform, opacity;
 }
-.v4-home .v4-je-eyebrow { font-size: 12px; letter-spacing: .55em; text-indent: .55em; color: #5d7d9c; margin: 0 0 18px; }
+.v4-home .v4-je-eyebrow { font-size: 12px; letter-spacing: .55em; text-indent: .55em; color: #a9c2d8; margin: 0 0 18px; }
 .v4-home .v4-je-title h2 {
   font-size: clamp(56px, 9vw, 104px); font-weight: 400; line-height: 1;
-  letter-spacing: .35em; text-indent: .35em; color: #22384f; margin: 0;
+  letter-spacing: .35em; text-indent: .35em; color: #e6eef6; text-shadow: 0 2px 24px rgba(10,18,30,.55); margin: 0;
 }
 .dark .v4-home .v4-je-title h2 { color: #d7e1ec; }
-.v4-home .v4-je-route { margin: 20px 0 0; font-size: 12px; letter-spacing: .42em; text-indent: .42em; color: #3f5a7a; }
-.v4-home .v4-je-intro { margin: 16px 24px 0; max-width: 34rem; font-size: 15px; line-height: 1.7; color: #5a636b; }
+.v4-home .v4-je-route { margin: 20px 0 0; font-size: 12px; letter-spacing: .42em; text-indent: .42em; color: #b9cddd; }
+.v4-home .v4-je-intro { margin: 16px 24px 0; max-width: 34rem; font-size: 15px; line-height: 1.7; color: #c3d2e0; text-shadow: 0 1px 12px rgba(10,18,30,.7); }
 .dark .v4-home .v4-je-intro { color: #9fb0c2; }
 .v4-home .v4-je-dark { position: absolute; inset: 0; background: #0a1018; opacity: 0; pointer-events: none; }
 .v4-home .v4-je-film {
@@ -1402,6 +1402,15 @@ html[data-season-scene="winter"] .season-intro {
 }
 html[data-season-scene="christmas"] .season-text,
 html[data-season-scene="winter"] .season-text { margin-right: 24vw; }
+/* New Year / Lunar persimmon red-wall artwork (ChatGPT, Hao 2026-12-26).
+   Branch on the right, calm red wall left for the name; falling snow
+   is drawn on .season-canvas by the JS. */
+html[data-season-scene="newyear"] .season-intro,
+html[data-season-scene="lunar"] .season-intro {
+  background: #2c3448 url("/images/season-newyear-persimmon.webp") center / cover no-repeat;
+}
+html[data-season-scene="newyear"] .season-text,
+html[data-season-scene="lunar"] .season-text { margin-left: 22vw; text-shadow: 0 2px 18px rgba(20,26,40,.65); }
 .season-fade {
   position: absolute; inset: 0; z-index: 1; opacity: 0; pointer-events: none;
   background: linear-gradient(transparent 30%, var(--v3-bg, #faf9f6));
@@ -1455,6 +1464,10 @@ html[data-season-scene="winter"] .season-text { margin-right: 24vw; }
   html[data-season-scene="winter"] .season-intro { background-position: 72% center; }
   html[data-season-scene="christmas"] .season-text,
   html[data-season-scene="winter"] .season-text { margin-right: 0; }
+  html[data-season-scene="newyear"] .season-intro,
+  html[data-season-scene="lunar"] .season-intro { background-position: 68% center; }
+  html[data-season-scene="newyear"] .season-text,
+  html[data-season-scene="lunar"] .season-text { margin-right: 0; }
   .season-name { font-size: clamp(2.55rem, 11.5vw, 3.2rem); }
   .season-greeting { font-size: clamp(1.8rem, 8vw, 2.3rem); }
   .season-welcome { font-size: .72rem; letter-spacing: .34em; text-indent: .34em; }
