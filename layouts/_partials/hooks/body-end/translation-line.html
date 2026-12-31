@@ -5,6 +5,6 @@ var seen={};
 document.querySelectorAll('h1,h2,h3,a').forEach(function(e){
 var t=e.textContent.trim().replace(/\s+/g,' ');var v=m[t]&&m[t][k];
 if(v&&!seen[t]&&t.length>20){seen[t]=1;var d=document.createElement('div');
-d.textContent=v;d.style.cssText='font-size:.86em;opacity:.65;margin-top:2px;line-height:1.5;font-weight:400';
-e.parentNode.insertBefore(d,e.nextSibling);}});});})();
+d.textContent=v;d.style.cssText='font-size:.86em;opacity:.65;margin-top:4px;line-height:1.5;font-weight:400';
+var p=e.closest('li,p,div');(p||e.parentNode).appendChild(d);}});});})();
 </script>
