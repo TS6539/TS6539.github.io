@@ -25,7 +25,7 @@ var OP_={'138_8':.34,'139_5':.14,'139_10':.45};function NV_(e,v0,W,hh){var tall=
 function front(c,w,hh,s,t,len,q,v0){(s.fg||[]).forEach(function(e,j){var sg=e.v||(e.k==='leaf'?2.1:e.k==='man'?2.1:3.6),k=hh/704,x,im,W_,H_;
   if(e.k==='man'){var D=e.dir||-1,cyc=1.02,ht=hh*(e.h||1.16),v=v0*sg-D*cyc*(fx.RAT[e.n]||.62)*ht;
    x=w*.42+(e.t-t)*v;im=fx.F(q,e.n);if(!q.has(im))return;
-   var cw=im.naturalWidth/12,ch=im.naturalHeight/8,fr=Math.floor(((cyc*t+rnd(j))%1)*96)%96,m=fx.WM(e.n),kk=ht/m.height,W_=cw/ch*470*kk,foot=m.foot?m.foot[fr]:m.ground;
+   var gait=J32Gait.sample(e.n,t,cyc*(fx.RAT[e.n]||.62)*1.73,1.73,rnd(j),null),cw=im.naturalWidth/12,ch=im.naturalHeight/8,fr=gait.fr,m=gait.m,kk=ht/m.height,W_=cw/ch*470*kk,foot=gait.foot;
    if(x<-W_||x>w+W_)return;c.save();c.translate(x,hh*(e.y||1.22));c.scale(D<0?-1:1,1);c.imageSmoothingQuality='high';c.filter='blur('+(1.25*k).toFixed(2)+'px) brightness('+(e.b||.80)+') saturate(.85)';c.drawImage(im,(fr%12)*cw,Math.floor(fr/12)*ch,cw,ch,-W_/2,-foot*kk,W_,470*kk);c.restore();return;}
   if(e.k==='strip'){window.J32Travel.strip(c,w,hh,e,t,v0,q);return;}
   if(e.k==='cut'){im=q.img(A+'cut/'+e.n+'.webp');if(!q.has(im))return;H_=hh*e.h;W_=H_*im.naturalWidth/im.naturalHeight*(e.wx||1);var v3=NV_(e,v0,W_/hh,hh);x=w*.42+(e.t-t)*v3;if(x<-W_||x>w+W_)return;var bl_=(e.bl==null?1.6:e.bl)*k,sm_=v3/24*.45,pd=Math.ceil(bl_*3+sm_+2),K_=e.n+'|'+Math.round(W_)+'|'+Math.round(sm_)+(e.f||''),u_=SP[K_];if(!u_){var a_=document.createElement('canvas');a_.width=Math.ceil(W_)+2*pd;a_.height=Math.ceil(H_)+2*pd;var g_=a_.getContext('2d');g_.filter='blur('+bl_.toFixed(2)+'px)'+(e.f?' '+e.f:'');g_.imageSmoothingQuality='high';g_.drawImage(im,pd,pd,W_,H_);u_=document.createElement('canvas');u_.width=a_.width;u_.height=a_.height;g_=u_.getContext('2d');g_.globalCompositeOperation='lighter';var N_=Math.max(1,Math.min(16,Math.round(sm_/1.5)));g_.globalAlpha=1/N_;for(var i_=0;i_<N_;i_++)g_.drawImage(a_,N_>1?sm_*(i_/(N_-1)-.5):0,0);SP[K_]=u_;}c.drawImage(u_,x-W_/2-pd,hh*(e.y||1.06)-H_-pd);return;}
@@ -41,6 +41,12 @@ X.files=function(s){var f=files0.apply(X,arguments);if(s.fall)f.push(A+'q2/leave
 X.draw0=draw0;
 X.draw=function(c,w,hh,s,t,len,q){if(s.nofol){draw0(c,w,hh,s,t,len,q);return;}
  var o=q.img(A+s.go);
+ var ref8=window.J32Camera8&&J32Camera8.frame(s,w,hh,t,len);
+ if(ref8){
+  var Z=ref8.Z,w2=ref8.w2,h2=ref8.h2,g=CV('fol',w2,h2);fx.plan(s,w2,h2,len,o);
+  var W=fx.W_(s,h2,o),N=ref8.N,sx=ref8.sx,sy=ref8.sy,car=ref8.car,ox=ref8.ox,oy=ref8.oy;
+  window.J32VT=ref8.vt;window.J32HP=ref8.hp;
+ }else{
  if(!s._fz){fx.plan(s,w,hh,len,o);var z0=1.03,m=0;(s._P||[]).forEach(function(a){if(J32Me(a))m=Math.max(m,a._pm*(a.n==='child'||a.act&&a.act[0][1]==='kitekid'?1.28:1.73));});if(m)z0=Math.max(1.03,Math.min(s.fmax||1.6,(s.ft||.43)/m));s._fz=s.fz||z0;}
  var Z=s._fz,w2=Math.ceil(w*Z),h2=Math.ceil(hh*Z),g=CV('fol',w2,h2);fx.plan(s,w2,h2,len,o);
  var W=fx.W_(s,h2,o),N=0,sx=0,sy=0,car=0;var KW=s.win||29;for(var i=-KW;i<=KW;i++){var h=HX(s,w2,h2,Math.max(0,Math.min(len,t+i/24+.0009)),len,W),w_=1+Math.cos(i*Math.PI/(KW+1));if(h){N+=w_;sx+=h.x*w_;sy+=h.y*h2*w_;car+=h.car?w_:0;}}
@@ -49,7 +55,9 @@ X.draw=function(c,w,hh,s,t,len,q){if(s.nofol){draw0(c,w,hh,s,t,len,q);return;}
  var hd=s.hand==null?(N?1-.65*car/N:1):s.hand;ox+=w*.0032*hd*wob(t,s.go.length);oy+=hh*.0044*hd*wob(t*1.13,s.go.length+5);
  if(w2-w<.05*w&&!s.fgond)ox=(w2-w)*.45+w*.0032*hd*wob(t,s.go.length);var kM=w2-w,kn=Math.min((s.knee||.045)*w,kM*.25);if(kn>.5&&!s.fgond){if(ox>kM-kn)ox=kM-kn*Math.exp(-(ox-kM+kn)/kn);if(ox<kn)ox=kn*Math.exp((ox-kn)/kn);}
  ox=Math.max(0,Math.min(w2-w,ox));oy=Math.max(0,Math.min(h2-hh,oy));
- window.J32HP=N?(sx/N-ox)/w:null; var mx_=Math.ceil(w*.07),my_=Math.ceil(hh*.05);g.save();g.beginPath();g.rect(Math.floor(ox)-mx_,Math.floor(oy)-my_,w+2*mx_,hh+2*my_);g.clip();if(window.J32Air)J32Air.clip=[Math.floor(ox)-mx_,Math.floor(oy)-my_,Math.ceil(ox)+w+mx_,Math.ceil(oy)+hh+my_];draw0(g,w2,h2,s,t,len,q);if(window.J32Air)J32Air.clip=null;g.restore();
+ window.J32HP=N?(sx/N-ox)/w:null;
+ }
+ var mx_=Math.ceil(w*.07),my_=Math.ceil(hh*.05);g.save();g.beginPath();g.rect(Math.floor(ox)-mx_,Math.floor(oy)-my_,w+2*mx_,hh+2*my_);g.clip();if(window.J32Air)J32Air.clip=[Math.floor(ox)-mx_,Math.floor(oy)-my_,Math.ceil(ox)+w+mx_,Math.ceil(oy)+hh+my_];draw0(g,w2,h2,s,t,len,q);if(window.J32Air)J32Air.clip=null;g.restore();
  c.drawImage(g.canvas,ox,oy,w,hh,0,0,w,hh);
  var v0=s.road?s._v*s.fm*h2:s.cam?Math.abs(fx.VEL(s.cam,t)*W):s._v*s._pm*h2;if(s.fg)front(c,w,hh,s,t,len,q,Math.max(v0,hh*.05));
  if(s.fall)FALL(c,w,hh,s,t,Math.max(v0,hh*.04));

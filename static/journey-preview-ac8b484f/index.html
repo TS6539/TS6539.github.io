@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Journey Film</title><meta name="robots" content="noindex,nofollow">
+<meta name="robots" content="noindex,nofollow"><title>Journey Film</title>
 <style>
   html{color-scheme:dark}
   body{margin:0;min-height:100vh;min-height:100svh;display:grid;align-content:start;background:#201f23;font-family:system-ui,sans-serif}
@@ -89,12 +89,16 @@ html.jf-embed #journey-film .jf-stage{height:100%!important;transform:none!impor
 <script src="acts.js"></script>
 <script src="acts9.js"></script>
 <script src="walk-metrics.js"></script>
+<script src="gait-data.js"></script>
+<script src="gait.js"></script>
 <script src="plates-hi.js"></script>
 <script src="travel.js"></script>
 <script src="looks2.js"></script>
 <script src="car9.js"></script>
 <script src="cut9-scenes.js"></script>
 <script src="follow.js"></script>
+<script src="camera8.js"></script>
+<script src="washer-rig.js"></script>
 <script src="journey32.js"></script>
 <script>
 (function(){
@@ -104,37 +108,37 @@ const nativeDraw=CanvasRenderingContext2D.prototype.drawImage;
 // High-resolution image source is a separate texture; keep every source
 // pixel anchor in the 8th-cut logical coordinate system.
 CanvasRenderingContext2D.prototype.drawImage=function(im,...args){
-  let hi=im&&im._hi;if(hi&&hi.complete&&hi.naturalWidth){
+  let hi=im&&im._hi;if(hi&&hi._decoded&&hi.complete&&hi.naturalWidth){
     if(args.length===2)args.push(im.naturalWidth,im.naturalHeight);
     else if(args.length===8){args[0]*=hi.naturalWidth/im.naturalWidth;args[2]*=hi.naturalWidth/im.naturalWidth;args[1]*=hi.naturalHeight/im.naturalHeight;args[3]*=hi.naturalHeight/im.naturalHeight;}
     return nativeDraw.call(this,hi,...args);
-  }return nativeDraw.call(this,im,...args)
+  }if(hi){window.J32UnsafeTexture=true;return;}return nativeDraw.call(this,im,...args)
 };
-let time=0,playing=false,ready=false,pending=null,ended=false,speed=1,raf=0,last=0,warm=-1000,generation=0;
+let time=0,playing=false,ready=false,pending=null,ended=false,speed=1,raf=0,last=0,warm=-1000,generation=0,warmWall=0;
 const film=window.J32Make({cv:work,ctx:g,manage(){},v40(){throw Error('Inactive historical renderer');}}),duration=film.END;
 root.dataset.journeyClock='playback-seconds-32m';
 for(const t of [342,1316,1680]){const e=document.createElement('span');e.style.left=t/duration*100+'%';ticks.appendChild(e)}
-function size(){let r=stage.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,3),w=Math.max(200,Math.round(r.width*d)),h=Math.max(120,Math.round(r.height*d));if(work.width===w&&work.height===h)return;work.width=w;work.height=h;display.width=w;display.height=h;}
-function ui(){root.classList.toggle('jf-playing',playing);playBtn.setAttribute('aria-label',playing?'Pause':'Play');fill.style.width=100*time/duration+'%';bar.setAttribute('aria-valuenow',Math.round(100*time/duration));for(const b of root.querySelectorAll('.jf-chip'))b.setAttribute('aria-checked',+b.dataset.speed===speed?'true':'false');}
+function size(){let r=stage.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,3),w=Math.max(200,Math.round(r.width*d)),h=Math.max(120,Math.round(r.height*d));if(work.width===w&&work.height===h)return;work.width=w;work.height=h;/* retain the last complete visible frame while the resized work surface is prepared */}
+let lastUI='';function ui(){const k=playing+'|'+speed;if(k!==lastUI){lastUI=k;root.classList.toggle('jf-playing',playing);playBtn.setAttribute('aria-label',playing?'Pause':'Play');for(const b of root.querySelectorAll('.jf-chip'))b.setAttribute('aria-checked',+b.dataset.speed===speed?'true':'false');}fill.style.width=100*time/duration+'%';const pct=String(Math.round(100*time/duration));if(bar.getAttribute('aria-valuenow')!==pct)bar.setAttribute('aria-valuenow',pct);}
 function paint(t){
-  if(Math.abs(t-warm)>1.5||pending!==null){film.manage(t);warm=t;}
+  if(Math.abs(t-warm)>1.5||(pending!==null&&performance.now()-warmWall>250)){film.manage(t);warm=t;warmWall=performance.now();}
   if(!film.render(t))return false;
   // Only publish complete frames, never partially loaded scene or transition.
-  ctx.setTransform(1,0,0,1,0,0);ctx.globalCompositeOperation='copy';ctx.drawImage(work,0,0);ctx.globalCompositeOperation='source-over';
+  if(display.width!==work.width||display.height!==work.height){display.width=work.width;display.height=work.height;}ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.filter='none';ctx.globalCompositeOperation='copy';ctx.drawImage(work,0,0);ctx.globalCompositeOperation='source-over';
   time=t;ended=t>=duration;ready=true;pending=null;load.classList.add('jf-done');ctr.inert=false;ui();return true;
 }
 function pause(){playing=false;if(raf)cancelAnimationFrame(raf);raf=0;ui();}
 function seek(t){if(!Number.isFinite(t))return false;t=Math.max(0,Math.min(duration,t));pending=t;return paint(t);}
 function captureAt(t){if(!Number.isFinite(t)||t<0||t>duration+1e-6)return Promise.reject(RangeError('Time outside film'));pause();let gen=++generation;let started=performance.now();return new Promise((resolve,reject)=>{function attempt(){if(gen!==generation)return reject(Error('Superseded capture'));try{if(seek(t))return resolve(state());let missing=film.missing();if(missing.length)return reject(Error('Missing assets: '+missing.join(', ')));if(performance.now()-started>45000)return reject(Error('Capture timed out at '+t));setTimeout(attempt,40);}catch(e){reject(e)}}attempt()})}
-function state(){return {clock:'playback-seconds-32m',revision:'cut9-review',time,duration,ready,pending,playing,ended}}
-function frame(now){raf=0;if(!playing)return;let dt=Math.max(0,Math.min(.09,(now-last)/1000));last=now;let t=pending!==null?pending:Math.min(duration,time+speed*dt);paint(t);if(ended)pause();else raf=requestAnimationFrame(frame);}
+function state(){return {clock:'playback-seconds-32m',revision:'cut9.2-review',time,duration,ready,pending,playing,ended}}
+function frame(now){raf=0;if(!playing)return;let dt=Math.max(0,Math.min(.09,(now-last)/1000));last=now;let t=pending!==null?pending:Math.min(duration,time+speed*dt);if(!paint(t)){pending=t;}if(ended)pause();else raf=requestAnimationFrame(frame);}
 function play(){generation++;if(ended)seek(0);playing=true;last=performance.now();if(!raf)raf=requestAnimationFrame(frame);ui()}
 playBtn.onclick=()=>playing?pause():play();replayBtn.onclick=()=>{seek(0);play()};
 bar.addEventListener('pointerdown',e=>{bar.setPointerCapture(e.pointerId);captureAt(duration*(e.clientX-bar.getBoundingClientRect().left)/bar.getBoundingClientRect().width).catch(console.error)});
 bar.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight')captureAt(Math.max(0,Math.min(duration,time+(e.key==='ArrowRight'?5:-5)))).catch(console.error)});
 root.querySelectorAll('.jf-chip').forEach(b=>b.onclick=()=>{speed=+b.dataset.speed;ui()});
 window.addEventListener('resize',()=>{size();seek(time)});
-window.JourneyFilm={revision:'cut9-review',clock:'playback-seconds-32m',looks:film.looks,play,pause,seek,render:seek,captureAt,replay:()=>{seek(0);play()},get duration(){return duration},get time(){return time},get playing(){return playing},get ended(){return ended},get frame(){return state()},missing:film.missing};
+window.JourneyFilm={revision:'cut9.2-review',clock:'playback-seconds-32m',looks:film.looks,play,pause,seek,render:seek,captureAt,replay:()=>{seek(0);play()},get duration(){return duration},get time(){return time},get playing(){return playing},get ended(){return ended},get frame(){return state()},missing:film.missing};
 size();ui();captureAt(0).catch(e=>{console.error(e);lb.style.width='100%';load.setAttribute('title',e.message)});
 })();
-</script><div id="jf-time" style="position:fixed;left:12px;bottom:12px;z-index:99;color:#fff;background:rgba(0,0,0,.55);padding:4px 10px;border-radius:999px;font:13px system-ui">0:00 / 32:14</div><script>setInterval(()=>{try{const t=JourneyFilm.time,m=Math.floor(t/60),ss=String(Math.floor(t%60)).padStart(2,'0');document.getElementById('jf-time').textContent=m+':'+ss+' / 32:14'}catch(e){}},250)</script></body></html>
+</script><div id="jf-time" style="position:fixed;left:12px;bottom:12px;z-index:99;color:#fff;background:rgba(0,0,0,.55);padding:4px 10px;border-radius:999px;font:13px system-ui">0:00 / 32:14</div><script>setInterval(()=>{try{const t=JourneyFilm.time;document.getElementById('jf-time').textContent=Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')+' / 32:14'}catch(e){}},250)</script></body></html>

@@ -104,10 +104,25 @@ var h_=null;
 (function(N){for(var id in N){var I=[];L.forEach(function(q,i){if(q[0]===id)I.push(i);});var old=I.map(function(i){return L[i];}),a=0,b=0;old.forEach(function(q){a+=q[1];});
  var nw=N[id].map(function(q,i){b+=q[0];if(!/^keep/.test(q[1]))return [id,q[0],q[1]];var k=+q[1].slice(4),o=old[k][2];if(o.c&&N[id][i-1]&&N[id][i-1][1]!=='keep'+(k-1)){var z={};for(var y in o)if(y!=='c')z[y]=o[y];o=z;}return [id,q[0],o];});if(Math.abs(a-b)>1e-6&&!(window.J32Free||{})[id]){console.error('length',id,a,b);continue;}L.splice.apply(L,[I[0],I.length].concat(nw));}})(window.J32New||{});
 var T=0,E=L.map(function(q,i){var o={i:i,id:q[0],s:T,n:q[1],p:q[2]};T+=q[1];return o;});
-var IM={},ACCESS=0;function img(src){var o=IM[src];if(!o){o=IM[src]=new Image();o.onerror=function(){o.bad=true;};o.src=src;var alt=(window.J32Hi||{})[src];if(alt)o._hi=img(alt);}o._used=++ACCESS;if(o._hi)o._hi._used=ACCESS;return o;}
+if(window.J32Camera8)J32Camera8.bind(E);
+// Cut 9.1: stable decoded texture lifecycle. No readiness from .complete alone.
+var IM={},KEEP=new Set(),CHECK=null,DS=window.__diag={attempts:0,published:0,blocked:0,missingDraw:0,missPaths:{},evictions:0,decoded:0,decodeErrors:0,peakBytes:0,drawMs:[],gatedTimes:[]};
+function img(src){
+ var o=IM[src];
+ if(!o){
+  o=IM[src]=new Image();o._path=src;o._decoded=false;o._last=performance.now();
+  o.onerror=function(){o.bad=true;};o.src=src;
+  o._promise=o.decode().then(function(){o._decoded=true;DS.decoded++;},function(){o.bad=true;DS.decodeErrors++;});
+  var alt=(window.J32Hi||{})[src];if(alt)o._hi=img(alt);
+ }
+ o._last=performance.now();if(o._hi)o._hi._last=o._last;
+ if(CHECK){CHECK.add(src);if(o._hi)CHECK.add(o._hi._path);}
+ return o;
+}
 if(window.J32Travel)window.J32Travel.img=img;
-function ready(o){return !!(o&&o.complete&&o.naturalWidth>0&&(!o._hi||o._hi.complete&&o._hi.naturalWidth>0));}
-function has(o){return !o.bad&&o.complete&&o.naturalWidth>0;}
+function ready(o){if(o instanceof HTMLCanvasElement)return !!(o.complete&&o.naturalWidth>0&&o.width>0&&o.height>0);return !!(o&&o._decoded&&!o.bad&&o.complete&&o.naturalWidth>0&&(!o._hi||o._hi._decoded&&!o._hi.bad&&o._hi.complete&&o._hi.naturalWidth>0));}
+function has(o){var ok=ready(o);if(!ok&&CHECK){DS.missingDraw++;var k=o&&o._path||'unknown';DS.missPaths[k]=(DS.missPaths[k]||0)+1;}return ok;}
+function allReady(files){return files.map(img).every(ready);}
 function srcOf(p){return p.plate||p.art&&A+p.art+'.webp';}
 function find(t){var a=0,b=E.length-1;while(a<b){var m=(a+b+1)>>1;if(E[m].s<=t)a=m;else b=m-1;}return E[a];}
 function st(a,b,x){x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x);}
@@ -148,13 +163,13 @@ window.J32Make=function(h){h_=h;
  function draw(e,t){ // t is local seconds, may run a little past the look for a join
   var p=e.p,c=h.ctx,w=h.cv.width,hh=h.cv.height;
   if(p.v!=null&&!p.go){var ok=h.v40(p.v+t*(p.r||1));if(ok===false)return false;if(p.fx){c.save();c.setTransform(1,0,0,1,0,0);fx(c,w,hh,p,t);c.restore();}return true;}
-  if(p.go||p.land||p.fly||p.toff||p.truck){var z2={img:img,has:has,st:st,mix:mix},fl=window.J32Travel.files(p,w,hh,e.n);if(!fl.every(function(f){return ready(img(f));}))return false;
+  if(p.go||p.land||p.fly||p.toff||p.truck){var z2={img:img,has:has,st:st,mix:mix},fl=window.J32Travel.files(p,w,hh,e.n);if(!allReady(fl))return false;
    c.save();c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.filter='none';c.globalCompositeOperation='source-over';
    if(p.go)window.J32Travel.draw(c,w,hh,p,t,e.n,z2);else window.J32Travel.special(c,w,hh,p,t,e.n,z2);
    if(p.fxs)fx(c,w,hh,{fx:p.fxs},t);c.restore();return true;}
-  var s=srcOf(p),o=s&&img(s);if(o&&!ready(o))return false;if(p.life&&!window.J32Travel.lifeFiles(p.life).every(function(f){return ready(img(f));}))return false;p._t=t;
+  var s=srcOf(p),o=s&&img(s);if(o&&!ready(o))return false;if(p.life&&!allReady(window.J32Travel.lifeFiles(p.life)))return false;p._t=t;
   p._n=e.n;c.save();c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.filter='none';c.globalCompositeOperation='source-over';
-  if(o){if(p.car){c.save();c.beginPath();c.rect(0,0,w,hh*.8);c.clip();c.translate(0,-hh*.2);}flat(c,w,hh,o,p,Math.max(0,Math.min(1.05,t/e.n)));if(p.car){c.restore();if(!p.tone)STRIP(c,w,hh,p,t/e.n,o);}fx(c,w,hh,p,t);if(p.car){if(p.tone){B2=buf(B2);var g2=B2.getContext('2d');g2.setTransform(1,0,0,1,0,0);g2.globalCompositeOperation='source-over';g2.clearRect(0,0,w,hh);STRIP(g2,w,hh,p,t/e.n,o);CARS(g2,w,hh,p.car,t,e.n);g2.globalCompositeOperation='source-atop';g2.globalAlpha=.52;g2.fillStyle=p.tone;g2.fillRect(0,0,w,hh);g2.globalAlpha=1;c.drawImage(B2,0,0);LAMP(c,w,hh,p.car,t);}else CARS(c,w,hh,p.car,t,e.n);}if(has(o))h.overlay(c);}
+  if(o){if(p.car){c.save();c.beginPath();c.rect(0,0,w,hh*.8);c.clip();c.translate(0,-hh*.2);}flat(c,w,hh,o,p,Math.max(0,Math.min(1.05,t/e.n)));if(p.car){c.restore();if(!p.tone)STRIP(c,w,hh,p,t/e.n,o);}fx(c,w,hh,p,t);if(p.car){if(p.tone){B2=buf(B2);var g2=B2.getContext('2d');g2.setTransform(1,0,0,1,0,0);g2.globalCompositeOperation='source-over';g2.clearRect(0,0,w,hh);STRIP(g2,w,hh,p,t/e.n,o);CARS(g2,w,hh,p.car,t,e.n);g2.globalCompositeOperation='source-atop';g2.globalAlpha=.52;g2.fillStyle=p.tone;g2.fillRect(0,0,w,hh);g2.globalAlpha=1;c.drawImage(B2,0,0);LAMP(c,w,hh,p.car,t);}else CARS(c,w,hh,p.car,t,e.n);}if(has(o))h.overlay&&h.overlay(c);}
   else if(p.road!=null)ROAD(c,w,hh,p.road+t);
   else MEM(c,w,hh,p.mem,t,e.n);
   c.restore();return true;
@@ -170,15 +185,66 @@ window.J32Make=function(h){h_=h;
  /* The ending, first drawn with plain shapes. T is seconds since 28:00. */
  function ROAD(c,w,hh,T){window.J32Road(c,w,hh,T,{img:img,has:has,st:st,mix:mix});}
  function MEM(c,w,hh,n,t,len){window.J32Mem(c,w,hh,n,t,len,{img:img,has:has,st:st,mix:mix,M:M,LK:LK,dir:A+'mem/',card:card});}
- function warm(t){for(var wk in WP)img(A+'n/'+WP[wk]);var e=find(Math.min(T-1e-6,t));for(var i=Math.max(0,e.i-1);i<E.length&&E[i].s<t+22;i++){var s=srcOf(E[i].p);if(s)img(s);if(E[i].p.life)window.J32Travel.lifeFiles(E[i].p.life).forEach(img);if(E[i].p.go||E[i].p.land||E[i].p.fly||E[i].p.toff||E[i].p.truck)window.J32Travel.files(E[i].p,h.cv.width,h.cv.height,E[i].n).forEach(img);if(E[i].p.v!=null&&!E[i].p.go)h.manage(E[i].p.v);if(E[i].p.road!=null)J32RoadFiles.forEach(img);if(E[i].p.car){img(A+CT[E[i].p.car].f);img(A+'driver.png');img(A+'road_strip.webp');}if(E[i].p.mem>=0)M[E[i].p.mem].forEach(function(q){MF(q).forEach(img);});}}
- function prune(){var size=0,arr=Object.keys(IM).map(function(k){var im=IM[k];size+=4*(im.naturalWidth||0)*(im.naturalHeight||0);return [k,im];}).sort(function(a,b){return a[1]._used-b[1]._used;});
- for(var i=0;i<arr.length&&size>1400e6;i++){var v=arr[i],o=v[1];if(ACCESS-o._used<220||!o.complete)continue;size-=4*o.naturalWidth*o.naturalHeight;delete IM[v[0]];}
+ // All look assets are pinned as a set, including the prior and next looks and both sides of a wipe.
+ function lookFiles(e){
+  var p=e.p, f=[],s=srcOf(p);if(s)f.push(s);
+  if(p.life)f=f.concat(window.J32Travel.lifeFiles(p.life));
+  if(p.go||p.land||p.fly||p.toff||p.truck)f=f.concat(window.J32Travel.files(p,h.cv.width,h.cv.height,e.n));
+  if(p.road!=null)f=f.concat(J32RoadFiles);
+  if(p.car)f=f.concat([A+CT[p.car].f,A+'driver.png',A+'road_strip.webp']);
+  if(p.mem>=0)M[p.mem].forEach(function(q){f=f.concat(MF(q));});
+  if(e.i){var wp=wipeOf(e,E[e.i-1]);if(wp)f.push(wp);}
+  if(e._dynamic)f=f.concat(Array.from(e._dynamic));
+  return Array.from(new Set(f));
  }
- function memReady(e){return !(e.p.mem>=0)||M[e.p.mem].every(function(q){return MF(q).every(function(f){return ready(img(f));});});}
+ var warmIndex=-1,warmEpoch=0;
+ function protect(f){KEEP.add(f);var o=img(f);if(o._hi)KEEP.add(o._hi._path);return o;}
+ function warm(t){
+  var e=find(Math.min(T-1e-6,t));warmEpoch++;KEEP=new Set();
+  var list=[e];if(e.i)list.push(E[e.i-1]);
+  for(var i=e.i+1;i<E.length&&(i===e.i+1||E[i].s<t+22);i++)list.push(E[i]);
+  var epoch=warmEpoch;
+  list.forEach(function(q){lookFiles(q).forEach(protect);});
+  // Once each plate has decoded, resolve the deterministic planned crowd and all its atlases.
+  list.forEach(function(q){if(q.p.go){var o=img(A+q.p.go);o._promise.then(function(){if(epoch===warmEpoch&&ready(o))lookFiles(q).forEach(protect);});}});
+  if(e.i!==warmIndex){warmIndex=e.i;prune();}
+ }
+ function prune(){
+  var keys=Object.keys(IM),size=keys.reduce(function(n,k){var o=IM[k];return n+4*o.naturalWidth*o.naturalHeight;},0);
+  DS.peakBytes=Math.max(DS.peakBytes,size);
+  var linked=new Set();keys.forEach(function(k){if(IM[k]._hi)linked.add(IM[k]._hi._path);});
+  var candidates=keys.filter(function(k){return !linked.has(k);}).sort(function(a,b){return IM[a]._last-IM[b]._last;});
+  var now=performance.now();
+  for(var i=0;i<candidates.length&&size>950e6;i++){
+   var k=candidates[i],o=IM[k],pair=[k];if(o._hi)pair.push(o._hi._path);
+   if(pair.some(function(f){return KEEP.has(f)||!IM[f]||!IM[f]._decoded||now-IM[f]._last<10000;}))continue;
+   pair.forEach(function(f){var v=IM[f];size-=4*v.naturalWidth*v.naturalHeight;delete IM[f];DS.evictions++;});
+  }
+ }
+ function memReady(e){return !(e.p.mem>=0)||allReady(M[e.p.mem].flatMap(MF));}
  /* A near object (trunk, wall, column) crosses from right to left and carries the next place in behind it. */
  var WP={tree:'w_tree.webp',brick:'w_brick.webp',stone:'w_stone.webp',palm:'w_palm.webp',wood:'w_wood.webp',red:'w_red.webp'},JW=.92;
  function wipeOf(e,q){if(e.p.c||e.p.road!=null||e.p.mem!=null||q.p.mem!=null)return null;var j=e.p.j;if(j==='d')return null;return A+'n/'+(WP[j]||(/^B/.test(e.id)?(e.i%2?WP.tree:WP.stone):/^U/.test(e.id)?(e.i%3===0?WP.brick:e.i%3===1?WP.palm:WP.stone):(e.i%2?WP.wood:WP.stone)));}
- var FI=null;function render(t){FI=null;var ok=render0(t);if(ok!==false&&FI&&window.J32Finish)window.J32Finish(h.cv,h.ctx,FI[0],FI[1],FI[2],FI[3]);if(ok!==false)prune();return ok;}
+ var FI=null;
+ function render(t){
+  var start=performance.now(),e=find(Math.min(T-1e-6,Math.max(0,t))),l=t-e.s,prev=e.i&&t<T&&l<Math.max(JW,e.p.J||.5)&&!e.p.c?E[e.i-1]:null;
+  DS.attempts++;
+  // Every required dependency is synchronously checked before touching even the work canvas.
+  var files=lookFiles(e).concat(prev?lookFiles(prev):[]);
+  if(!allReady(files)){DS.blocked++;if(DS.gatedTimes.length<200)DS.gatedTimes.push(t);return false;}
+  // A second preflight catches crowd dependencies after the plate dimensions become available.
+  if(!allReady(lookFiles(e).concat(prev?lookFiles(prev):[]))){DS.blocked++;return false;}
+  CHECK=new Set();window.J32UnsafeTexture=false;FI=null;var ok;
+  try{ok=render0(t);}finally{
+   var used=CHECK;CHECK=null;
+   e._dynamic=e._dynamic||new Set();used.forEach(function(f){e._dynamic.add(f);KEEP.add(f);});
+   // Dynamic requests from any draw branch, including shadows and transition layers, invalidate the frame.
+   if(window.J32UnsafeTexture||!Array.from(used).every(function(f){return ready(IM[f]);}))ok=false;
+  }
+  if(ok===false){DS.blocked++;if(DS.gatedTimes.length<200)DS.gatedTimes.push(t);return false;}
+  if(FI&&window.J32Finish)window.J32Finish(h.cv,h.ctx,FI[0],FI[1],FI[2],FI[3]);
+  DS.published++;DS.drawMs.push(performance.now()-start);if(DS.drawMs.length>3000)DS.drawMs.shift();return true;
+ }
  function render0(t){
   t=Math.max(0,Math.min(T,t));
   var e=find(Math.min(T-1e-6,t)),l=t-e.s,J=e.p.J||.5;
