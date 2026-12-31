@@ -1,0 +1,9 @@
+<script>
+(function(){var l=document.documentElement.lang;if(!/^(zh|ja)/.test(l))return;var k=l.slice(0,2);
+fetch('/translation-map.json').then(function(r){return r.json()}).then(function(m){
+document.querySelectorAll('h1,h2,h3,a,p,span,li').forEach(function(e){
+if(e.children.length>2)return;var t=e.textContent.trim();var v=m[t]&&m[t][k];
+if(v&&!e.dataset.tr){e.dataset.tr=1;var d=document.createElement('div');
+d.textContent=v;d.style.cssText='font-size:.86em;opacity:.65;margin-top:2px;line-height:1.5';
+e.appendChild(d);}});});})();
+</script>
