@@ -3,7 +3,7 @@
 fetch('/translation-map.json').then(function(r){return r.json()}).then(function(m){
 document.querySelectorAll('h1,h2,h3,a,p,span,li,div').forEach(function(e){
 if(e.children.length>3)return;var t=e.textContent.trim().replace(/\s+/g,' ');var v=m[t]&&m[t][k];
-if(v&&!e.dataset.tr){e.dataset.tr=1;var d=document.createElement('div');
-d.textContent=v;d.style.cssText='font-size:.86em;opacity:.65;margin-top:2px;line-height:1.5';
+if(v&&!e.dataset.tr&&!e.querySelector('[data-trline]')&&!(e.parentElement&&e.parentElement.dataset.tr)){e.dataset.tr=1;var d=document.createElement('div');
+d.dataset.trline=1;d.textContent=v;d.style.cssText='font-size:.86em;opacity:.65;margin-top:2px;line-height:1.5';
 e.appendChild(d);}});});})();
 </script>
