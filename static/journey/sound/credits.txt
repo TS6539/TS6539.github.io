@@ -1,0 +1,14 @@
+Original music by Dot for Journey; TimGM6mb SoundFont by Tim Brechbill and David Bolton
+“windy_driving.wav” by joedeshon (Freesound), https://freesound.org/people/joedeshon/sounds/117094/, CC BY 4.0, edited/looped/EQ/mixed.
+Recorded by Robin Dupuy (https://robin-dupuy.com), via Freesound (https://freesound.org/people/Robin_Dupuy/sounds/853181/), licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); edited and looped by Dot.
+Bejing airport ambient sounds. by fkunze (Freesound, CC BY 4.0), edited; optional credits: triadtravelogues and Aurelon (Freesound, CC0). Original chime by Dot.
+japaneseairport7.mp3 and japaneseairport.mp3 by morgantj (Freesound, CC BY 4.0), edited; optional credits muse88 and Aurelon (Freesound, CC0). Original chime and beeps by Dot.
+“Subway Door Open.wav” and “Subway Door Close.wav” by tweeterdj, CC BY 3.0; edited and combined with original warning beeps by Dot.
+Exam morning (voices, cicadas, whistle, cheer, steps): synthesised for Journey, no recordings; voices made with the icefall/sherpa-onnx VITS model trained on AISHELL-3 (Apache License 2.0).
+Platform, Japanese voice: HTS Voice “Mei” © 2009–2013 Nagoya Institute of Technology, Department of Computer Science, released by MMDAgent Project Team (http://www.mmdagent.jp/), CC BY 3.0; synthesized with Open JTalk (pyopenjtalk-plus) and adapted by Dot for Journey.
+Platform, ambience: with “Grand Central Station” by gaetanh (Freesound, https://freesound.org/people/gaetanh/sounds/462427/, CC0), edited; steps, melody, doors and train are original sounds by Dot for Journey.
+All other sounds: CC0 recordings from Freesound and original sound design by Dot.
+
+Licences of the named recordings:
+CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+CC BY 3.0: https://creativecommons.org/licenses/by/3.0/

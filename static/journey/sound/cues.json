@@ -1,0 +1,2164 @@
+{
+ "filmLength": 1934,
+ "music": [
+  {
+   "file": "M1-beijing.m4a",
+   "start": 0,
+   "end": 342,
+   "repeat": true
+  },
+  {
+   "file": "M2-united-states.m4a",
+   "start": 342,
+   "end": 567,
+   "repeat": true
+  },
+  {
+   "file": "M5-us-road.m4a",
+   "start": 567,
+   "end": 832,
+   "repeat": false
+  },
+  {
+   "file": "M6-us-coast.m4a",
+   "start": 832,
+   "end": 1080,
+   "repeat": false
+  },
+  {
+   "file": "M7-new-york.m4a",
+   "start": 1080,
+   "end": 1156,
+   "repeat": false
+  },
+  {
+   "file": "M8-leaving-america.m4a",
+   "start": 1156,
+   "end": 1316,
+   "repeat": false
+  },
+  {
+   "file": "M3-japan.m4a",
+   "start": 1316,
+   "end": 1504,
+   "repeat": true
+  },
+  {
+   "file": "M9-japan-home.m4a",
+   "start": 1504,
+   "end": 1680,
+   "repeat": false
+  },
+  {
+   "file": "M4-ending.m4a",
+   "start": 1680,
+   "end": 1934,
+   "repeat": false
+  }
+ ],
+ "scenes": [
+  {
+   "start": 0,
+   "length": 32,
+   "place": "Beijing, his street, childhood, morning",
+   "loops": [
+    {
+     "file": "S01-pigeon-whistles.m4a",
+     "level": 1.0
+    },
+    {
+     "file": "S02-beijing-lane.m4a",
+     "level": 0.45
+    }
+   ],
+   "inside": false,
+   "id": 1
+  },
+  {
+   "start": 32,
+   "length": 12,
+   "place": "lane to primary school",
+   "loops": [
+    {
+     "file": "S02-beijing-lane.m4a",
+     "level": 1.0
+    }
+   ],
+   "inside": false,
+   "id": 2
+  },
+  {
+   "start": 44,
+   "length": 13,
+   "place": "primary school gate",
+   "loops": [
+    {
+     "file": "S04-schoolyard.m4a",
+     "level": 1.0
+    },
+    {
+     "file": "S02-beijing-lane.m4a",
+     "level": 0.4
+    }
+   ],
+   "inside": false,
+   "id": 3
+  },
+  {
+   "start": 57,
+   "length": 16,
+   "place": "kite field",
+   "loops": [
+    {
+     "file": "S03-field-poplars.m4a",
+     "level": 1.0
+    }
+   ],
+   "inside": false,
+   "id": 4
+  },
+  {
+   "start": 73,
+   "length": 19,
+   "place": "park with old trees",
+   "loops": [
+    {
+     "file": "S03-field-poplars.m4a",
+     "level": 1.0
+    },
+    {
+     "file": "S02-beijing-lane.m4a",
+     "level": 0.3
+    }
+   ],
+   "inside": false,
+   "id": 5
+  },
+  {
+   "start": 92,
+   "length": 10,
+   "place": "lane with a bun vendor",
+   "loops": [
+    {
+     "file": "S06-snack-stall.m4a",
+     "level": 1.0
+    }
+   ],
+   "inside": false,
+   "id": 6
+  },
+  {
+   "start": 102,
+   "length": 18,
+   "place": "old lane",
+   "loops": [
+    {
+     "file": "S02-beijing-lane.m4a",
+     "level": 1.0
+    }
+   ],
+   "inside": false,
+   "id": 7
+  },
+  {
+   "start": 120,
+   "length": 9,
+   "place": "middle school",
+   "loops": [
+    {
+     "file": "S04-schoolyard.m4a",
+     "level": 1.0
+    }
+   ],
+   "inside": false,
+   "id": 8
+  },
+  {
+   "start": 129,
+   "length": 11,
+   "place": "middle school",
+   "loops": [
+    {
+     "file": "S04-schoolyard.m4a",
+     "level": 1.0
+    }
+   ],
+   "inside": false,
+   "id": 9
+  },
+  {
+   "start": 140,
+   "length": 10,
+   "place": "high school",
+   "loops": [
+    {
+     "file": "S04-schoolyard.m4a",
+     "level": 1.0
+    }
+   ],
+   "inside": false,
+   "id": 10
+  },
+  {
+   "start": 150,
+   "length": 16,
+   "place": "city street by bike, day",
+   "loops": [
+    {
+     "file": "S05-beijing-evening-road.m4a",
+     "level": 1.0
+    }
+   ],
+   "inside": false,
+   "id": 11
+  },
+  {
+   "start": 166,
+   "length": 11,
+   "place": "small lane at night",
+   "loops": [
+    {
+     "file": "S06-snack-stall.m4a",
+     "level": 1.0
+    }
+   ],
+   "inside": false,
+   "id": 12
+  },
+  {
+   "start": 177,
+   "length": 11,
+   "place": "evening road by bike",
+   "loops": [
+    {
+     "file": "S05-beijing-evening-road.m4a",
+     "level": 1.0
+    }
+   ],
+   "inside": false,
+   "id": 13
+  },
+  {
+   "start": 188,
+   "length": 10,
+   "place": "shopping street, evening",
+   "loops": [
+    {
+     "file": "S06-snack-stall.m4a",
+     "level": 1.0
+    },
+    {
+     "file": "S05-beijing-evening-road.m4a",
+     "level": 0.4
+    }
+   ],
+   "inside": false,
+   "id": 14
+  },
+  {
+   "start": 198,
+   "length": 12,
+   "place": "street by day",
+   "loops": [
+    {
+     "file": "S02-beijing-lane.m4a",
+     "level": 1.0
+    },
+    {
+     "file": "S05-beijing-evening-road.m4a",
+     "level": 0.4
+    }
+   ],
+   "inside": false,
+   "id": 15
+  },
+  {
+   "start": 210,
+   "length": 16,
+   "place": "exam gate, parents and guards",
+   "loops": [
+    {
+     "file": "S30-beijing-exam-morning.m4a",
+     "level": 0.55
+    },
+    {
+     "file": "S33-exam-parents-talk.m4a",
+     "level": 1.25
+    },
+    {
+     "file": "S34-cicadas-exam-morning.m4a",
+     "level": 0.45
+    }
+   ],
+   "inside": false,
+   "id": 16
+  },
+  {
+   "start": 226,
+   "length": 14,
+   "place": "metro train at the platform",
+   "loops": [
+    {
+     "file": "S25-beijing-airport.m4a",
+     "level": 0.7
+    }
+   ],
+   "inside": false,
+   "id": 17
+  },
+  {
+   "start": 240,
+   "length": 10,
+   "place": "walk to the university",
+   "loops": [
+    {
+     "file": "S03-field-poplars.m4a",
+     "level": 1.0
+    }
+   ],
+   "inside": false,
+   "id": 18
+  },
+  {
+   "start": 250,
+   "length": 10,
+   "place": "university",
+   "loops": [
+    {
+     "file": "S03-field-poplars.m4a",
+     "level": 0.8
+    },
+    {
+     "file": "S04-schoolyard.m4a",
+     "level": 0.2
+    }
+   ],
+   "inside": false,
+   "id": 19
+  },
+  {
+   "start": 260,
+   "length": 34,
+   "place": "family car on the road, then washing it",
+   "loops": [
+    {
+     "file": "S32-beijing-road-calm.m4a",
+     "level": 0.7
+    }
+   ],
+   "inside": false,
+   "id": 20
+  },
+  {
+   "start": 294,
+   "length": 10,
+   "place": "street in autumn",
+   "loops": [
+    {
+     "file": "S03-field-poplars.m4a",
+     "level": 0.8
+    },
+    {
+     "file": "S02-beijing-lane.m4a",
+     "level": 0.4
+    }
+   ],
+   "inside": false,
+   "id": 21
+  },
+  {
+   "start": 304,
+   "length": 5,
+   "place": "airport, outside",
+   "loops": [
+    {
+     "file": "S05-beijing-evening-road.m4a",
+     "level": 0.75
+    }
+   ],
+   "inside": false,
+   "id": 22
+  },
+  {
+   "start": 309,
+   "length": 13,
+   "place": "airport, check-in",
+   "loops": [
+    {
+     "file": "S25-beijing-airport.m4a",
+     "level": 1.0
+    }
+   ],
+   "inside": true,
+   "id": 23
+  },
+  {
+   "start": 322,
+   "length": 20,
+   "place": "plane takes off",
+   "loops": [
+    {
+     "file": "S08-jet-cabin.m4a",
+     "level": 0.55
+    }
+   ],
+   "inside": false,
+   "id": 24
+  },
+  {
+   "start": 342,
+   "length": 9,
+   "place": "flight above the clouds",
+   "loops": [
+    {
+     "file": "S08-jet-cabin.m4a",
+     "level": 1.0
+    }
+   ],
+   "inside": true,
+   "id": 25
+  },
+  {
+   "start": 351,
+   "length": 7,
+   "place": "plane lands in Los Angeles",
+   "loops": [
+    {
+     "file": "S08-jet-cabin.m4a",
+     "level": 0.6
+    }
+   ],
+   "inside": false,
+   "id": 26
+  },
+  {
+   "start": 358,
+   "length": 6,
+   "place": "airport, outside",
+   "loops": [
+    {
+     "file": "S10-us-city-day.m4a",
+     "level": 1.0
+    }
+   ],
+   "inside": false,
+   "id": 27
+  },
+  {
+   "start": 364,
+   "length": 9,
+   "place": "car on the freeway at night",
+   "loops": [
+    {
+     "file": "S11-highway-car.m4a",
+     "level": 1.0
+    }
+   ],
+   "inside": false,
+   "id": 28
+  },
+  {
+   "start": 373,
+   "length": 34,
+   "place": "suburb street at night",
+   "loops": [
+    {
+     "file": "S09-suburb-night.m4a",
+     "level": 0.8
+    }
+   ],
+   "inside": false,
+   "id": 29
+  },
+  {
+   "start": 407,
+   "length": 14,
+   "place": "suburb street",
+   "loops": [
+    {
+     "file": "S10-us-city-day.m4a",
+     "level": 0.6
+    }
+   ],
+   "inside": false,
+   "id": 30
+  },
+  {
+   "start": 421,
+   "length": 19,
+   "place": "suburb street by day",
+   "loops": [
+    {
+     "file": "S10-us-city-day.m4a",
+     "level": 1.0
+    }
+   ],
+   "inside": false,
+   "id": 31
+  },
+  {
+   "start": 440,
+   "length": 19,
+   "place": "in front of a supermarket",
+   "loops": [
+    {
+     "file": "S10-us-city-day.m4a",
+     "level": 1.0
+    }
+   ],
+   "inside": false,
+   "id": 32
+  },
+  {
+   "start": 459,
+   "length": 16,
+   "place": "his first house in the suburb",
+   "loops": [
+    {
+     "file": "S29-us-campus.m4a",
+     "level": 0.4
+    },
+    {
+     "file": "S10-us-city-day.m4a",
+     "level": 0.4
+    }
+   ],
+   "inside": false,
+   "id": 33
+  },
+  {
+   "start": 475,
+   "length": 10,
+   "place": "university campus",
+   "loops": [
+    {
+     "file": "S29-us-campus.m4a",
+     "level": 1.0
+    }
+   ],
+   "inside": false,
+   "id": 34
+  },
+  {
+   "start": 485,
+   "length": 8,
+   "place": "library, day",
+   "loops": [
+    {
+     "file": "S13-park-fountain.m4a",
+     "level": 0.35
+    },
+    {
+     "file": "S29-us-campus.m4a",
+     "level": 0.4
+    }
+   ],
+   "inside": false,
+   "id": 35
+  },
+  {
+   "start": 493,
+   "length": 16,
+   "place": "café at the beach",
+   "loops": [
+    {
+     "file": "S12-pacific-pier.m4a",
+     "level": 1.0
+    }
+   ],
+   "inside": false,
+   "id": 36
+  },
+  {
+   "start": 509,
+   "length": 7,
+   "place": "airport hall",
+   "loops": [
+    {
+     "file": "S26-la-airport.m4a",
+     "level": 1.0
+    }
+   ],
+   "inside": true,
+   "id": 37
+  },
+  {
+   "start": 516,
+   "length": 17,
+   "place": "picking up his parents at the curb",
+   "loops": [
+    {
+     "file": "S10-us-city-day.m4a",
+     "level": 1.0
+    }
+   ],
+   "inside": false,
+   "id": 38
+  },
+  {
+   "start": 533,
+   "length": 17,
+   "place": "car dealer",
+   "loops": [
+    {
+     "file": "S10-us-city-day.m4a",
+     "level": 1.0
+    }
+   ],
+   "inside": false,
+   "id": 39
+  },
+  {
+   "start": 550,
+   "length": 17,
+   "place": "street, everyone at the car",
+   "loops": [
+    {
+     "file": "S10-us-city-day.m4a",
+     "level": 0.8
+    }
+   ],
+   "inside": false,
+   "id": 40
+  },
+  {
+   "start": 567,
+   "length": 10,
+   "place": "Las Vegas, night",
+   "loops": [
+    {
+     "file": "S15-new-york-street.m4a",
+     "level": 0.6
+    },
+    {
+     "file": "E23-slot-machines.m4a",
+     "level": 0.5
+    }
+   ],
+   "inside": false,
+   "id": 41
+  },
+  {
+   "start": 577,
+   "length": 10,
+   "place": "San Francisco, cable car",
+   "loops": [
+    {
+     "file": "S10-us-city-day.m4a",
+     "level": 0.8
+    }
+   ],
+   "inside": false,
+   "id": 42
+  },
+  {
+   "start": 587,
+   "length": 10,
+   "place": "drive under giant trees",
+   "loops": [
+    {
+     "file": "S11-highway-car.m4a",
+     "level": 0.6
+    },
+    {
+     "file": "S03-field-poplars.m4a",
+     "level": 0.5
+    }
+   ],
+   "inside": false,
+   "id": 43
+  },
+  {
+   "start": 597,
+   "length": 13,
+   "place": "drive",
+   "loops": [
+    {
+     "file": "S11-highway-car.m4a",
+     "level": 1.0
+    }
+   ],
+   "inside": false,
+   "id": 44
+  },
+  {
+   "start": 610,
+   "length": 10,
+   "place": "desert",
+   "loops": [
+    {
+     "file": "S14-desert-wind.m4a",
+     "level": 1.0
+    }
+   ],
+   "inside": false,
+   "id": 45
+  },
+  {
+   "start": 620,
+   "length": 18,
+   "place": "painted hill in the desert",
+   "loops": [
+    {
+     "file": "S14-desert-wind.m4a",
+     "level": 1.0
+    }
+   ],
+   "inside": false,
+   "id": 46
+  },
+  {
+   "start": 638,
+   "length": 14,
+   "place": "desert, Joshua trees",
+   "loops": [
+    {
+     "file": "S14-desert-wind.m4a",
+     "level": 1.0
+    }
+   ],
+   "inside": false,
+   "id": 47
+  },
+  {
+   "start": 652,
+   "length": 16,
+   "place": "desert, evening",
+   "loops": [
+    {
+     "file": "S14-desert-wind.m4a",
+     "level": 1.0
+    }
+   ],
+   "inside": false,
+   "id": 48
+  },
+  {
+   "start": 668,
+   "length": 10,
+   "place": "city street, evening",
+   "loops": [
+    {
+     "file": "S15-new-york-street.m4a",
+     "level": 0.65
+    }
+   ],
+   "inside": false,
+   "id": 49
+  },
+  {
+   "start": 678,
+   "length": 10,
+   "place": "boulevard at night",
+   "loops": [
+    {
+     "file": "S15-new-york-street.m4a",
+     "level": 0.4
+    }
+   ],
+   "inside": false,
+   "id": 50
+  },
+  {
+   "start": 688,
+   "length": 16,
+   "place": "parking lot at night",
+   "loops": [
+    {
+     "file": "S09-suburb-night.m4a",
+     "level": 0.8
+    }
+   ],
+   "inside": false,
+   "id": 51
+  },
+  {
+   "start": 704,
+   "length": 18,
+   "place": "downtown",
+   "loops": [
+    {
+     "file": "S10-us-city-day.m4a",
+     "level": 1.0
+    }
+   ],
+   "inside": false,
+   "id": 52
+  },
+  {
+   "start": 722,
+   "length": 10,
+   "place": "coast road by car",
+   "loops": [
+    {
+     "file": "S24-coast-road-car.m4a",
+     "level": 1.0
+    },
+    {
+     "file": "S12-pacific-pier.m4a",
+     "level": 0.4
+    }
+   ],
+   "inside": false,
+   "id": 53
+  },
+  {
+   "start": 732,
+   "length": 10,
+   "place": "boulevard",
+   "loops": [
+    {
+     "file": "S10-us-city-day.m4a",
+     "level": 1.0
+    }
+   ],
+   "inside": false,
+   "id": 54
+  },
+  {
+   "start": 742,
+   "length": 14,
+   "place": "library, outside",
+   "loops": [
+    {
+     "file": "S13-park-fountain.m4a",
+     "level": 0.3
+    },
+    {
+     "file": "S29-us-campus.m4a",
+     "level": 0.5
+    }
+   ],
+   "inside": false,
+   "id": 55
+  },
+  {
+   "start": 756,
+   "length": 24,
+   "place": "studying at night, inside",
+   "loops": [
+    {
+     "file": "S09-suburb-night.m4a",
+     "level": 0.6
+    }
+   ],
+   "inside": true,
+   "id": 56
+  },
+  {
+   "start": 780,
+   "length": 26,
+   "place": "car breaks down on the freeway, tow truck",
+   "loops": [
+    {
+     "file": "S11-highway-car.m4a",
+     "level": 0.7
+    }
+   ],
+   "inside": false,
+   "id": 57
+  },
+  {
+   "start": 806,
+   "length": 10,
+   "place": "Washington DC",
+   "loops": [
+    {
+     "file": "S10-us-city-day.m4a",
+     "level": 0.7
+    }
+   ],
+   "inside": false,
+   "id": 58
+  },
+  {
+   "start": 816,
+   "length": 16,
+   "place": "car dealer, he drives the new car away",
+   "loops": [
+    {
+     "file": "S10-us-city-day.m4a",
+     "level": 1.0
+    }
+   ],
+   "inside": false,
+   "id": 59
+  },
+  {
+   "start": 832,
+   "length": 10,
+   "place": "Philadelphia, old street",
+   "loops": [
+    {
+     "file": "S10-us-city-day.m4a",
+     "level": 0.7
+    }
+   ],
+   "inside": false,
+   "id": 60
+  },
+  {
+   "start": 842,
+   "length": 10,
+   "place": "Hollywood",
+   "loops": [
+    {
+     "file": "S10-us-city-day.m4a",
+     "level": 1.0
+    }
+   ],
+   "inside": false,
+   "id": 61
+  },
+  {
+   "start": 852,
+   "length": 20,
+   "place": "one walk along the pier, from the late afternoon into the dusk",
+   "loops": [
+    {
+     "file": "S12-pacific-pier.m4a",
+     "level": 1.0
+    }
+   ],
+   "inside": false,
+   "id": 62
+  },
+  {
+   "start": 872,
+   "length": 14,
+   "place": "small-town street with shops and jacaranda trees, day",
+   "loops": [
+    {
+     "file": "S10-us-city-day.m4a",
+     "level": 0.35
+    },
+    {
+     "file": "S29-us-campus.m4a",
+     "level": 0.5
+    }
+   ],
+   "inside": false,
+   "id": 162
+  },
+  {
+   "start": 886,
+   "length": 16,
+   "place": "quiet street with small houses under the mountains, dusk",
+   "loops": [
+    {
+     "file": "S10-us-city-day.m4a",
+     "level": 0.25
+    },
+    {
+     "file": "S09-suburb-night.m4a",
+     "level": 0.55
+    }
+   ],
+   "inside": false,
+   "id": 64
+  },
+  {
+   "start": 902,
+   "length": 20,
+   "place": "Pasadena, city hall arches, then a garden with a large fountain",
+   "loops": [
+    {
+     "file": "S10-us-city-day.m4a",
+     "level": 0.7
+    }
+   ],
+   "inside": false,
+   "id": 65
+  },
+  {
+   "start": 922,
+   "length": 2.5,
+   "place": "rose garden with an old oak, no water in sight yet",
+   "loops": [
+    {
+     "file": "S29-us-campus.m4a",
+     "level": 0.6
+    }
+   ],
+   "inside": false,
+   "id": 66
+  },
+  {
+   "start": 924.5,
+   "length": 7.5,
+   "place": "rose garden, a small fountain behind the arch",
+   "loops": [
+    {
+     "file": "S13-park-fountain.m4a",
+     "level": 0.22
+    },
+    {
+     "file": "S29-us-campus.m4a",
+     "level": 0.55
+    }
+   ],
+   "inside": false,
+   "id": 121
+  },
+  {
+   "start": 932,
+   "length": 10,
+   "place": "garden with a pond",
+   "loops": [
+    {
+     "file": "S13-park-fountain.m4a",
+     "level": 0.16
+    },
+    {
+     "file": "S29-us-campus.m4a",
+     "level": 0.55
+    }
+   ],
+   "inside": false,
+   "id": 122
+  },
+  {
+   "start": 942,
+   "length": 18,
+   "place": "studying above the sea",
+   "loops": [
+    {
+     "file": "S12-pacific-pier.m4a",
+     "level": 0.5
+    }
+   ],
+   "inside": true,
+   "id": 67
+  },
+  {
+   "start": 960,
+   "length": 18,
+   "place": "graduation, outside above the sea",
+   "loops": [
+    {
+     "file": "S12-pacific-pier.m4a",
+     "level": 0.6
+    }
+   ],
+   "inside": false,
+   "id": 68
+  },
+  {
+   "start": 978,
+   "length": 18,
+   "place": "Honolulu airport, he picks her up, a hug",
+   "loops": [
+    {
+     "file": "S10-us-city-day.m4a",
+     "level": 0.6
+    },
+    {
+     "file": "S17-hawaii-beach.m4a",
+     "level": 0.3
+    }
+   ],
+   "inside": false,
+   "id": 69
+  },
+  {
+   "start": 996,
+   "length": 10,
+   "place": "Waikiki beach",
+   "loops": [
+    {
+     "file": "S17-hawaii-beach.m4a",
+     "level": 1.0
+    }
+   ],
+   "inside": false,
+   "id": 70
+  },
+  {
+   "start": 1006,
+   "length": 12,
+   "place": "island road by car",
+   "loops": [
+    {
+     "file": "S24-coast-road-car.m4a",
+     "level": 1.0
+    },
+    {
+     "file": "S17-hawaii-beach.m4a",
+     "level": 0.4
+    }
+   ],
+   "inside": false,
+   "id": 71
+  },
+  {
+   "start": 1018,
+   "length": 10,
+   "place": "Honolulu",
+   "loops": [
+    {
+     "file": "S17-hawaii-beach.m4a",
+     "level": 1.0
+    }
+   ],
+   "inside": false,
+   "id": 72
+  },
+  {
+   "start": 1028,
+   "length": 20,
+   "place": "flea market",
+   "loops": [
+    {
+     "file": "S10-us-city-day.m4a",
+     "level": 1.0
+    },
+    {
+     "file": "S29-us-campus.m4a",
+     "level": 0.4
+    }
+   ],
+   "inside": false,
+   "id": 73
+  },
+  {
+   "start": 1048,
+   "length": 10,
+   "place": "Little Tokyo",
+   "loops": [
+    {
+     "file": "S10-us-city-day.m4a",
+     "level": 1.0
+    }
+   ],
+   "inside": false,
+   "id": 74
+  },
+  {
+   "start": 1058,
+   "length": 22,
+   "place": "police stop, car at the roadside",
+   "loops": [
+    {
+     "file": "S10-us-city-day.m4a",
+     "level": 0.5
+    }
+   ],
+   "inside": false,
+   "id": 75
+  },
+  {
+   "start": 1080,
+   "length": 7,
+   "place": "New York street",
+   "loops": [
+    {
+     "file": "S15-new-york-street.m4a",
+     "level": 1.0
+    }
+   ],
+   "inside": false,
+   "id": 76
+  },
+  {
+   "start": 1087,
+   "length": 7,
+   "place": "museum, inside",
+   "loops": [
+    {
+     "file": "S16-station-hall.m4a",
+     "level": 0.5
+    }
+   ],
+   "inside": true,
+   "id": 77
+  },
+  {
+   "start": 1094,
+   "length": 8,
+   "place": "Times Square, night",
+   "loops": [
+    {
+     "file": "S15-new-york-street.m4a",
+     "level": 1.0
+    }
+   ],
+   "inside": false,
+   "id": 78
+  },
+  {
+   "start": 1102,
+   "length": 7,
+   "place": "Grand Central",
+   "loops": [
+    {
+     "file": "S16-station-hall.m4a",
+     "level": 1.0
+    }
+   ],
+   "inside": true,
+   "id": 79
+  },
+  {
+   "start": 1109,
+   "length": 7,
+   "place": "New York subway",
+   "loops": [
+    {
+     "file": "S16-station-hall.m4a",
+     "level": 0.7
+    }
+   ],
+   "inside": true,
+   "id": 80
+  },
+  {
+   "start": 1116,
+   "length": 8,
+   "place": "Central Park",
+   "loops": [
+    {
+     "file": "S29-us-campus.m4a",
+     "level": 0.8
+    }
+   ],
+   "inside": false,
+   "id": 81
+  },
+  {
+   "start": 1124,
+   "length": 9,
+   "place": "New York, new buildings",
+   "loops": [
+    {
+     "file": "S15-new-york-street.m4a",
+     "level": 0.7
+    }
+   ],
+   "inside": false,
+   "id": 82
+  },
+  {
+   "start": 1133,
+   "length": 9,
+   "place": "New York library, outside",
+   "loops": [
+    {
+     "file": "S15-new-york-street.m4a",
+     "level": 0.7
+    }
+   ],
+   "inside": false,
+   "id": 83
+  },
+  {
+   "start": 1142,
+   "length": 28,
+   "place": "downtown Los Angeles",
+   "loops": [
+    {
+     "file": "S10-us-city-day.m4a",
+     "level": 1.0
+    }
+   ],
+   "inside": false,
+   "id": 84
+  },
+  {
+   "start": 1170,
+   "length": 10,
+   "place": "library at night",
+   "loops": [
+    {
+     "file": "S09-suburb-night.m4a",
+     "level": 0.8
+    }
+   ],
+   "inside": false,
+   "id": 85
+  },
+  {
+   "start": 1180,
+   "length": 10,
+   "place": "hills, a library with a plane inside",
+   "loops": [
+    {
+     "file": "S03-field-poplars.m4a",
+     "level": 0.6
+    }
+   ],
+   "inside": false,
+   "id": 86
+  },
+  {
+   "start": 1190,
+   "length": 8,
+   "place": "desert drive",
+   "loops": [
+    {
+     "file": "S11-highway-car.m4a",
+     "level": 1.0
+    }
+   ],
+   "inside": false,
+   "id": 87
+  },
+  {
+   "start": 1198,
+   "length": 14,
+   "place": "Palm Springs",
+   "loops": [
+    {
+     "file": "S14-desert-wind.m4a",
+     "level": 0.6
+    },
+    {
+     "file": "S13-park-fountain.m4a",
+     "level": 0.3
+    }
+   ],
+   "inside": false,
+   "id": 88
+  },
+  {
+   "start": 1212,
+   "length": 12,
+   "place": "cable car up the canyon",
+   "loops": [
+    {
+     "file": "S14-desert-wind.m4a",
+     "level": 1.0
+    }
+   ],
+   "inside": false,
+   "id": 89
+  },
+  {
+   "start": 1224,
+   "length": 12,
+   "place": "air museum",
+   "loops": [
+    {
+     "file": "S14-desert-wind.m4a",
+     "level": 0.7
+    }
+   ],
+   "inside": false,
+   "id": 90
+  },
+  {
+   "start": 1236,
+   "length": 18,
+   "place": "sea lions on the rocks",
+   "loops": [
+    {
+     "file": "S12-pacific-pier.m4a",
+     "level": 1.0
+    }
+   ],
+   "inside": false,
+   "id": 91
+  },
+  {
+   "start": 1254,
+   "length": 15,
+   "place": "his pink house, luggage into the car",
+   "loops": [
+    {
+     "file": "S29-us-campus.m4a",
+     "level": 0.5
+    },
+    {
+     "file": "S10-us-city-day.m4a",
+     "level": 0.4
+    }
+   ],
+   "inside": false,
+   "id": 92
+  },
+  {
+   "start": 1269,
+   "length": 8,
+   "place": "airport in the rain, night",
+   "loops": [
+    {
+     "file": "S24-coast-road-car.m4a",
+     "level": 0.6
+    },
+    {
+     "file": "S20-canal.m4a",
+     "level": 0.35
+    }
+   ],
+   "inside": false,
+   "id": 93
+  },
+  {
+   "start": 1277,
+   "length": 15,
+   "place": "airport security",
+   "loops": [
+    {
+     "file": "S26-la-airport.m4a",
+     "level": 1.0
+    }
+   ],
+   "inside": true,
+   "id": 94
+  },
+  {
+   "start": 1292,
+   "length": 14,
+   "place": "airport gate",
+   "loops": [
+    {
+     "file": "S26-la-airport.m4a",
+     "level": 1.0
+    }
+   ],
+   "inside": true,
+   "id": 95
+  },
+  {
+   "start": 1306,
+   "length": 10,
+   "place": "flight at night",
+   "loops": [
+    {
+     "file": "S08-jet-cabin.m4a",
+     "level": 1.0
+    }
+   ],
+   "inside": true,
+   "id": 96
+  },
+  {
+   "start": 1316,
+   "length": 22,
+   "place": "airport in Japan, she waits for him, a hug",
+   "loops": [
+    {
+     "file": "S27-japan-airport-station.m4a",
+     "level": 1.0
+    }
+   ],
+   "inside": true,
+   "id": 97
+  },
+  {
+   "start": 1338,
+   "length": 10,
+   "place": "airport bus on the long bridge",
+   "loops": [
+    {
+     "file": "S24-coast-road-car.m4a",
+     "level": 1.0
+    }
+   ],
+   "inside": false,
+   "id": 98
+  },
+  {
+   "start": 1348,
+   "length": 18,
+   "place": "train station, commuter train",
+   "loops": [
+    {
+     "file": "S35-japan-platform.m4a",
+     "level": 0.62
+    }
+   ],
+   "inside": false,
+   "id": 99
+  },
+  {
+   "start": 1366,
+   "length": 12,
+   "place": "Osaka",
+   "loops": [
+    {
+     "file": "S18-japan-street-dusk.m4a",
+     "level": 1.0
+    }
+   ],
+   "inside": false,
+   "id": 100
+  },
+  {
+   "start": 1378,
+   "length": 28,
+   "place": "Osaka at night",
+   "loops": [
+    {
+     "file": "S18-japan-street-dusk.m4a",
+     "level": 1.0
+    }
+   ],
+   "inside": false,
+   "id": 101
+  },
+  {
+   "start": 1406,
+   "length": 10,
+   "place": "old street in the rain",
+   "loops": [
+    {
+     "file": "S18-japan-street-dusk.m4a",
+     "level": 0.7
+    },
+    {
+     "file": "S20-canal.m4a",
+     "level": 0.4
+    }
+   ],
+   "inside": false,
+   "id": 102
+  },
+  {
+   "start": 1416,
+   "length": 20,
+   "place": "small town in winter snow",
+   "loops": [
+    {
+     "file": "S22-snow-river.m4a",
+     "level": 0.6
+    }
+   ],
+   "inside": false,
+   "id": 103
+  },
+  {
+   "start": 1436,
+   "length": 26,
+   "place": "university",
+   "loops": [
+    {
+     "file": "S21-spring-campus.m4a",
+     "level": 1.0
+    }
+   ],
+   "inside": false,
+   "id": 104
+  },
+  {
+   "start": 1462,
+   "length": 22,
+   "place": "rice fields",
+   "loops": [
+    {
+     "file": "S19-rice-frogs.m4a",
+     "level": 0.8
+    }
+   ],
+   "inside": false,
+   "id": 105
+  },
+  {
+   "start": 1484,
+   "length": 20,
+   "place": "lake town",
+   "loops": [
+    {
+     "file": "S23-inland-sea.m4a",
+     "level": 1.0
+    }
+   ],
+   "inside": false,
+   "id": 106
+  },
+  {
+   "start": 1504,
+   "length": 20,
+   "place": "snowy river bank in his girlfriend's home town",
+   "loops": [
+    {
+     "file": "S22-snow-river.m4a",
+     "level": 1.0
+    }
+   ],
+   "inside": false,
+   "id": 107
+  },
+  {
+   "start": 1524,
+   "length": 32,
+   "place": "moving truck on the expressway",
+   "loops": [
+    {
+     "file": "S11-highway-car.m4a",
+     "level": 1.0
+    }
+   ],
+   "inside": false,
+   "id": 108
+  },
+  {
+   "start": 1556,
+   "length": 20,
+   "place": "old canal with willows",
+   "loops": [
+    {
+     "file": "S20-canal.m4a",
+     "level": 1.0
+    }
+   ],
+   "inside": false,
+   "id": 109
+  },
+  {
+   "start": 1576,
+   "length": 20,
+   "place": "city with a castle and garden",
+   "loops": [
+    {
+     "file": "S18-japan-street-dusk.m4a",
+     "level": 0.7
+    },
+    {
+     "file": "S20-canal.m4a",
+     "level": 0.35
+    }
+   ],
+   "inside": false,
+   "id": 110
+  },
+  {
+   "start": 1596,
+   "length": 20,
+   "place": "his apartment street",
+   "loops": [
+    {
+     "file": "S31-japan-shopping-street.m4a",
+     "level": 0.8
+    }
+   ],
+   "inside": false,
+   "id": 111
+  },
+  {
+   "start": 1616,
+   "length": 10,
+   "place": "cherry hill",
+   "loops": [
+    {
+     "file": "S21-spring-campus.m4a",
+     "level": 1.0
+    }
+   ],
+   "inside": false,
+   "id": 112
+  },
+  {
+   "start": 1626,
+   "length": 10,
+   "place": "tram street",
+   "loops": [
+    {
+     "file": "S18-japan-street-dusk.m4a",
+     "level": 0.9
+    }
+   ],
+   "inside": false,
+   "id": 113
+  },
+  {
+   "start": 1636,
+   "length": 20,
+   "place": "campus with cherry trees",
+   "loops": [
+    {
+     "file": "S21-spring-campus.m4a",
+     "level": 1.0
+    }
+   ],
+   "inside": false,
+   "id": 114
+  },
+  {
+   "start": 1656,
+   "length": 10,
+   "place": "old white storehouses",
+   "loops": [
+    {
+     "file": "S18-japan-street-dusk.m4a",
+     "level": 0.8
+    }
+   ],
+   "inside": false,
+   "id": 115
+  },
+  {
+   "start": 1666,
+   "length": 14,
+   "place": "sea wall",
+   "loops": [
+    {
+     "file": "S23-inland-sea.m4a",
+     "level": 1.0
+    }
+   ],
+   "inside": false,
+   "id": 116
+  },
+  {
+   "start": 1680,
+   "length": 76,
+   "place": "sunset drive along the sea",
+   "loops": [
+    {
+     "file": "S24-coast-road-car.m4a",
+     "level": 1.0
+    }
+   ],
+   "inside": false,
+   "id": 117
+  },
+  {
+   "start": 1756,
+   "length": 12,
+   "place": "everything goes dark, only a white line",
+   "loops": [],
+   "inside": false,
+   "id": 118
+  },
+  {
+   "start": 1768,
+   "length": 156,
+   "place": "memories, one after another above the white line",
+   "loops": [],
+   "inside": false,
+   "id": 119
+  },
+  {
+   "start": 1924,
+   "length": 10,
+   "place": "only the white line, the end",
+   "loops": [],
+   "inside": false,
+   "id": 120
+  }
+ ],
+ "singles": [
+  {
+   "at": 45,
+   "file": "E02-school-bell.m4a",
+   "level": 1.0,
+   "what": "bell at the primary school"
+  },
+  {
+   "at": 104,
+   "file": "E01-bicycle-bell.m4a",
+   "level": 0.6,
+   "what": "bicycle bell in the lane"
+  },
+  {
+   "at": 141,
+   "file": "E02-school-bell.m4a",
+   "level": 0.35,
+   "what": "detail: distant bell at the high school",
+   "muffle": 2000,
+   "duck": false
+  },
+  {
+   "at": 152,
+   "file": "E01-bicycle-bell.m4a",
+   "level": 0.7,
+   "what": "his bicycle bell"
+  },
+  {
+   "at": 180,
+   "file": "E01-bicycle-bell.m4a",
+   "level": 0.35,
+   "what": "detail: bicycle bell on the evening road",
+   "duck": false
+  },
+  {
+   "at": 213.4,
+   "file": "E25-guard-whistle-far.m4a",
+   "level": 1.0,
+   "what": "a guard's whistle far away at the exam gate",
+   "duck": false
+  },
+  {
+   "at": 220.1,
+   "file": "E26-exam-cheer.m4a",
+   "level": 1.4,
+   "what": "the parents cheer when the students go in",
+   "duck": false
+  },
+  {
+   "at": 226,
+   "file": "E03-metro-train.m4a",
+   "level": 0.8,
+   "what": "metro train comes in",
+   "length": 4.4
+  },
+  {
+   "at": 229,
+   "file": "E16-beijing-metro-doors.m4a",
+   "level": 0.72,
+   "what": "metro doors open, fully open at 233",
+   "length": 4.75
+  },
+  {
+   "at": 233.9,
+   "file": "E16-beijing-metro-doors.m4a",
+   "level": 0.8,
+   "what": "warning beeps before the doors close",
+   "from": 6.15,
+   "length": 1.2
+  },
+  {
+   "at": 235,
+   "file": "E16-beijing-metro-doors.m4a",
+   "level": 0.8,
+   "what": "metro doors close, shut at 237",
+   "from": 8.2,
+   "length": 2.7
+  },
+  {
+   "at": 237.3,
+   "file": "E03-metro-train.m4a",
+   "level": 0.8,
+   "what": "metro train leaves",
+   "from": 9.9
+  },
+  {
+   "at": 287,
+   "file": "E12-car-door-trunk.m4a",
+   "level": 0.7,
+   "what": "doors of the family car"
+  },
+  {
+   "at": 304.8,
+   "file": "E11-sliding-door.m4a",
+   "level": 0.4,
+   "what": "detail: door of the Beijing airport",
+   "duck": false
+  },
+  {
+   "at": 323,
+   "file": "E07-takeoff.m4a",
+   "level": 0.75,
+   "what": "take off"
+  },
+  {
+   "at": 347.5,
+   "file": "E08-landing.m4a",
+   "level": 0.8,
+   "what": "landing in Los Angeles"
+  },
+  {
+   "at": 359.5,
+   "file": "E11-sliding-door.m4a",
+   "level": 0.4,
+   "what": "detail: door of the Los Angeles airport",
+   "duck": false
+  },
+  {
+   "at": 446,
+   "file": "E11-sliding-door.m4a",
+   "level": 0.7,
+   "what": "supermarket door"
+  },
+  {
+   "at": 520.6,
+   "file": "E19-suitcase-into-car.m4a",
+   "level": 1.0,
+   "what": "suitcase is lifted into the van"
+  },
+  {
+   "at": 524.9,
+   "file": "E12-car-door-trunk.m4a",
+   "level": 1.0,
+   "what": "boot of the van closes",
+   "from": 1.9,
+   "length": 1.6
+  },
+  {
+   "at": 525.4,
+   "file": "E12-car-door-trunk.m4a",
+   "level": 1.0,
+   "from": 5.3,
+   "length": 1.6,
+   "what": "he gets into the van"
+  },
+  {
+   "at": 537.8,
+   "file": "E22-car-key-chirp.m4a",
+   "level": 0.7,
+   "what": "he gets the car key"
+  },
+  {
+   "at": 539.6,
+   "file": "E18-phone-camera-twice.m4a",
+   "level": 0.85,
+   "what": "his mother takes two photos"
+  },
+  {
+   "at": 546.2,
+   "file": "E18-phone-camera-twice.m4a",
+   "level": 0.85,
+   "length": 1.3,
+   "what": "his mother takes a photo of the two of them"
+  },
+  {
+   "at": 578,
+   "file": "E15-cable-car-bell.m4a",
+   "level": 0.85,
+   "what": "cable car bell"
+  },
+  {
+   "at": 700,
+   "file": "E22-car-key-chirp.m4a",
+   "level": 0.4,
+   "what": "detail: a car is locked in the parking lot",
+   "duck": false
+  },
+  {
+   "at": 780.5,
+   "file": "E21-hazard-ticking.m4a",
+   "level": 0.7,
+   "what": "hazard lights",
+   "length": 9.5,
+   "duck": false
+  },
+  {
+   "at": 792,
+   "file": "E20-tow-winch-chain.m4a",
+   "level": 0.9,
+   "what": "tow truck winch and chain"
+  },
+  {
+   "at": 809,
+   "file": "E18-phone-camera-twice.m4a",
+   "level": 0.5,
+   "what": "detail: photos in Washington",
+   "duck": false
+  },
+  {
+   "at": 821.8,
+   "file": "E22-car-key-chirp.m4a",
+   "level": 0.65,
+   "what": "key of the new car"
+  },
+  {
+   "at": 825,
+   "file": "E12-car-door-trunk.m4a",
+   "level": 0.8,
+   "what": "he gets into the new car"
+  },
+  {
+   "at": 846,
+   "file": "E18-phone-camera-twice.m4a",
+   "level": 0.5,
+   "what": "detail: photos in Hollywood",
+   "duck": false
+  },
+  {
+   "at": 876.3,
+   "file": "E27-two-cars-pass.m4a",
+   "level": 0.55,
+   "what": "the white and the dark car pass him, in front of him at 880.3 and 881.75",
+   "duck": false
+  },
+  {
+   "at": 962,
+   "file": "E10-applause.m4a",
+   "level": 0.65,
+   "what": "graduation applause"
+  },
+  {
+   "at": 970.2,
+   "file": "E18-phone-camera-twice.m4a",
+   "level": 0.45,
+   "what": "detail: photos at the graduation, between the applause",
+   "duck": false
+  },
+  {
+   "at": 972,
+   "file": "E10-applause.m4a",
+   "level": 0.45,
+   "what": "graduation applause again, softer"
+  },
+  {
+   "at": 1059,
+   "file": "E09-police-chirp.m4a",
+   "level": 0.6,
+   "what": "police chirp"
+  },
+  {
+   "at": 1089,
+   "file": "E13-steps-stone.m4a",
+   "level": 0.4,
+   "what": "detail: steps in the museum",
+   "duck": false
+  },
+  {
+   "at": 1106,
+   "file": "E04-ny-subway.m4a",
+   "level": 0.75,
+   "what": "subway comes in, may start softly at the end of the station hall"
+  },
+  {
+   "at": 1120,
+   "file": "E01-bicycle-bell.m4a",
+   "level": 0.3,
+   "what": "detail: bicycle bell in Central Park",
+   "duck": false
+  },
+  {
+   "at": 1257.8,
+   "file": "E19-suitcase-into-car.m4a",
+   "level": 0.8,
+   "what": "detail: suitcase into the car at his house"
+  },
+  {
+   "at": 1263.6,
+   "file": "E12-car-door-trunk.m4a",
+   "level": 1.0,
+   "what": "boot of his car closes",
+   "from": 1.9,
+   "length": 1.6
+  },
+  {
+   "at": 1264.5,
+   "file": "E12-car-door-trunk.m4a",
+   "level": 1.0,
+   "from": 5.3,
+   "length": 1.6,
+   "what": "he gets into his car"
+  },
+  {
+   "at": 1270.5,
+   "file": "E11-sliding-door.m4a",
+   "level": 0.4,
+   "what": "detail: door of the airport at night",
+   "duck": false
+  },
+  {
+   "at": 1348.95,
+   "file": "E26-platform-announcement.m4a",
+   "level": 0.5,
+   "duck": false,
+   "what": "the voice on the platform: the train comes in"
+  },
+  {
+   "at": 1349.4,
+   "file": "E05-japan-train.m4a",
+   "level": 0.5,
+   "length": 5.3,
+   "what": "commuter train comes in and brakes; the second half of the file, its leaving, is not used"
+  },
+  {
+   "at": 1354.55,
+   "file": "E27-platform-melody.m4a",
+   "level": 0.34,
+   "duck": false,
+   "what": "short melody while the doors are open"
+  },
+  {
+   "at": 1354.7,
+   "file": "E25-platform-doors.m4a",
+   "level": 0.45,
+   "duck": false,
+   "what": "doors open 1354.7 to 1356.0, chime, doors close 1359.0 to 1360.2"
+  },
+  {
+   "at": 1361.35,
+   "file": "E28-platform-departure.m4a",
+   "level": 0.5,
+   "what": "the train leaves"
+  },
+  {
+   "at": 1369,
+   "file": "E24-japan-crossing.m4a",
+   "level": 0.5,
+   "what": "crossing signal in Osaka, soft",
+   "duck": false
+  },
+  {
+   "at": 1410,
+   "file": "E17-japan-shop-door.m4a",
+   "level": 0.7,
+   "what": "shop door in the rain, distant",
+   "muffle": 4500,
+   "duck": false
+  },
+  {
+   "at": 1419,
+   "file": "E14-steps-snow.m4a",
+   "level": 0.6,
+   "what": "steps in snow"
+  },
+  {
+   "at": 1446,
+   "file": "E01-bicycle-bell.m4a",
+   "level": 0.3,
+   "what": "detail: bicycle bell on the Japanese campus",
+   "duck": false
+  },
+  {
+   "at": 1507,
+   "file": "E14-steps-snow.m4a",
+   "level": 0.6,
+   "what": "steps in snow"
+  },
+  {
+   "at": 1558,
+   "file": "E13-steps-stone.m4a",
+   "level": 0.4,
+   "what": "steps on stone"
+  },
+  {
+   "at": 1580,
+   "file": "E13-steps-stone.m4a",
+   "level": 0.4,
+   "what": "detail: steps at the castle",
+   "duck": false
+  },
+  {
+   "at": 1626,
+   "file": "E06-tram.m4a",
+   "level": 0.68,
+   "what": "tram passes with its bell"
+  },
+  {
+   "at": 1659,
+   "file": "E13-steps-stone.m4a",
+   "level": 0.4,
+   "what": "detail: steps between the storehouses",
+   "duck": false
+  }
+ ],
+ "doors": [
+  {
+   "at": 305.2,
+   "file": "S25-beijing-airport.m4a",
+   "level": 0.5,
+   "length": 2.4,
+   "what": "airport hall in Beijing, heard from outside"
+  },
+  {
+   "at": 359.9,
+   "file": "S26-la-airport.m4a",
+   "level": 0.5,
+   "length": 2.6,
+   "what": "airport hall in Los Angeles, heard from outside"
+  },
+  {
+   "at": 446.3,
+   "file": "S28-us-supermarket-inside.m4a",
+   "level": 0.7,
+   "length": 3,
+   "what": "supermarket, heard from outside",
+   "from": 1.5
+  },
+  {
+   "at": 1270.9,
+   "file": "S26-la-airport.m4a",
+   "level": 0.5,
+   "length": 2.6,
+   "what": "airport hall at night, heard from outside"
+  }
+ ]
+}
