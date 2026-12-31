@@ -1335,7 +1335,7 @@ body.journey-lit .v4-home .v4-film-frame {
 .dark .v4-home .v4-je-stage { background: linear-gradient(#171a1f 0%, #1b1f26 100%); }
 .v4-home .v4-je-layer { position: absolute; left: -4%; width: 108%; bottom: -20svh; pointer-events: none; will-change: transform, opacity; }
 .v4-home .v4-je-layer img { width: 100%; display: block; }
-.v4-home .v4-je-skyback { bottom: -20svh; }
+.v4-home .v4-je-skyback { bottom: -26svh; }
 .v4-home .v4-je-skyhiro { bottom: -34svh; }
 .v4-home .v4-je-person { width: 11%; left: 46.5%; bottom: 9svh; }
 .v4-home .v4-je-title {

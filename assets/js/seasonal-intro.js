@@ -413,7 +413,7 @@
         } else { m.fillText(text,x,y,row.right-row.left+2); }
       });
       var pix=m.getImageData(0,0,mask.width,mask.height).data;
-      var step=fs<32?.8:1.5, raw=[],max=clamp(fs*.068,1.05,5.2), x0=er.left-sr.left-pad, y0=er.top-sr.top-pad;
+      var step=fs<32?.8:1.5, raw=[],max=clamp(fs*.032,.55,2.6), x0=er.left-sr.left-pad, y0=er.top-sr.top-pad;
       // Each column must have material under its top, and adjacent similar
       // top values. No bridges across open spaces nor tall vertical stems.
       for(var x=1;x<mw-1;x+=step) {
@@ -430,8 +430,8 @@
         var a=raw[i-1].y,b=raw[i+1].y;
         var tol=fs<32?2.4:3.2;
         if((a===-999||Math.abs(a-p.y)>tol)&&(b===-999||Math.abs(b-p.y)>tol))return;
-        var d=prev?prev.mean*max:Math.min(max,clock/105*max*.3);
-        list.push({x:p.x,y:p.y,depth:mq.matches?max*.44:d,max:max*(.76+.24*rand()),index:i});
+        var d=prev?prev.mean*max:Math.min(max,clock/240*max*.18);
+        list.push({x:p.x,y:p.y,depth:mq.matches?max*.20:d,max:max*(.76+.24*rand()),index:i});
       });
       capRows.push({key:el.className,cols:list,mean:prev?prev.mean:0,step:step});
     });
@@ -439,7 +439,7 @@
   }
   function resetFlake(f,initial){
     f.x=rand()*W;f.y=initial?rand()*H:-8-rand()*50;
-    f.r=.55+Math.pow(rand(),2)*1.75;f.v=15+rand()*23;f.phase=rand()*6.283;f.a=.19+rand()*.37;f.wind=-4+rand()*9;
+    f.r=.95+Math.pow(rand(),2)*2.55;f.v=15+rand()*23;f.phase=rand()*6.283;f.a=.31+rand()*.43;f.wind=-4+rand()*9;
   }
   function deposit(f,oldY){
     if(!ready)return false;
@@ -453,7 +453,7 @@
         if(oldY<=surface&&f.y>=surface) {
           for(var k=Math.max(0,i-2);k<=Math.min(i+2,cols.length-1);k++){
             var n=cols[k],d=Math.abs(n.x-c.x);
-            if(d<4&&Math.abs(n.y-c.y)<2.4)n.depth=Math.min(n.max,n.depth+.085*(1-d/4)*f.r);
+            if(d<4&&Math.abs(n.y-c.y)<2.4)n.depth=Math.min(n.max,n.depth+.020*(1-d/4)*Math.min(f.r,1.5));
           }
           return true;
         }
@@ -467,7 +467,7 @@
       flakes.forEach(function(f){
         var oldY=f.y;
         f.x+=(f.wind+Math.sin(clock*.55+f.phase)*6)*dt;f.y+=f.v*dt;
-        if(f.x<-7)f.x=W+7;if(f.x>W+7)f.x=-7;
+        if(f.x<-9)f.x=W+9;if(f.x>W+9)f.x=-9;
         if(deposit(f,oldY)||f.y>H+8)resetFlake(f,false);
         ctx.fillStyle=rgba(239,243,249,f.a);
         ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,6.283);ctx.fill();
@@ -478,7 +478,7 @@
       row.cols.forEach(function(p){
         // Fine, near-invisible powder as well as visible flake impacts.
         // Slow and bounded: at most a few glyph-relative pixels after minutes.
-        if(!mq.matches)p.depth=Math.min(p.max,p.depth+dt*p.max/190);
+        if(!mq.matches)p.depth=Math.min(p.max,p.depth+dt*p.max/460);
         sum+=p.depth/p.max;
       });
       row.mean=row.cols.length?sum/row.cols.length:0;
@@ -486,7 +486,7 @@
       row.cols.forEach(function(p){
         if(p.depth<.16){last=null;return;}
         var a=p.depth/p.max;
-        ctx.fillStyle=rgba(224,231,241,.43+.47*Math.min(1,a*2));
+        ctx.fillStyle=rgba(224,231,241,.34+.36*Math.min(1,a*2));
         ctx.beginPath();
         if(last && p.index===last.index+1 && Math.abs(p.y-last.y)<2.8 && last.depth>.16){
           ctx.moveTo(last.x,last.y+.15);ctx.lineTo(last.x,last.y-last.depth);
@@ -566,10 +566,24 @@
       c.drawImage(limbTex,-wa*.6,-9,wa*1.2,len+20);if(far){c.fillStyle='rgba(49,62,92,.26)';c.fillRect(-wa,-10,2*wa,len+24);}
       c.restore();
     }
-    segment(s.hip,s.knee,62,41);segment(s.knee,s.foot,41,28);
+    segment(s.hip,s.knee,62,41);
+    // The shin brush extends slightly past its endpoint. Trim that excess at
+    // the hoof sole so the visible contact point and the projected stamp agree.
+    c.save();c.beginPath();c.rect(-1000,-1000,2000,1000+s.foot.y+soleY);c.clip();
+    segment(s.knee,s.foot,41,28);c.restore();
     c.save();c.translate(s.foot.x,s.foot.y);
     var hg=c.createLinearGradient(-14,-13,12,0);hg.addColorStop(0,far?'#555466':'#817168');hg.addColorStop(1,'#454a54');
     c.fillStyle=hg;c.beginPath();c.moveTo(-17,-4);c.quadraticCurveTo(-15,-16,-5,-18);c.lineTo(11,-13);c.lineTo(12,-2);c.quadraticCurveTo(-2,1,-17,-4);c.fill();c.restore();
+  }
+  // The hoof sole is the last quadratic in leg(): (12,-2), (-2,1), (-17,-4).
+  // Its lowest visible point is at u=3/8, relative to the foot origin.
+  // Keep the far-leg render offset and projection identical for print and shadow.
+  var farLegY=-11, soleU=3/8, soleV=1-soleU;
+  var soleX=12*soleV*soleV-4*soleV*soleU-17*soleU*soleU;
+  var soleY=-2*soleV*soleV+2*soleV*soleU-4*soleU*soleU;
+  function hoofContact(s,i,px,floor,unit){
+    return {x:px+(s.foot.x+soleX)*unit,
+            y:floor+(s.foot.y-420+(i<2?farLegY:0)+soleY)*unit};
   }
   var prevContacts=[false,false,false,false],lambStarted=false;
   function paintLamb(t){
@@ -586,15 +600,20 @@
     // Warm local window wash and cast shadow extending away from the lamp.
     shadow(gc,center+Math.sign(dx)*lambW*.15,floor+lambW*.012,lambW*.6,lambW*.067,.40);
     state.forEach(function(s,i){
-      var fx=px+s.foot.x*unit,fy=floor+(i<2?-lambW*.026:0);
+      var point=hoofContact(s,i,px,floor,unit),fx=point.x,fy=point.y;
       if(s.contact){
         shadow(gc,fx,fy,lambW*.055,lambW*.021,.51);
-        if(!prevContacts[i]&&lambStarted&&!mq.matches&&fx>0&&fx<W){tracks.push({x:fx,y:fy,born:clock,sz:lambW});if(tracks.length>64)tracks.shift();}
+        if(!prevContacts[i]&&lambStarted&&!mq.matches&&fx>0&&fx<W){
+          // The solver holds this projected point fixed throughout stance,
+          // so a stamp made on the first sampled contact is at touchdown.
+          // Store canvas coordinates once; never follow the moving animal.
+          tracks.push({x:fx,y:fy,born:clock-s.phase*period,unit:unit});
+        }
       }
       prevContacts[i]=s.contact;
     });lambStarted=true;
     ac.clearRect(0,0,550,470);ac.save();ac.translate(30,24);
-    ac.save();ac.translate(0,-11);leg(ac,state[0],true);leg(ac,state[1],true);ac.restore();
+    ac.save();ac.translate(0,farLegY);leg(ac,state[0],true);leg(ac,state[1],true);ac.restore();
     leg(ac,state[2],false);leg(ac,state[3],false);ac.drawImage(body,0,bob);
     ac.restore();
     // Directional illumination is clipped to the actual animal alpha.
@@ -605,12 +624,31 @@
     gc.drawImage(actor,px-30*unit,floor-444*unit,550*unit,470*unit);
   }
   function paintTracks(){
-    tracks=tracks.filter(function(p){return clock-p.born<16;});
+    var life=28;
+    tracks=tracks.filter(function(p){return clock-p.born<life;});
     tracks.forEach(function(p){
-      var a=.48*Math.pow(1-(clock-p.born)/16,1.35),s=p.sz/100;
-      ellipse(gc,p.x-1*s,p.y+.8*s,3.7*s,1.65*s,rgba(49,66,99,a));
-      ellipse(gc,p.x+2.2*s,p.y+1*s,2.3*s,1.25*s,rgba(52,65,98,a*.86));
-      ellipse(gc,p.x-.5*s,p.y+2.1*s,4.2*s,.7*s,rgba(184,200,226,a*.55));
+      var age=clamp((clock-p.born)/life,0,1);
+      // Fresh powder gradually fills the shallow hollow from its edges.
+      // Contrast and depression size diminish together; no hard stamped rim.
+      var fill=smooth(age),remaining=1-fill,u=p.unit;
+      var rx=13*u*(1-.58*fill),ry=4.8*u*(1-.48*fill);
+      var a=.46*Math.pow(remaining,1.45);
+      if(a<.002)return;
+      gc.save();gc.translate(p.x,p.y);gc.scale(rx,ry);
+      var g=gc.createRadialGradient(0,-.18,0,0,0,1);
+      g.addColorStop(0,rgba(45,60,89,a));
+      g.addColorStop(.50,rgba(57,73,101,a*.78));
+      g.addColorStop(1,rgba(57,73,101,0));
+      ellipse(gc,0,0,1,1,g);
+      // A subdued cleft between the two hoof lobes. Its detail disappears
+      // early as loose powder breaks the edges and fills the depression.
+      var cleft=a*(1-smooth(age*1.7));
+      ellipse(gc,-.34,-.06,.45,.58,rgba(43,57,88,cleft*.63));
+      ellipse(gc,.34,-.06,.45,.58,rgba(43,57,88,cleft*.63));
+      // Low-contrast snow inside the hollow grows inwards as the print fills.
+      var powder=.18*Math.sin(Math.PI*fill)*remaining;
+      ellipse(gc,0,.22,.80,.47,rgba(188,204,226,powder));
+      gc.restore();
     });
   }
   // Textured mound/snowman: paint once in a fixed-resolution cache, then
@@ -653,7 +691,7 @@
   function resize(){
     W=section.clientWidth;H=section.clientHeight;if(!W||!H)return;
     DPR=Math.min(2,window.devicePixelRatio||1);resizeCanvas(snow,ctx);resizeCanvas(ground,gc);
-    position();tracks=[];flakes=[];var count=clamp(Math.round(W*H/11500),32,100);
+    position();tracks=[];prevContacts=[false,false,false,false];lambStarted=false;flakes=[];var count=clamp(Math.round(W*H/11500),32,100);
     for(var i=0;i<count;i++){var f={};resetFlake(f,true);flakes.push(f);}
     if(ready||mq.matches)measureCaps();render(0);
   }
