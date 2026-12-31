@@ -12,7 +12,7 @@ publication:
   name: "International Conference on Quantitative Ethnography (ICQE) Proceedings, Springer Communications in Computer and Information Science (CCIS) vol. 3227, Chapter 16"
   pages: "231-246"
 peer_reviewed: true
-abstract: "A quantitative ethnography pilot study of how Japanese first-year undergraduates used ChatGPT during a 45-minute source-based English argumentative writing task, and which patterns of use were associated with higher- and lower-quality writing."
+abstract: "本研究是一项量化民族志试点研究，考察日本大学一年级学生在一项时长45分钟、基于给定材料的英语议论文写作任务中如何使用ChatGPT，以及哪些使用模式分别与较高和较低的写作质量相关。"
 summary: "What separated higher- from lower-quality writing was not how much students used GenAI, but what they connected it to: higher-quality writers organized AI use around reasoning and content generation, lower-quality writers around polishing and language support. Across all 16 participants, no one was observed checking AI output against the sources."
 tags:
   - Generative AI

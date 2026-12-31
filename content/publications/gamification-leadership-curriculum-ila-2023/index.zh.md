@@ -12,7 +12,7 @@ journal_cover: "media/covers/ila-global-2023.jpg"
 publication:
   name: "International Leadership Association (ILA) Global Conference"
 peer_reviewed: true
-abstract: "This project aim to conduct a systematic literature review from all peer-reivewed journal articles published from 2018 - 2022 on the topic of gamification and leadership studies curriculum"
+abstract: "本项目旨在对2018至2022年间发表的所有关于游戏化与领导力研究课程的同行评审期刊论文进行系统性文献综述。"
 tags:
   - Gamification
   - Leadership

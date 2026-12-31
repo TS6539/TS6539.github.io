@@ -11,7 +11,7 @@ type_label: "Accepted presentation"
 publication:
   name: "American Educational Research Association (AERA) 2027 Annual Meeting, Toronto"
 peer_reviewed: true
-abstract: "An accepted paper to be presented at the AERA 2027 Annual Meeting in Toronto (SIG-Research in Reading and Literacy), examining preservice teachers' reading lives and reading-identity networks through epistemic network analysis. Hao is the presenting author; Wang is a non-presenting co-author."
+abstract: "本论文已获美国教育研究协会（AERA）2027年多伦多年会阅读与读写素养研究特别兴趣小组接收，将在会上报告。研究运用认知网络分析方法，考察职前教师的阅读生活及其阅读者身份认同网络。"
 summary: "Accepted paper for the AERA 2027 Annual Meeting, Toronto (SIG-Research in Reading and Literacy). Hao is the presenting author; Wang is a non-presenting co-author."
 tags:
   - Literacy

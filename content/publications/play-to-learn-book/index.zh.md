@@ -8,7 +8,7 @@ publication_types: ["book"]
 journal_cover: "media/covers/play-to-learn-book.jpg"
 publication:
   name: "New Degree Press"
-abstract: "A practical book on using video games as a tool for learning a new language, drawing on game-based learning research and learner experience."
+abstract: "本书结合游戏式学习研究与学习者的实际经验，介绍如何利用电子游戏学习一门新语言，为读者提供实用指导。"
 summary: "A practical book on using video games as a tool for learning a new language, drawing on game-based learning research and learner experience."
 tags:
   - Game-Based Learning
