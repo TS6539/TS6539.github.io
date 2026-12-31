@@ -2,9 +2,9 @@
 (function(){var l=document.documentElement.lang;if(!/^(zh|ja)/.test(l))return;var k=l.slice(0,2);
 fetch('/translation-map.json?v=2').then(function(r){return r.json()}).then(function(m){
 var seen={};
-document.querySelectorAll('h1,h2,h3').forEach(function(e){
+document.querySelectorAll('h1,h2,h3,a').forEach(function(e){
 var t=e.textContent.trim().replace(/\s+/g,' ');var v=m[t]&&m[t][k];
-if(v&&!seen[t]){seen[t]=1;var d=document.createElement('div');
+if(v&&!seen[t]&&t.length>20){seen[t]=1;var d=document.createElement('div');
 d.textContent=v;d.style.cssText='font-size:.86em;opacity:.65;margin-top:2px;line-height:1.5;font-weight:400';
-e.appendChild(d);}});});})();
+e.parentNode.insertBefore(d,e.nextSibling);}});});})();
 </script>
