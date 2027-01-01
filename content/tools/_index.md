@@ -34,4 +34,6 @@ tools:
     summary: "A small flying game I made with AI. Fly over a warm sea, thread the clouds, log islands and sea life, and unlock planes and weather. Runs in your browser and saves nothing outside it. In English, Chinese and Japanese."
 ---
 
+![ ](/images/headers/tools.webp)
+
 Free browser tools I built for my own research work and now share. Everything runs in your browser; nothing is uploaded.

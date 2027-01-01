@@ -1489,3 +1489,6 @@ html[data-season-scene="lunar"] .season-canvas { display: none; }
 html[lang^="zh"] body{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;letter-spacing:.01em;line-height:1.85}
 html[lang^="zh"] h1,html[lang^="zh"] h2,html[lang^="zh"] h3{font-family:"Songti SC","STSong","SimSun","Noto Serif SC",serif;font-weight:600;letter-spacing:.04em}
 html[lang^="zh"] p{text-align:justify;text-justify:inter-ideograph}
+
+/* Section header images */
+main img[src*="/images/headers/"]{width:100%;height:180px;object-fit:cover;border-radius:10px;margin:.5rem 0 1.5rem;border:1px solid rgba(63,90,122,.18)}

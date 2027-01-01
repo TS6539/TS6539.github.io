@@ -19,3 +19,5 @@ banner:
   caption: ''
   image: ''
 ---
+
+![ ](/images/headers/publications.webp)
