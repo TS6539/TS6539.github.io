@@ -28,3 +28,5 @@ cascade:
       show_breadcrumb: true
 ---
 
+![ ](/images/headers/teaching.webp)
+

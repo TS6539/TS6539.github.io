@@ -10,5 +10,7 @@ cascade:
   show_date_updated: false
 ---
 
+![ ](/images/headers/projects.webp)
+
 
 我主持的研究项目，从学生如何与生成式人工智能共同学习，到广岛大学英语教育的指南工作。

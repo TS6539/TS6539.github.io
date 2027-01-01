@@ -10,6 +10,8 @@ cascade:
   show_date_updated: false
 ---
 
+![ ](/images/headers/projects.webp)
+
 
 Research projects I lead, from how students learn with generative AI to the guidelines work for English education at Hiroshima University.
 
