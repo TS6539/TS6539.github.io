@@ -33,3 +33,7 @@ cascade:
       show_breadcrumb: true
 ---
 
+
+## How I teach
+
+Teaching feeds my research. Preparing a writing course forced me to look closely at how AI actually works, and understanding prompting changed my own prompts and my research questions. I design courses the same way I design studies: students commit to their own criteria first, then meet the tool, then defend their choices. The goal is not to ban AI or to surrender to it, but to keep the student's judgment in charge.

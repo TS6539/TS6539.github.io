@@ -20,3 +20,7 @@ banner:
   image: ''
 ---
 
+
+## What connects this work
+
+Across games, simulation, and generative AI, my publications ask one question: in a designed learning environment, what does the learner still do, decide, and learn? Recent work examines AI feedback and revision in second language writing, authorship when AI is in the room, and how qualitative coding with generative AI should be calibrated and reported.
