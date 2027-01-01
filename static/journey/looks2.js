@@ -1688,7 +1688,7 @@ all(/s\/155/,function(s){var had=false;s.A=s.A.filter(function(a){if(a.n==='cn10
  s.A.push({act:[[0,'sc_teach'],[6.1,'sc_teach']],px:.5497,y:.7965,d:'p',cut:1,fade:0,idle:.3,pm:.1272});
  ['sc_kid1','sc_kid2','sc_kid3'].forEach(function(n,i){var g=G[n];s.A.push({act:[[0,n]],px:g.px,y:g.yv[0][1],d:'p',cut:1,fade:0,o:[.79,.80,.81][i]*1.12-.12,pm:g.pv[0][1],mv:g.mv,yv:g.yv,pv:g.pv});});});
 /* 7 --- the sharper backgrounds 260 to 264 (assets/journey-32/sharp/n__*.webp), all positions go on counting in the old size */
-window.J32SHARP=(window.J32SHARP||[]).concat(['n/B1n.webp','n/panhut.webp','n/historic.webp','n/q04litang.webp','n/subwayaut.webp']);
+window.J32SHARP=(window.J32SHARP||[]).concat(['n/B1n.webp','n/B3n.webp','n/panhut.webp','n/historic.webp','n/q04litang.webp','n/subwayaut.webp']);
 all(/^n\/panhut/,function(s){s.A.forEach(function(a){if(a.act&&a.act[0][1]==='pp_seller'){/* light of the new shop: cooler and a little brighter, the brown veil is gone */a.tint='rgb(192,188,180)';a.tone='contrast(1.05) saturate(.92)';}});});
 /* 11 --- 1:04 my father at the kite (271): he looks up, shades his eyes and points at the kite. He is drawn facing left, so he needs no mirror. */
 all(/^n\/B3n/,function(s){s.A.forEach(function(a){if(a.act&&a.act[0][1]==='kt_dad'){a.act=[[0,'kt_dad2']];a.dir=1;a.ph=5.5;a.cut=1;a.fade=0;a.idle=.3;}});});
