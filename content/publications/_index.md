@@ -20,6 +20,8 @@ banner:
   image: ''
 ---
 
+![ ](/images/headers/publications.webp)
+
 
 ## What connects this work
 
