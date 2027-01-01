@@ -1492,3 +1492,8 @@ html[lang^="zh"] p{text-align:justify;text-justify:inter-ideograph}
 
 /* Section header images */
 main img[src*="/images/headers/"]{width:100%;height:180px;object-fit:cover;border-radius:10px;margin:.5rem 0 1.5rem;border:1px solid rgba(63,90,122,.18)}
+
+/* Nav full width all languages, section cards */
+.navbar .container,.navbar .container-fluid{max-width:100%!important;width:100%}
+main h2{border-left:4px solid #3f5a7a;padding-left:.6rem;margin-top:2.2rem}
+main h3{background:rgba(63,90,122,.06);border:1px solid rgba(63,90,122,.14);border-radius:8px;padding:.55rem .8rem;margin-top:1.4rem}

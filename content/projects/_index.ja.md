@@ -10,6 +10,5 @@ cascade:
   show_date_updated: false
 ---
 
-![ ](/images/headers/projects.webp)
 
 生成AIとともに学ぶ学生の姿から、広島大学の英語教育ガイドラインの仕事まで、私が主導する研究プロジェクトです。

@@ -20,4 +20,3 @@ banner:
   image: ''
 ---
 
-![ ](/images/headers/publications.webp)

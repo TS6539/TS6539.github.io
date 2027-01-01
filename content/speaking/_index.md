@@ -95,6 +95,5 @@ medium_bio: "Tianshi Hao is a Specially Appointed Assistant Professor at Hiroshi
 invite: "To invite me to speak or to discuss a collaboration, email me at [tianshihao@hiroshima-u.ac.jp](mailto:tianshihao@hiroshima-u.ac.jp). For a talk or workshop, it helps to include the date, the audience, the format, and the length you have in mind."
 ---
 
-![ ](/images/headers/speaking.webp)
 
 I speak and run workshops on how students learn when generative AI is part of their writing, how universities can write workable AI guidelines, and how quantitative ethnography can make learning processes visible. I am also glad to join research teams that need an epistemic network analysis partner or support with AI-assisted evidence synthesis.
