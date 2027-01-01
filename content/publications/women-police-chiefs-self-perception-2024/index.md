@@ -14,7 +14,7 @@ publication_types: ["article-journal"]
 publication:
   name: "The Scholarship Without Borders Journal, 2(2)"
   pages: "3"
-peer_reviewed: true
+peer_reviewed: false
 tags:
   - Leadership
   - Gender

@@ -10,7 +10,7 @@ date: 2026-11-19
 topics:
   - kind: "Talk"
     title: "Writing with AI without losing the learner"
-    description: "When students can ask ChatGPT to draft, summarize and revise, what learning is still happening on their side? This talk draws on my study of Japanese first-year undergraduates writing source-based English arguments with ChatGPT, published in the ICQE 2026 proceedings. Using epistemic network analysis of their writing process, it shows which patterns of AI use went with stronger and weaker writing, and what that suggests for teaching and assessment."
+    description: "When students can ask ChatGPT to draft, summarize and revise, what learning is still happening on their side? This talk draws on my study of Japanese first-year undergraduates writing source-based English arguments with ChatGPT, published in the ICQE proceedings (Springer CCIS, 2027). Using epistemic network analysis of their writing process, it shows which patterns of AI use went with stronger and weaker writing, and what that suggests for teaching and assessment."
     suited: "language teachers, writing program staff, and faculty development audiences."
   - kind: "Talk"
     title: "Designing generative AI guidelines for university language programs"
@@ -29,8 +29,8 @@ formats: "Keynotes, guest lectures, workshops, and faculty development sessions,
 
 lectures:
   - org: "Hiroshima University"
-    date_label: "2026"
-    description: "Faculty development workshops on the digitalization of English education and AI literacy."
+    date_label: "February 2027"
+    description: "Scheduled: faculty development workshop on everyday AI tools for teaching, research, and daily work (FLaRE Educational Practice Report Meeting). First in the faculty development series on AI tools; earlier sessions are not listed as past talks."
   - org: "Johns Hopkins University"
     date_label: "Fall 2024"
     description: "Capstone: Current Leadership Issues. Advisor and guest lecturer. Advised one student through the methodology of a systematic review, covering searching, screening, and data extraction."
@@ -89,8 +89,8 @@ collaborations:
   - lead: "Co-authoring"
     text: "on generative AI in second language writing and learning."
 
-short_bio: "Tianshi Hao is a Specially Appointed Assistant Professor at Hiroshima University's Institute for Foreign Language Research and Education. He studies how students learn when generative AI is part of their writing, using quantitative ethnography and epistemic network analysis, and leads the development of generative AI guidelines for English education at Hiroshima."
-medium_bio: "Tianshi Hao is a Specially Appointed Assistant Professor at Hiroshima University's Institute for Foreign Language Research and Education in Japan. His research asks what learning still happens on the student's side when generative AI can draft, summarize, explain, and revise on demand, and how that learning can be traced in process data rather than in self-report alone. He works mainly with quantitative ethnography and epistemic network analysis, and also on AI-supported evidence synthesis. At Hiroshima he teaches writing with AI and leads the development of generative AI guidelines for English education. He holds a PhD from Pepperdine University and an MAT in TESOL from the University of Southern California."
+short_bio: "Tianshi Hao is a Specially Appointed Assistant Professor at Hiroshima University's Institute for Foreign Language Research and Education. He studies how students learn when generative AI is part of their writing, using quantitative ethnography and epistemic network analysis, and leads the evidence review behind the generative AI guidelines being developed for English education at Hiroshima."
+medium_bio: "Tianshi Hao is a Specially Appointed Assistant Professor at Hiroshima University's Institute for Foreign Language Research and Education in Japan. His research asks what learning still happens on the student's side when generative AI can draft, summarize, explain, and revise on demand, and how that learning can be traced in process data rather than in self-report alone. He works mainly with quantitative ethnography and epistemic network analysis, and also on AI-supported evidence synthesis. At Hiroshima he teaches writing with AI and leads the evidence review behind the generative AI guidelines being developed for English education. He holds a PhD from Pepperdine University and an MAT in TESOL from the University of Southern California."
 
 invite: "To invite me to speak or to discuss a collaboration, email me at [tianshihao@hiroshima-u.ac.jp](mailto:tianshihao@hiroshima-u.ac.jp). For a talk or workshop, it helps to include the date, the audience, the format, and the length you have in mind."
 ---

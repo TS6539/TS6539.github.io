@@ -33,13 +33,17 @@ sections:
       title: 'Research'
       subtitle: ''
       text: |-
-        My work follows three connected lines:
+        My work follows the same five lines used to group the publication list:
 
-        **AI in language education.** How generative AI changes the way students write, read, and learn in a second language, and how universities should respond, from classroom practice to institutional guidelines. A 2025 study in *Technology in Language Teaching & Learning* examined how university students used GenAI to prepare for the College English Test.
+        **Generative AI in Education and Writing.** How generative AI changes the way students write, read, and learn in a second language, and how universities should respond, from classroom practice to institutional guidelines. A 2025 study in *Technology in Language Teaching & Learning* examined how university students used GenAI to prepare for the College English Test.
 
-        **Quantitative ethnography.** Using epistemic network analysis (ENA) to trace learning and identity patterns in process data, including how learners interact with AI tools and what separates productive use from shortcut use. The ICQE 2026 chapter (Springer) uses ENA to map patterns of generative AI use during source-based writing.
+        **Quantitative Ethnography and Learning Analytics.** Using epistemic network analysis (ENA) to trace learning and identity patterns in process data, including how learners interact with AI tools and what separates productive use from shortcut use. The ICQE chapter (Springer CCIS, 2027) uses ENA to map patterns of generative AI use during source-based writing.
 
-        **Evidence synthesis.** Systematic reviews that map evidence across education and the social sciences, and AI-supported tools that make synthesis faster, including work on an NIH-funded project at Hyperthesis LLC.
+        **Evidence Synthesis and Systematic Reviews.** Systematic reviews that map evidence across education and the social sciences, and AI-supported tools that make synthesis faster, including work on an NIH-funded project at Hyperthesis LLC, and CALIBRA-Q on calibrating GenAI in qualitative coding.
+
+        **Games, Technology, and Learning.** Earlier work on games, simulation, and virtual worlds as designed learning environments, and what learners keep of their own judgment inside them.
+
+        **Other Collaborations.** Collaborative studies with colleagues in leadership, gender, and public health, where I contribute methods and analysis.
     design:
       columns: '1'
   - block: markdown
@@ -84,7 +88,7 @@ sections:
       title: 'Research impact'
       subtitle: ''
       text: |-
-        My work has been cited in 113 papers by researchers at 93 institutions in 36 countries. [See the Impact page](/impact/) for a map of the citing institutions and how the citations have grown over time.
+        [See the Impact page](/impact/) for where the work is cited and how citations have grown over time.
     design:
       columns: '1'
   - block: collection

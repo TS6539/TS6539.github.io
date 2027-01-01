@@ -101,7 +101,7 @@
     countries: {{ int $totals.countries }}
   };
   const CI_REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const CI_I18N = { playing: {{ i18n "site_map_playing" | jsonify }}, replay: {{ i18n "site_map_replay" | jsonify }}, citingAuthors: {{ i18n "site_map_citing_authors" | jsonify }}, citingPapers: {{ i18n "site_map_citing_papers" | jsonify }}, years: {{ i18n "site_map_years" | jsonify }}, to: {{ i18n "site_map_to" | jsonify }} };
+  const CI_I18N = { playing: {{ i18n "site_map_playing" | jsonify | safeJS }}, replay: {{ i18n "site_map_replay" | jsonify | safeJS }}, citingAuthors: {{ i18n "site_map_citing_authors" | jsonify | safeJS }}, citingPapers: {{ i18n "site_map_citing_papers" | jsonify | safeJS }}, years: {{ i18n "site_map_years" | jsonify | safeJS }}, to: {{ i18n "site_map_to" | jsonify | safeJS }} };
 
   function ciEscape(s) {
     return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -151,14 +151,18 @@
     countries: document.getElementById('ci-stat-countries')
   };
 
+  const ciTweenGen = new WeakMap();
   function ciTween(el, from, to, dur, done) {
     if (!el) { if (done) done(); return; }
+    const gen = (ciTweenGen.get(el) || 0) + 1; ciTweenGen.set(el, gen);
+    from = Math.max(0, from); to = Math.max(0, to);
     if (dur <= 0 || from === to) { el.textContent = to; if (done) done(); return; }
     const t0 = performance.now();
     (function frame(now) {
-      const t = Math.min(1, (now - t0) / dur);
+      if (ciTweenGen.get(el) !== gen) return;
+      const t = Math.max(0, Math.min(1, (now - t0) / dur));
       const e = 1 - Math.pow(1 - t, 3);
-      el.textContent = Math.round(from + (to - from) * e);
+      el.textContent = Math.max(0, Math.round(from + (to - from) * e));
       if (t < 1) requestAnimationFrame(frame);
       else if (done) done();
     })(t0);

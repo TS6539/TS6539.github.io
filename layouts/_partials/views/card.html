@@ -31,7 +31,7 @@
      and no hover lift anywhere on the site; the corner radius matches
      the site-wide small radius (--v3-radius, 6px ≈ rounded-md). */}}
 <div class="group bg-white/90 dark:bg-zinc-900/90 backdrop-blur-sm rounded-md ring-1 ring-zinc-900/5 dark:ring-white/10 overflow-hidden transition-colors duration-300 ease-out focus-within:ring-2 focus-within:ring-primary-500/50" role="article" aria-labelledby="card-title-{{ $item.File.UniqueID }}">
-    {{ if ne $item.Section "projects" }}
+    {{ if and (ne $item.Section "projects") $resource }}
     <!-- Image Section -->
     <div class="relative overflow-hidden aspect-[16/9] bg-gradient-to-br from-zinc-100 to-zinc-200 dark:from-zinc-800 dark:to-zinc-900">
       {{/* Award badge takes priority over trending — awards are higher-signal */}}

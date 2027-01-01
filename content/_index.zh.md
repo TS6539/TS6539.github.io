@@ -88,7 +88,7 @@ sections:
       title: 'Research impact'
       subtitle: ''
       text: |-
-        我的研究已被 36 个国家 93 家机构的研究者引用，共计 113 篇引用论文。[查看影响力页面](/zh/impact/)可查看引用机构的地图分布以及引用量逐年的增长。
+        [查看影响力页面](/zh/impact/)可查看引用机构的地图分布以及引用量逐年的增长。
     design:
       columns: '1'
   - block: collection

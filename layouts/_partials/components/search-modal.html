@@ -277,15 +277,15 @@
       activeFilter: null,
       availableFilters: [],
       allFilters: [],
-      trendingSearches: {{ site.Params.hugoblox.search.suggestions | default (slice "Search term 1" "Search term 2") | jsonify }},
+      trendingSearches: {{ site.Params.hugoblox.search.suggestions | default (slice "Search term 1" "Search term 2") | jsonify | safeJS }},
       pagefind: null,
       pagefindModulePath: window.hbb?.assetPaths?.pagefind ?? '/pagefind/pagefind.js',
       
       // i18n translations for content types
       typeLabels: {
-        'questions': {{ i18n "questions" | default "Questions" | jsonify }},
-        'faq': {{ i18n "faq" | default "FAQ" | jsonify }},
-        'docs': {{ i18n "docs" | default "Documentation" | jsonify }}
+        'questions': {{ i18n "questions" | default "Questions" | jsonify | safeJS }},
+        'faq': {{ i18n "faq" | default "FAQ" | jsonify | safeJS }},
+        'docs': {{ i18n "docs" | default "Documentation" | jsonify | safeJS }}
       },
       
       async init() {

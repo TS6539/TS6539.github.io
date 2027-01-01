@@ -1,7 +1,8 @@
 # Site-specific strings, Simplified Chinese. See i18n/en.yaml.
 
 # --- Homepage ---
-site_hero_question: "当 AI 可以随时起草、解释和修改时，学生那一侧还剩下什么学习？"
+site_hero_question: "表现与学习的分离：学生借助 AI 能产出的，多于他们独自能做到的。学生那一侧还剩下什么学习？"
+site_finding_line: "阻碍他们的并不是意愿，而是获取渠道。"
 site_selected_research: "代表性研究"
 site_download_cv: "下载简历"
 site_selected_publications: "代表性论文"
@@ -50,7 +51,7 @@ site_notes: "笔记"
 site_impact_disclosure: "引用作品指引用我发表成果的独立作品，数据合并自 OpenAlex 与 Google Scholar 并已去重；总数包含自引（113 篇中占 2 篇）。"
 site_peer_review_label: "同行评审"
 site_peer_review_line: "审阅稿件 45 篇 · 经 Web of Science 验证的评审 40 次 · AERA 评审人"
-site_policy_impact: "政策与实践影响：在广岛大学，我主持了外国语教育研究中心英语教育生成式人工智能指南背后的证据审查，以及介绍这些指南的教师发展活动。这些指南现已成为该中心各英语课程处理学生使用人工智能问题的框架。"
+site_policy_impact: "政策与实践影响：在广岛大学，我主持了外国语教育研究中心英语教育生成式人工智能指南背后的证据审查。这些指南仍在制定中（至 2026 财年），教师发展活动安排在 2026 财年末至 2027 财年。"
 site_citation_data_note: "引用数据：OpenAlex，按独立引用作品计数。"
 site_open_map: "在独立页面打开地图"
 site_ptl_aria: "按研究主线划分的发表时间线"
@@ -111,7 +112,7 @@ site_invite_text: "正在做相关的研究，或有兴趣在这个项目上合�
 site_invite_link: "给我发邮件"
 site_invite_period: "。"
 site_cover_alt: "{{ .Name }} 的封面"
-site_cpx_open: "打开论文"
+site_cpx_open: "可视化摘要"
 site_cpx_close: "关闭"
 
 # --- Citation map ---
@@ -146,3 +147,4 @@ site_season_welcome: "欢迎"
 site_season_line: "学有四时。"
 site_season_scroll: "向下滚动"
 site_season_cue_aria: "进入主页"
+site_season_field: "语言教育中的人工智能 · 广岛大学"

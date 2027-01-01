@@ -13,7 +13,7 @@ publication_types: ["article-journal"]
 publication:
   name: "The Scholarship Without Borders Journal, 2(1)"
   pages: "6"
-peer_reviewed: true
+peer_reviewed: false
 tags:
   - Gamification
   - Leadership

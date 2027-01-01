@@ -1,7 +1,8 @@
 # Site-specific strings, Japanese. See i18n/en.yaml.
 
 # --- Homepage ---
-site_hero_question: "AIが下書きも説明も推敲も担える時代に、学生の側にはどんな学びが残るのか。"
+site_hero_question: "パフォーマンスと学習の乖離：AIを使えば、学生は一人でできる以上のものを生み出せます。そのとき学生の側にはどんな学びが残るのか。"
+site_finding_line: "彼らを阻んでいたのは意欲ではなく、アクセスでした。"
 site_selected_research: "代表的な研究"
 site_download_cv: "CVをダウンロード"
 site_selected_publications: "代表的な論文"
@@ -50,7 +51,7 @@ site_notes: "ノート"
 site_impact_disclosure: "被引用作品とは、私の業績を引用した独立した作品で、OpenAlex と Google Scholar を統合し重複を除いたものです。総数には自己引用（113件中2件）が含まれます。"
 site_peer_review_label: "査読"
 site_peer_review_line: "査読原稿45件 ・ Web of Science で確認された査読40件 ・ AERA 査読者"
-site_policy_impact: "政策と実践へのインパクト：広島大学では、外国語教育研究センターの英語教育における生成AIガイドラインの根拠となったエビデンスレビューと、それを紹介するFDセッションを担当しました。このガイドラインは現在、センターの英語科目全体で学生のAI利用を扱う際の枠組みとなっています。"
+site_policy_impact: "政策と実践へのインパクト：広島大学では、外国語教育研究センターの英語教育における生成AIガイドラインの根拠となったエビデンスレビューを担当しました。このガイドラインは現在も策定中であり（2026年度まで）、FDは2026年度末から2027年度にかけて行われます。"
 site_citation_data_note: "引用データ：OpenAlex、引用文献の数で集計。"
 site_open_map: "地図を専用ページで開く"
 site_ptl_aria: "研究ライン別の業績タイムライン"
@@ -111,7 +112,7 @@ site_invite_text: "関連する研究をされている方、あるいはこの�
 site_invite_link: "メールでご連絡ください"
 site_invite_period: "。"
 site_cover_alt: "{{ .Name }}の表紙"
-site_cpx_open: "論文を開く"
+site_cpx_open: "ビジュアル要約"
 site_cpx_close: "閉じる"
 
 # --- Citation map ---
@@ -146,3 +147,4 @@ site_season_welcome: "ようこそ"
 site_season_line: "学びにも季節がある。"
 site_season_scroll: "スクロール"
 site_season_cue_aria: "ホームページへ進む"
+site_season_field: "言語教育におけるAI · 広島大学"

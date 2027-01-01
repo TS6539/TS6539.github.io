@@ -53,7 +53,7 @@
     {{- $b := replaceRE "^\\*\\*[^*]+\\*\\*\\s*" "" . -}}
     {{- $rItems = $rItems | append (dict "title" $t "body" $b) -}}
   {{- end -}}
-  {{- $rOK = eq (len $rItems) 3 -}}
+  {{- $rOK = ge (len $rItems) 3 -}}
   {{- range $rItems }}{{ if not .title }}{{ $rOK = false }}{{ end }}{{ end -}}
 {{- end -}}
 
@@ -99,6 +99,7 @@
           <p class="v4-role v4-hero-item">{{ $profile.role }}{{ with $profile.postnominals }}, {{ delimit . ", " }}{{ end }}</p>
           <p class="v4-tagline v4-hero-item">{{ site.Params.hugoblox.identity.tagline }}</p>
           <p class="v4-hero-question v4-hero-item">{{ i18n "site_hero_question" }}</p>
+          <blockquote class="v4-finding v4-hero-item">{{ i18n "site_finding_line" }}</blockquote>
           <div class="v4-hero-actions v4-hero-item">
             {{/* Contact row. History: the 2026-11-19 brief made
                  Download CV the single filled pill with "Discuss a
@@ -120,7 +121,7 @@
                  data/authors/me.yaml, unchanged. */}}
             <a class="v4-pill v4-pill--filled" href="{{ "publications/" | relLangURL }}">{{ i18n "site_selected_research" }}</a>
             <a class="v4-pill" href="{{ "uploads/resume.pdf" | relURL }}">{{ i18n "site_download_cv" }}</a>
-            <a class="v4-pill v4-pill" href="{{ "speaking/#research-collaboration" | relURL }}">{{ i18n "site_discuss_idea" }}</a>
+            <a class="v4-pill v4-pill" href="{{ "speaking/#research-collaboration" | relLangURL }}">{{ i18n "site_discuss_idea" }}</a>
             <nav class="v4-icon-row" aria-label="{{ i18n "site_contact_profiles" }}">
               {{- range $profile.links }}
               {{- $isUni := strings.Contains .url "hiroshima-u.ac.jp" }}
@@ -221,7 +222,7 @@
 
   {{/* ================= 2. NUMBERS BAND ================= */}}
   <div class="v4-wrap">
-    <a class="v4-band v4-reveal" href="{{ "/publications/" | relURL }}#impact" aria-label="{{ i18n "site_band_aria" }}">
+    <a class="v4-band v4-reveal" href="{{ "publications/" | relLangURL }}#impact" aria-label="{{ i18n "site_band_aria" }}">
       <div class="v4-band-inner">
         <div class="v4-fig"><span class="v4-num" data-count="{{ $totals.citing_papers }}">{{ $totals.citing_papers }}</span><span class="v4-fig-label">{{ i18n "site_citing_papers" }}</span></div>
         <div class="v4-fig"><span class="v4-num" data-count="{{ $totals.institutions }}">{{ $totals.institutions }}</span><span class="v4-fig-label">{{ i18n "site_institutions" }}</span></div>
@@ -267,7 +268,7 @@
         <p class="v4-kicker">{{ i18n "site_kicker_speaking" }}</p>
       </header>
       <div class="v4-prose v4-reveal">{{ . | markdownify }}</div>
-      <p class="v4-reveal"><a class="v4-more" href="{{ "/speaking/" | relURL }}">{{ i18n "site_speaking_more" }} <span aria-hidden="true">→</span></a></p>
+      <p class="v4-reveal"><a class="v4-more" href="{{ "speaking/" | relLangURL }}">{{ i18n "site_speaking_more" }} <span aria-hidden="true">→</span></a></p>
     </div>
   </section>
   {{- end }}
@@ -300,7 +301,7 @@
         </div>
       </article>
       {{- end }}
-      <p class="v4-allpubs v4-reveal"><a class="v4-more" href="{{ "/publications/" | relURL }}">{{ i18n "site_all_publications" }} <span aria-hidden="true">→</span></a></p>
+      <p class="v4-allpubs v4-reveal"><a class="v4-more" href="{{ "publications/" | relLangURL }}">{{ i18n "site_all_publications" }} <span aria-hidden="true">→</span></a></p>
     </div>
   </section>
   {{- end }}

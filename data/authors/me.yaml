@@ -16,7 +16,7 @@ role: Specially Appointed Assistant Professor
 bio: |
   Tianshi Hao is a Specially Appointed Assistant Professor at the Institute for Foreign Language Research and Education, Hiroshima University, Japan. He works across second language writing, the learning sciences, and learning analytics. His research asks what learning still happens on the student’s side when generative AI can draft, summarize, explain, and revise on demand, and how that learning can be traced in process data rather than in self-report alone. His primary methods are quantitative ethnography and epistemic network analysis. A further strand of his work is systematic reviews and AI-supported evidence synthesis.
 
-  At Hiroshima he teaches English courses in which students learn to write with AI, and he leads the development of generative AI guidelines for English education. He holds a PhD in Global Leadership and Change from Pepperdine University (2024), where his research focused on educational technology and virtual leadership. He also holds an MAT in TESOL from the University of Southern California (2020). He is the author of Play to Learn: Use Video Games to Learn a New Language (2020).
+  At Hiroshima he teaches English courses in which students learn to write with AI, and he leads the evidence review behind the generative AI guidelines being developed for English education. He holds a PhD in Global Leadership and Change from Pepperdine University (2024), where his research focused on educational technology and virtual leadership. He also holds an MAT in TESOL from the University of Southern California (2020). He is the author of Play to Learn: Use Video Games to Learn a New Language (2020).
 
 affiliations:
   - name: Hiroshima University
@@ -61,6 +61,11 @@ education:
     summary: |
       Master of Arts in Teaching, Teaching English to Speakers of Other
       Languages, with a supervised student-teaching placement in California.
+  - degree: BA in Business English
+    institution: Beijing Institute of Fashion Technology
+    end: 2019-12-31
+    summary: |
+      Bachelor of Arts in Business English, Beijing, China.
 
 experience:
   - role: Specially Appointed Assistant Professor
@@ -72,8 +77,8 @@ experience:
       students, faculty and staff. With subject instructors, develop
       curricula, materials and assessments for the online Communication
       Basics and Communication Exercises courses; observe tenure-track
-      faculty classes and provide feedback. Lead the development of
-      generative AI guidelines for English education, and organize
+      faculty classes and provide feedback. Lead the evidence review behind the
+      generative AI guidelines being developed for English education, and organize
       faculty development workshops on the digitalization of English
       education and AI literacy. Research programme: generative AI in
       second language writing and learning processes, studied with
@@ -93,8 +98,9 @@ experience:
     start: 2024-06-01
     end: 2024-12-31
     summary: |
-      Graduate assistantship in the Graduate School of Education and
-      Psychology.
+      Built and maintained the website of the NSF-funded Asset-Based
+      Learning Communities (ABLE) project (led by Dr. Eric Hamilton),
+      sharing its research and resources without outsourcing costs.
   - role: Graduate Assistant, Dissertation Support and APA Review
     org: Pepperdine University
     start: 2023-03-01

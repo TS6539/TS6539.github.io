@@ -3,7 +3,8 @@
 # The en values reproduce the previously hardcoded wording exactly.
 
 # --- Homepage (layouts/landing/list.html) ---
-site_hero_question: "What learning still happens on the student’s side when AI can draft, explain, and revise on demand?"
+site_hero_question: "Performance–learning divergence: students can produce more with AI than they can do alone. What learning still happens on the student’s side?"
+site_finding_line: "What held them back was not willingness. It was access."
 site_selected_research: "Selected research"
 site_download_cv: "Download CV"
 site_selected_publications: "Selected publications"
@@ -52,7 +53,7 @@ site_notes: "Notes"
 site_impact_disclosure: "Citing works are unique works that cite my publications, merged from OpenAlex and Google Scholar and deduplicated; the total includes self-citations (2 of 113)."
 site_peer_review_label: "Peer review"
 site_peer_review_line: "45 manuscripts · 40 verified reviews (Web of Science) · AERA reviewer"
-site_policy_impact: "Policy & practice impact: At Hiroshima University, I led the evidence review behind the Institute for Foreign Language Research and Education's generative AI guidelines for English education, and the faculty development sessions that introduced them. The guidelines now frame how English courses across the institute handle student AI use."
+site_policy_impact: "Policy & practice impact: At Hiroshima University, I led the evidence review behind the Institute for Foreign Language Research and Education's generative AI guidelines for English education. The guidelines are still being developed through FY2026, ahead of faculty development at the end of FY2026 and into FY2027."
 site_citation_data_note: "Citation data: OpenAlex, counted by distinct citing work."
 site_open_map: "Open the map on its own page"
 site_ptl_aria: "Publications timeline by research line"
@@ -115,7 +116,7 @@ site_invite_text: "Working on something related, or interested in collaborating 
 site_invite_link: "Email me"
 site_invite_period: "."
 site_cover_alt: "Cover of {{ .Name }}"
-site_cpx_open: "Open the paper"
+site_cpx_open: "Visual summary"
 site_cpx_close: "Close"
 
 # --- Citation map (citation_map.html) ---
@@ -150,3 +151,4 @@ site_season_welcome: "Welcome"
 site_season_line: "Learning takes its seasons."
 site_season_scroll: "Scroll"
 site_season_cue_aria: "Continue to homepage"
+site_season_field: "AI in language education · Hiroshima University"

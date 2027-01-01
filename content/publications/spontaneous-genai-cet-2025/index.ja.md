@@ -16,7 +16,7 @@ tags:
   - Generative AI
   - Language Learning
 research_line: ai-l2-writing
-featured: false
+featured: true
 hugoblox:
   ids:
     doi: "10.29140/tltl.v7n3.102640"

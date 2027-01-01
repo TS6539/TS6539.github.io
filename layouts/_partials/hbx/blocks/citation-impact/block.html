@@ -120,14 +120,14 @@
     <h3>{{ i18n "site_ci_peer_title" }}</h3>
     <p class="ci-intro-line">{{ i18n "site_ci_reviewer_for" }}</p>
     <div class="ci-chips">
-      <span class="ci-chip">TESOL Journal</span>
+      <span class="ci-chip">Discover Medicine</span>
       <span class="ci-chip">Education and Information Technologies</span>
-      <span class="ci-chip">English Teaching &amp; Learning</span>
-      <span class="ci-chip">Scientometrics</span>
       <span class="ci-chip">Humanities and Social Sciences Communications</span>
       <span class="ci-chip">International Journal of Human-Computer Interaction</span>
-      <span class="ci-chip">Frontiers in Psychology</span>
-      <span class="ci-chip">Frontiers in Education</span>
+      <span class="ci-chip">International Journal of Information and Education Technology</span>
+      <span class="ci-chip">Research on Preschool and Primary Education</span>
+      <span class="ci-chip">International Journal of Serious Games</span>
+      <span class="ci-chip">The Scholarship Without Borders Journal</span>
     </div>
     <div class="ci-stats2">
       <div class="ci-stat2"><b class="ci-count" data-target="45">45</b><span>{{ i18n "site_manuscripts_reviewed" }}</span></div>
@@ -156,9 +156,9 @@
       data: {
         labels: cy.map(function (d) { return d.year; }),
         datasets: [
-          { type: 'bar', label: {{ i18n "site_ci_chart_citations" | jsonify }}, data: cy.map(function (d) { return d.count; }),
+          { type: 'bar', label: {{ i18n "site_ci_chart_citations" | jsonify | safeJS }}, data: cy.map(function (d) { return d.count; }),
             backgroundColor: 'rgba(63,90,122,0.85)', borderRadius: { topLeft: 4, topRight: 4, bottomLeft: 0, bottomRight: 0 }, maxBarThickness: 48, yAxisID: 'y' },
-          { type: 'line', label: {{ i18n "site_ci_chart_cumulative" | jsonify }}, data: cy.map(function (d) { return d.cumulative; }),
+          { type: 'line', label: {{ i18n "site_ci_chart_cumulative" | jsonify | safeJS }}, data: cy.map(function (d) { return d.cumulative; }),
             borderColor: lineColor, backgroundColor: 'rgba(63,90,122,0.10)', fill: true, pointBackgroundColor: lineColor,
             pointBorderColor: '#ffffff', pointBorderWidth: 1.5, pointRadius: 3, tension: 0.35, yAxisID: 'y1' }
         ]
@@ -173,8 +173,8 @@
         },
         scales: {
           x: { grid: { display: false } },
-          y: { beginAtZero: true, ticks: { precision: 0 }, title: { display: true, text: {{ i18n "site_ci_chart_y" | jsonify }} } },
-          y1: { beginAtZero: true, position: 'right', grid: { drawOnChartArea: false }, ticks: { precision: 0 }, title: { display: true, text: {{ i18n "site_ci_chart_cumulative" | jsonify }} } }
+          y: { beginAtZero: true, ticks: { precision: 0 }, title: { display: true, text: {{ i18n "site_ci_chart_y" | jsonify | safeJS }} } },
+          y1: { beginAtZero: true, position: 'right', grid: { drawOnChartArea: false }, ticks: { precision: 0 }, title: { display: true, text: {{ i18n "site_ci_chart_cumulative" | jsonify | safeJS }} } }
         }
       }
     });

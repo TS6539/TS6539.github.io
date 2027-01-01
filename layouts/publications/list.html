@@ -124,7 +124,7 @@
   <section class="ptl" id="ptl" aria-label="{{ i18n "site_ptl_aria" }}">{{ if eq site.Language.Lang "en" }}<noscript><p>{{ $ptlWord }} works since {{ $ptlY0 }} are listed below by research area.</p></noscript>{{ else }}<noscript><p>{{ i18n "site_ptl_noscript" (dict "Count" $ptlN "Year" $ptlY0) }}</p></noscript>{{ end }}</section>
   <script type="application/json" id="ptl-data">{{ $ptlData | jsonify | safeJS }}</script>
   {{ $ptlY1 := 0 }}{{ range $ptlData }}{{ if gt .y $ptlY1 }}{{ $ptlY1 = .y }}{{ end }}{{ end }}
-  {{ if ne site.Language.Lang "en" }}<script>window.PTL_I18N = { themes: { collab: {{ i18n "site_ptl_theme_collab" | jsonify }}, main: {{ i18n "site_ptl_theme_main" | jsonify }}, lead: {{ i18n "site_ptl_theme_lead" | jsonify }} }, mainShort: {{ i18n "site_ptl_theme_main_short" | jsonify }}, svgAria: {{ i18n "site_ptl_svg_aria" (dict "Count" $ptlN "Y0" $ptlY0 "Y1" $ptlY1) | jsonify }}, svgAriaPhone: {{ i18n "site_ptl_svg_aria_phone" (dict "Count" $ptlN "Y0" $ptlY0 "Y1" $ptlY1) | jsonify }}, skip: {{ i18n "site_ptl_skip" | jsonify }}, replay: {{ i18n "site_ptl_replay" | jsonify }} };</script>{{ end }}
+  {{ if ne site.Language.Lang "en" }}<script>window.PTL_I18N = { themes: { collab: {{ i18n "site_ptl_theme_collab" | jsonify | safeJS }}, main: {{ i18n "site_ptl_theme_main" | jsonify | safeJS }}, lead: {{ i18n "site_ptl_theme_lead" | jsonify | safeJS }} }, mainShort: {{ i18n "site_ptl_theme_main_short" | jsonify | safeJS }}, svgAria: {{ i18n "site_ptl_svg_aria" (dict "Count" $ptlN "Y0" $ptlY0 "Y1" $ptlY1) | jsonify | safeJS }}, svgAriaPhone: {{ i18n "site_ptl_svg_aria_phone" (dict "Count" $ptlN "Y0" $ptlY0 "Y1" $ptlY1) | jsonify | safeJS }}, skip: {{ i18n "site_ptl_skip" | jsonify | safeJS }}, replay: {{ i18n "site_ptl_replay" | jsonify | safeJS }} };</script>{{ end }}
   {{- with resources.Get "js/ptl.js" }}<script src="{{ (. | resources.Minify).RelPermalink }}"></script>{{ end }}
 </div>
 
@@ -138,7 +138,8 @@
     {{ $items := where $.Pages "Params.research_line" .key }}
     {{ if $items }}
       {{ partial "functions/render_view" (dict "fragment" "start" "page" $block "item" $block "view" $view "config" $config) }}
-      <h2 class="pub-group-title">{{ .title }}</h2>
+      <details class="pub-group"{{ if eq .key "ai-l2-writing" }} open{{ end }}>
+      <summary><h2 class="pub-group-title" style="display:inline">{{ .title }} ({{ len $items }})</h2></summary>
       {{ range $index, $item := $items.ByDate.Reverse }}
         {{/* Items render through the view partial directly (not
              render_view) so the hub can pass "hub" true: the citation
@@ -147,6 +148,7 @@
              render_view, so the group containers are unchanged. */}}
         {{ partial (printf "views/%s" $view) (dict "page" . "item" . "index" $index "config" $config "hub" true) }}
       {{ end }}
+      </details>
       {{ partial "functions/render_view" (dict "fragment" "end" "page" $block "item" $block "view" $view) }}
     {{ end }}
   {{ end }}

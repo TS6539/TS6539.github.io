@@ -88,7 +88,7 @@ sections:
       title: 'Research impact'
       subtitle: ''
       text: |-
-        私の研究は、36か国93機関の研究者による113本の論文に引用されています。[インパクトページ](/ja/impact/)では、引用機関の地図と、引用の年ごとの推移をご覧いただけます。
+        [インパクトページ](/ja/impact/)では、引用機関の地図と、引用の年ごとの推移をご覧いただけます。
     design:
       columns: '1'
   - block: collection
