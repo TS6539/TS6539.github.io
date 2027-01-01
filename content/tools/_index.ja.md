@@ -34,5 +34,8 @@ tools:
 
 ![ ](/images/headers/tools.webp)
 
+<p class="section-standfirst">Small tools that guide research step by step.</p>
+
+
 
 自分の研究のために作り、今は公開している無料のブラウザツールです。すべてブラウザ内で動作し、何もアップロードされません。

@@ -36,5 +36,8 @@ tools:
 
 ![ ](/images/headers/tools.webp)
 
+<p class="section-standfirst">Small tools that guide research step by step.</p>
+
+
 
 Free browser tools I built for my own research work and now share. Everything runs in your browser; nothing is uploaded.

@@ -12,6 +12,9 @@ cascade:
 
 ![ ](/images/headers/projects.webp)
 
+<p class="section-standfirst">Questions I am working on now.</p>
+
+
 
 Research projects I lead, from how students learn with generative AI to the guidelines work for English education at Hiroshima University.
 

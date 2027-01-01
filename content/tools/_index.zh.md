@@ -34,5 +34,8 @@ tools:
 
 ![ ](/images/headers/tools.webp)
 
+<p class="section-standfirst">Small tools that guide research step by step.</p>
+
+
 
 我为自己的研究工作开发、现与大家分享的免费浏览器工具。一切都在您的浏览器中运行；不上传任何内容。

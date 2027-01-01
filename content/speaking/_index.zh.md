@@ -92,5 +92,8 @@ invite: "如需邀请我演讲或探讨合作，请发邮件至 [tianshihao@hiro
 
 ![ ](/images/headers/speaking.webp)
 
+<p class="section-standfirst">Talks, workshops, and collaboration.</p>
+
+
 
 我围绕以下主题演讲并主持工作坊：当生成式人工智能参与学生写作时学生如何学习；大学如何制定可行的人工智能指南；以及定量民族志如何让学习过程变得可见。我也乐意加入需要认知网络分析合作伙伴或人工智能辅助证据综合支持的研究团队。

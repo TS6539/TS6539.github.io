@@ -35,6 +35,9 @@ cascade:
 
 ![ ](/images/headers/teaching.webp)
 
+<p class="section-standfirst">Courses, curriculum, and faculty development.</p>
+
+
 
 ## How I teach
 

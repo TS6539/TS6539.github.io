@@ -97,5 +97,8 @@ invite: "To invite me to speak or to discuss a collaboration, email me at [tians
 
 ![ ](/images/headers/speaking.webp)
 
+<p class="section-standfirst">Talks, workshops, and collaboration.</p>
+
+
 
 I speak and run workshops on how students learn when generative AI is part of their writing, how universities can write workable AI guidelines, and how quantitative ethnography can make learning processes visible. I am also glad to join research teams that need an epistemic network analysis partner or support with AI-assisted evidence synthesis.

@@ -12,5 +12,8 @@ cascade:
 
 ![ ](/images/headers/projects.webp)
 
+<p class="section-standfirst">Questions I am working on now.</p>
+
+
 
 生成AIとともに学ぶ学生の姿から、広島大学の英語教育ガイドラインの仕事まで、私が主導する研究プロジェクトです。

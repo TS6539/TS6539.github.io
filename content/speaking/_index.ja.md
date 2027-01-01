@@ -92,5 +92,8 @@ invite: "講演のご依頼や共同研究のご相談は、[tianshihao@hiroshim
 
 ![ ](/images/headers/speaking.webp)
 
+<p class="section-standfirst">Talks, workshops, and collaboration.</p>
+
+
 
 生成AIが学生のライティングの一部となる中で学生がどう学ぶのか、大学が実効性のあるAIガイドラインをどう書けるのか、そして量的エスノグラフィーが学習プロセスをどう可視化できるのかについて、講演やワークショップを行っています。エピステミック・ネットワーク分析のパートナーや、AI支援のエビデンス統合のサポートを必要とする研究チームに加わることも歓迎しています。

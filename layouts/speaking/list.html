@@ -13,6 +13,7 @@
     <div class="plist-intro">{{ . }}</div>
     {{- end }}
   </header>
+  <nav class="spk-anchors"><a href="#topics">{{ i18n "site_spk_topics" }}</a><a href="#past-talks">{{ i18n "site_spk_past" }}</a><a href="#research-collaboration">{{ i18n "site_spk_collaboration" }}</a><a href="#organizers">{{ i18n "site_spk_organizers" }}</a></nav>
 
   {{/* Organizer CTAs at the top (2026-12-20, dot review): invite and
        collaboration entry points before the talk catalog. */}}
@@ -22,7 +23,7 @@
   </div>
 
   {{- with .Params.topics }}
-  <section class="spk-section">
+  <section class="spk-section" id="topics">
     <h2 class="v4-kicker spk-label">{{ i18n "site_spk_topics" }}</h2>
     <div class="plist">
       {{ range . }}
@@ -49,7 +50,7 @@
   {{- end }}
 
   {{- with .Params.lectures }}
-  <section class="spk-section">
+  <section class="spk-section" id="past-talks">
     <h2 class="v4-kicker spk-label">{{ i18n "site_spk_past" }}</h2>
     <div class="plist">
       {{ range . }}
@@ -110,7 +111,7 @@
   </section>
   {{- end }}
 
-  <section class="spk-section">
+  <section class="spk-section" id="organizers">
     <h2 class="v4-kicker spk-label">{{ i18n "site_spk_organizers" }}</h2>
     <h3 class="spk-sub">{{ i18n "site_spk_short_bio" }}</h3>
     <p class="spk-body">{{ .Params.short_bio }}</p>

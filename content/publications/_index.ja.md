@@ -21,3 +21,6 @@ banner:
 
 ![ ](/images/headers/publications.webp)
 
+<p class="section-standfirst">Selected work first, then the complete record.</p>
+
+
