@@ -1542,21 +1542,181 @@ main h3{font-size:20px;margin-top:1.4rem}
 @media(max-width:640px){.v5-places-strip{flex-direction:column}.v5-portrait-gold img{box-shadow:8px 8px 0 rgba(173,130,68,.28)}}
 @media(prefers-reduced-motion:reduce){.v5-portrait-gold img,.v5-places-strip{animation:none}}
 
-/* Claude redesign below opening */
-.v4-home{font-family:"Source Sans 3","Source Sans Pro",-apple-system,"Segoe UI",sans-serif}
-.v4-home h1,.v4-home h2,.v4-home h3,.claude-h{font-family:Gentium,"Gentium Plus",Georgia,"Songti SC",serif}
-.claude-section{padding:64px 0;border-top:1px solid rgba(182,154,96,.35)}
-.claude-h{font-size:clamp(28px,4vw,44px);line-height:1.15;margin:.2em 0 .6em;color:#263139}
-.claude-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
-.claude-card{background:#fcfdfe;border:1px solid #e3e0d5;border-radius:10px;padding:24px;transition:transform .35s ease,box-shadow .35s ease}
-.claude-card:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(38,49,57,.12)}
-.claude-card span{color:#b8432f;font-weight:700}.claude-card em{color:#8a6d2f}
-.claude-door-wrap{display:grid;grid-template-columns:140px 1fr;gap:36px;align-items:center}
-.claude-door{width:120px;height:220px;background:#b8432f;border-radius:6px 6px 0 0;position:relative;box-shadow:inset 0 0 0 6px rgba(0,0,0,.12)}
-.claude-door span{position:absolute;right:16px;top:110px;width:12px;height:12px;border-radius:50%;background:#d9a84a}
-.claude-window{width:140px;height:170px;background:#263139;display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:10px;border-radius:6px}
-.claude-window span{background:#f2c96b;animation:claudeGlow 3s ease-in-out infinite alternate}
-@keyframes claudeGlow{from{opacity:.75}to{opacity:1}}
-.claude-topics{line-height:1.9}
-@media(max-width:640px){.claude-door-wrap{grid-template-columns:1fr}.claude-door{height:120px}.claude-section{padding:40px 0}}
-@media(prefers-reduced-motion:reduce){.claude-card,.claude-window span{animation:none;transition:none}}
+/* Claude "Home, every day" below A opening (2027-01-02)
+   Tie blue #2149B4, lamp gold #F6C36F, ink #14245A, night #0F1C4D,
+   soft #525E86, rule #C9D3E9, pale #F1F4FB. System font stacks only,
+   no Google Fonts. Animations: fall / sweep / pop, subtle. */
+.ce-home{font-family:"Source Sans 3","Source Sans Pro","Segoe UI","Noto Sans SC","Noto Sans JP",-apple-system,sans-serif;color:#14245A;font-size:19px;line-height:1.5}
+.ce-home h1,.ce-home h2,.ce-home h3,.ce-quote,.ce-cites{font-family:"Gentium Book Plus","Gentium Plus",Gentium,Georgia,"Times New Roman","Noto Serif SC","Shippori Mincho",serif}
+.dark .ce-home{color:#e8ecf7}
+.ce-home a{color:#2149B4;text-underline-offset:.2em}
+.ce-home a:hover{color:#14245A}
+.dark .ce-home a{color:#9db8f2}
+body:has(.ce-home) #nav-menu,body:has(.ce-home) label[for="nav-toggle"]{display:none!important}
+/* menu dock + sheet */
+.ce-menu-dock{position:fixed;z-index:80;top:76px;right:max(clamp(16px,4vw,56px),calc(50vw - 632px));transition:transform .35s ease;font-size:19px}
+.ce-menu-dock.ce-menu-away{transform:translateY(-140px)}
+.ce-menu-btn{display:flex;align-items:center;gap:12px;height:52px;padding:0 22px;border:0;border-radius:26px;background:#fff;color:#14245A;font:inherit;font-weight:600;cursor:pointer;box-shadow:0 0 0 1.5px #14245A,0 8px 24px rgba(15,28,77,.18);transition:transform .15s}
+.ce-menu-btn:hover{transform:translateY(-1px)}
+.ce-menu-btn:focus-visible{outline:3px solid #F6C36F;outline-offset:3px}
+.ce-menu-btn svg path{transition:transform .25s;transform-box:fill-box;transform-origin:center}
+.ce-menu-open .ce-menu-btn{box-shadow:none}
+.ce-menu-open .ce-menu-btn .l1{transform:translateY(4px) rotate(45deg)}
+.ce-menu-open .ce-menu-btn .l2{transform:translateY(-4px) rotate(-45deg)}
+.ce-menu-sheet{position:fixed;inset:0;z-index:70;overflow:auto;overscroll-behavior:contain;background:#14245A;color:#fff;font-family:"Source Sans 3","Source Sans Pro","Segoe UI","Noto Sans SC","Noto Sans JP",sans-serif;font-size:19px;line-height:1.45}
+.ce-menu-in{box-sizing:border-box;max-width:1264px;min-height:100%;margin:0 auto;padding:110px clamp(20px,6.1vw,88px) 40px;display:flex;flex-direction:column}
+.ce-menu-list{flex:1;margin:0;padding:0;list-style:none}
+.ce-menu-list a{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 32px;padding:12px 0;border-top:1px solid #3A4C8C;color:#fff;text-decoration:none}
+.ce-menu-list li:last-child a{border-bottom:1px solid #3A4C8C}
+.ce-menu-list b{flex:1 1 300px;font-family:"Gentium Book Plus",Georgia,serif;font-weight:400;font-size:clamp(28px,3.34vw,48px);line-height:1.2}
+.ce-menu-list a>span{flex:1 1 300px;color:#CAD8FF}
+.ce-menu-list a:hover b,.ce-menu-list a:focus-visible b{color:#F6C36F}
+.ce-menu-foot{display:flex;flex-wrap:wrap;gap:10px 30px;padding-top:26px}
+.ce-menu-foot a{color:#fff;text-decoration-color:#F6C36F;text-decoration-thickness:2px;text-underline-offset:.3em}
+/* name: no box, brush strokes, gold sound line */
+.ce-name{position:relative;overflow:clip;width:min(430px,100%);color:#14245A;margin:.4rem 0 1rem}
+.dark .ce-name{color:#e8ecf7}
+.ce-name .zis{display:grid;grid-template-columns:repeat(3,minmax(0,31.65%));justify-content:space-between}
+.ce-name .zi{display:block;width:100%;padding:0;border:0;background:none;color:inherit;cursor:pointer;font:inherit;border-radius:8px}
+.ce-name .zi svg{transition:transform .2s}
+.ce-name .zi:hover svg{transform:translateY(-3%)}
+.ce-name .ink{fill:none;stroke:#2149B4;stroke-width:190;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.ce-name .ink path{stroke-dasharray:1.01 2;stroke-dashoffset:0}
+.ce-name .tone{position:relative;height:0;padding-top:14.873%}
+.ce-name .tone svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden}
+.ce-name .tone .base{fill:#E3A93C}
+.ce-name .tone .lit{fill:#2149B4;opacity:0}
+.ce-name .tone .ext{display:none!important}
+.ce-says{display:grid;grid-template-columns:repeat(3,minmax(0,31.65%));justify-content:space-between;margin-top:.35rem}
+.ce-says span{display:flex;flex-direction:column}
+.ce-says b{font-family:"Gentium Book Plus",Georgia,serif;font-size:1.15rem;font-weight:400}
+.ce-says small{color:#525E86;font-size:.82rem;line-height:1.3}
+.dark .ce-says small{color:#aebadd}
+.ce-hear{display:flex;align-items:center;gap:14px;margin-top:16px;padding:0;border:0;background:none;font:inherit;font-weight:600;color:inherit;cursor:pointer}
+.ce-hear i{display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;background:#F6C36F;color:#14245A;transition:transform .15s;font-style:normal}
+.ce-hear:hover i{transform:scale(1.07)}
+@keyframes ce-write{from{stroke-dashoffset:1.02}to{stroke-dashoffset:0}}
+@keyframes ce-say-all{0%{clip-path:inset(-20% 100% -20% 0)}16%{clip-path:inset(-20% 68% -20% 0)}33%{clip-path:inset(-20% 34% -20% 0)}55%{clip-path:inset(-20% 0 -20% 0)}64%{clip-path:inset(-20% 100% -20% 0)}73%{clip-path:inset(-20% 68% -20% 0)}80%{clip-path:inset(-20% 34% -20% 0)}90%,100%{clip-path:inset(-20% 0 -20% 0)}}
+@keyframes ce-sweep{from{clip-path:inset(-20% 100% -20% 0)}to{clip-path:inset(-20% 0 -20% 0)}}
+@media (prefers-reduced-motion:no-preference){
+.ce-name.go .tone .base{opacity:.35}
+.ce-name.go .tone .lit{opacity:1;animation-timing-function:linear;animation-fill-mode:both}
+.ce-name.all .tone .lit{animation-name:ce-say-all;animation-duration:4.9s}
+.ce-name.intro .tone .lit{animation-name:ce-sweep;animation-duration:3s}
+.ce-name.one0 .tone .lit,.ce-name.one1 .tone .lit,.ce-name.one2 .tone .lit{animation-name:ce-sweep;animation-duration:1.2s}
+.ce-name.all .ink,.ce-name.intro .ink,.ce-name.one0 .z0 .ink,.ce-name.one1 .z1 .ink,.ce-name.one2 .z2 .ink{opacity:1}
+.ce-name.all .ink path,.ce-name.intro .ink path,.ce-name.one0 .z0 .ink path,.ce-name.one1 .z1 .ink path,.ce-name.one2 .z2 .ink path{animation-name:ce-write;animation-timing-function:cubic-bezier(.3,.1,.5,1);animation-fill-mode:both}
+}
+/* sections */
+.ce-section{position:relative;padding:clamp(56px,7vw,96px) 0;overflow:clip}
+.ce-pale{background:#F1F4FB}
+.dark .ce-pale{background:#141d35}
+.ce-h{font-size:clamp(32px,4vw,48px);line-height:1.18;font-weight:400;margin:0 0 .7em;max-width:22em}
+.ce-kicker{letter-spacing:.16em;text-transform:uppercase;font-size:.85rem;font-weight:700;color:#525E86;margin:0 0 1rem}
+.ce-lead{font-family:"Gentium Book Plus",Georgia,serif;font-size:clamp(26px,3vw,36px);line-height:1.35;max-width:26em;margin:0 0 .8em}
+.ce-body{max-width:42em;color:#2b3a6b;margin:0 0 1em}
+.dark .ce-body{color:#c3cdea}
+.ce-links{display:flex;flex-wrap:wrap;gap:12px 34px;margin:2rem 0 3rem;font-weight:600}
+.ce-links a{color:inherit;text-decoration:none;border-bottom:2px solid #F6C36F;padding-bottom:2px}
+.ce-links a:hover{color:#2149B4}
+.ce-more{font-weight:700;text-decoration:none}
+.ce-more:hover{text-decoration:underline;text-decoration-color:#F6C36F;text-decoration-thickness:2px}
+.ce-pill-gold{background:#F6C36F!important;color:#14245A!important;border-color:#F6C36F!important}
+/* gold road: Beijing - Los Angeles - Hiroshima */
+.ce-route{position:relative;margin-top:1rem}
+.ce-route::before{content:"";position:absolute;left:-50vw;right:-50vw;top:0;height:4px;background:linear-gradient(90deg,#2149B4,#F6C36F)}
+.ce-route ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px}
+.ce-route li{position:relative;padding-top:28px;display:flex;flex-direction:column;gap:4px}
+.ce-route li::before{content:"";position:absolute;left:0;top:-8px;width:20px;height:20px;box-sizing:border-box;border:4px solid #2149B4;border-radius:50%;background:#fff}
+.ce-route li.now::before{background:#F6C36F;border-color:#E3A93C}
+.ce-route b{font-family:"Gentium Book Plus",Georgia,serif;font-size:26px;font-weight:400}
+.ce-route span{color:#525E86;font-size:17px;line-height:1.45}
+.dark .ce-route span{color:#aebadd}
+/* research river */
+.ce-question{font-family:"Gentium Book Plus",Georgia,serif;font-style:italic;font-size:clamp(22px,2.6vw,30px);line-height:1.4;max-width:30em;margin:0 0 2.5rem}
+.ce-river-row{display:grid;grid-template-columns:minmax(240px,38%) 1fr;gap:24px 40px;align-items:center;padding:22px 0;border-top:1px solid #C9D3E9}
+.ce-river-row h3{font-size:22px;font-weight:600;margin:0 0 6px;line-height:1.25}
+.ce-river-row p{margin:0;color:#525E86;font-size:17px;line-height:1.45}
+.dark .ce-river-row p{color:#aebadd}
+.ce-river-track{position:relative;height:44px;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));align-items:center}
+.ce-river-track::before{content:"";position:absolute;left:0;right:-50vw;top:50%;height:4px;margin-top:-2px;background:#2149B4;border-radius:2px;transform-origin:left;animation:ce-line-sweep 2.6s ease both}
+@keyframes ce-line-sweep{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.ce-bead{position:relative;top:var(--dy,0);left:var(--dx,0);z-index:1;justify-self:center;grid-column:calc(var(--col,0) + 1);grid-row:1;width:16px;height:16px;box-sizing:border-box;border:3px solid #2149B4;border-radius:50%;background:#fff;transition:transform .15s;animation:ce-pop .35s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(var(--pop,0)*.18s)}
+.ce-bead.full{background:#2149B4}
+.ce-bead:hover,.ce-bead:focus-visible{transform:scale(1.55);background:#F6C36F;border-color:#14245A}
+.ce-bead.static{display:inline-block;vertical-align:-2px;margin:0 6px 0 18px;animation:none}
+.ce-bead.static:first-child{margin-left:0}
+@keyframes ce-pop{from{transform:scale(0)}to{transform:scale(1)}}
+.ce-axis{display:grid;grid-template-columns:minmax(240px,38%) 1fr;gap:24px 40px;color:#525E86;font-size:16px}
+.ce-axis-years{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));text-align:center}
+.ce-legend{color:#525E86;font-size:16px;margin:1.4rem 0}
+.dark .ce-legend,.dark .ce-axis{color:#aebadd}
+/* citation map + passages: night, falling lights */
+.ce-map,.ce-passages{background:#0F1C4D;color:#fff}
+.ce-passages{background:#16306A}
+.ce-map .ce-body,.ce-passages .ce-body{color:#CAD8FF}
+.ce-snow{position:absolute;inset:-420px 0 0 0;pointer-events:none;background-size:420px 420px;animation:ce-fall 22s linear infinite;opacity:.7}
+.ce-snow-a{background-image:radial-gradient(circle at 40px 60px,#fff 1.5px,#fff0 2.3px),radial-gradient(circle at 214px 180px,#fffc 2px,#fff0 3px),radial-gradient(circle at 336px 320px,#fffa 1.4px,#fff0 2.2px),radial-gradient(circle at 120px 392px,#fff9 2.1px,#fff0 3.1px)}
+.ce-snow-b{background-image:radial-gradient(circle at 90px 130px,#fff9 1px,#fff0 1.8px),radial-gradient(circle at 280px 40px,#fff8 1.2px,#fff0 2px),radial-gradient(circle at 390px 250px,#fff9 1px,#fff0 1.8px),radial-gradient(circle at 180px 300px,#fff7 1.3px,#fff0 2.1px);animation-duration:34s}
+@keyframes ce-fall{to{transform:translateY(420px)}}
+.ce-cites{font-size:clamp(34px,5vw,60px);line-height:1.2;max-width:18em;margin:0 0 1.6rem;position:relative}
+.ce-years{display:flex;gap:8px;margin-bottom:1.4rem;position:relative}
+.ce-years button{min-height:48px;padding:0 22px;border:1.5px solid #6E80BC;border-radius:24px;background:transparent;color:#fff;font:inherit;font-weight:600;cursor:pointer}
+.ce-years button[aria-pressed="true"]{background:#F6C36F;border-color:#F6C36F;color:#14245A}
+.ce-world{position:relative}
+.ce-world svg{display:block;width:100%;height:auto}
+.ce-spot{fill:#FFDD9E;transition:opacity .7s}
+.ce-lat{stroke:#F6C36F;stroke-width:2;stroke-dasharray:7 6;opacity:.9}
+.ce-city{fill:#F6C36F;stroke:#fff;stroke-width:1.5}
+.ce-city-label{fill:#fff;font-size:17px;font-family:"Source Sans 3",sans-serif}
+.ce-map-lat{font-family:"Gentium Book Plus",Georgia,serif;font-size:clamp(22px,2.6vw,30px);margin:1.6rem 0 .6rem;position:relative}
+.ce-map-note{color:#CAD8FF;max-width:44em;position:relative}
+.ce-map-nums{display:flex;gap:2.2rem;font-family:"Gentium Book Plus",Georgia,serif;font-size:2rem;color:#F6C36F;margin:1rem 0}
+.ce-more-dark{color:#fff!important;text-decoration:underline;text-decoration-color:#F6C36F;text-decoration-thickness:2px;text-underline-offset:.3em}
+/* lists */
+.ce-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
+.ce-list-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ce-item{padding:22px 0;border-top:1px solid #C9D3E9}
+.ce-item h3{font-size:22px;margin:0 0 8px;line-height:1.3}
+.ce-item h3 a{color:inherit;text-decoration:none}
+.ce-item h3 a:hover{color:#2149B4;text-decoration:underline;text-decoration-color:#F6C36F}
+.ce-item p{margin:0 0 8px;color:#525E86;font-size:17px;line-height:1.5}
+.dark .ce-item p{color:#aebadd}
+.ce-item em{color:#8a6d1f;font-style:normal;font-weight:700;font-size:15px;letter-spacing:.04em}
+.dark .ce-item em{color:#F6C36F}
+.ce-news-row{display:grid;grid-template-columns:190px 1fr;gap:24px;padding:18px 0;border-top:1px solid #C9D3E9;align-items:baseline}
+.ce-news-row time{color:#525E86;font-size:16px}
+.ce-news-row h3{margin:0;font-size:22px;font-weight:400}
+.ce-news-row a{color:inherit;text-decoration:none}
+.ce-news-row a:hover{color:#2149B4;text-decoration:underline;text-decoration-color:#F6C36F}
+.ce-quote{font-size:clamp(26px,3.4vw,40px);line-height:1.35;max-width:26em;margin:0 0 2.2rem}
+.ce-course h3{font-size:26px;margin:0 0 10px}
+.ce-course h3 a{color:inherit;text-decoration:none}
+.ce-course p{color:#525E86;max-width:44em}
+.dark .ce-course p{color:#aebadd}
+.ce-route-line{position:relative;height:4px;background:linear-gradient(90deg,#6E80BC,#F6C36F);margin:2.4rem 0;border-radius:2px}
+.ce-route-line span{position:absolute;top:-8px;width:20px;height:20px;border-radius:50%;border:4px solid #CAD8FF;background:#16306A;box-sizing:border-box}
+.ce-route-line span:nth-child(1){left:0}.ce-route-line span:nth-child(2){left:50%}.ce-route-line span:nth-child(3){right:0}
+.ce-route-line span.now{background:#F6C36F;border-color:#F6C36F}
+.ce-write{background:#F6C36F;color:#14245A}
+.ce-write .ce-body{color:#3a3418}
+.ce-mail{font-family:"Gentium Book Plus",Georgia,serif;font-size:clamp(24px,3.6vw,40px);color:#14245A!important;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.25em;word-break:break-all}
+@media(max-width:860px){
+.ce-river-row{grid-template-columns:1fr;gap:8px}
+.ce-axis{grid-template-columns:1fr}.ce-axis>span{display:none}
+.ce-axis-years span:nth-child(even){visibility:hidden}
+.ce-list,.ce-list-3{grid-template-columns:1fr}
+.ce-news-row{grid-template-columns:1fr;gap:4px}
+.ce-menu-dock{top:auto;bottom:22px}
+}
+@media(max-width:700px){
+.ce-route ol{grid-template-columns:1fr}
+.ce-route::before{left:8px;right:auto;top:0;bottom:0;width:4px;height:auto;background:linear-gradient(180deg,#2149B4,#F6C36F)}
+.ce-route li{padding:0 0 26px 40px}.ce-route li::before{top:3px}
+.ce-menu-list a>span{flex-basis:100%;font-size:16px}
+.ce-home{font-size:18px}
+}
+@media (prefers-reduced-motion:reduce){
+.ce-snow,.ce-bead,.ce-river-track::before,.ce-menu-dock{animation:none;transition:none}
+.ce-name .zi svg,.ce-hear i,.ce-menu-btn{transition:none}
+}

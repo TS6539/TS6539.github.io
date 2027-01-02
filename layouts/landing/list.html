@@ -1,147 +1,67 @@
 {{- define "main" -}}
 {{- if .IsHome -}}
-{{/* ==========================================================================
-     Homepage v4: editorial composition (project override of the theme’s
-     block-stack landing/list.html). Content stays data-driven:
-       - name / role / bio / links / interests / education: data/authors/me.yaml
-         via the theme's get_author_profile partial
-       - Research / Teaching / Contact text: the markdown blocks in
-         content/_index.md front matter (edit the text there, not here)
-       - Featured publications: content/publications/ pages flagged featured
-       - News: content/blog/ pages
-       - Numbers band: data/citations.json totals (+ peer-review total)
-     All styling lives in assets/css/custom.css, scoped under .v4-home, so
-     inner pages are untouched. Motion: assets/js/v4-motion.js (progressive
-     enhancement; nothing is hidden without JS).
-     ========================================================================== */}}
+{{/* Homepage: seasonal cover + A opening (photo block unchanged), then the
+     Claude "Home, every day" design below the opening (2027-01-02):
+     intro/methods/name/links/route, research river (five lines, 40 works),
+     citation map, now, news, invite, teaching, tools, Passages, write,
+     Notes, Journey film at the bottom only. No boxes around the name;
+     brush-stroke characters + gold sound line via claude-name partial.
+     Menu overlay replaces the top nav links on the homepage. */}}
 {{- $profile := partial "functions/get_author_profile.html" (dict "slug" "me") -}}
 {{- $totals := site.Data.citations.totals -}}
-
-{{/* Markdown blocks from content/_index.md, keyed by urlized title. */}}
-{{- $md := dict -}}
-{{- range .Params.sections -}}
-  {{- if eq .block "markdown" -}}
-    {{- $md = merge $md (dict (.content.title | urlize) .content.text) -}}
-  {{- end -}}
-{{- end -}}
-
-{{/* Speaking band text: looked up by exact title because urlize would
-     mangle the "&" in "Speaking & collaboration". */}}
-{{- $speakingText := "" -}}
-{{- range .Params.sections -}}
-  {{- if and (eq .block "markdown") (eq .content.title "Speaking & collaboration") -}}
-    {{- $speakingText = .content.text -}}
-  {{- end -}}
-{{- end -}}
-
-{{/* Research text -> intro + numbered items (bold lead-in = item title). */}}
-{{- $researchText := index $md "research" | default "" -}}
-{{- $paras := slice -}}
-{{- range split $researchText "\n\n" -}}
-  {{- $p := trim . " \n\r\t" -}}
-  {{- if $p }}{{ $paras = $paras | append $p }}{{ end -}}
-{{- end -}}
-{{- $rIntro := "" -}}
-{{- $rItems := slice -}}
-{{- $rOK := false -}}
-{{- if gt (len $paras) 1 -}}
-  {{- $rIntro = index $paras 0 -}}
-  {{- range after 1 $paras -}}
-    {{- $m := findRE "\\*\\*([^*]+)\\*\\*" . -}}
-    {{- $t := "" -}}
-    {{- if $m }}{{ $t = replace (index $m 0) "**" "" | replaceRE "\\.\\s*$" "" }}{{ end -}}
-    {{- $b := replaceRE "^\\*\\*[^*]+\\*\\*\\s*" "" . -}}
-    {{- $rItems = $rItems | append (dict "title" $t "body" $b) -}}
-  {{- end -}}
-  {{- $rOK = ge (len $rItems) 3 -}}
-  {{- range $rItems }}{{ if not .title }}{{ $rOK = false }}{{ end }}{{ end -}}
-{{- end -}}
-
-{{- $featured := sort (where (where site.RegularPages "Section" "publications") "Params.featured" true) "Date" "desc" -}}
-{{- $news := first 4 (sort (where site.RegularPages "Section" "blog") "Date" "desc") -}}
+{{- $pubs := where site.RegularPages "Section" "publications" -}}
+{{- $newsSlugs := slice "calibra-q-osf-registration" "research-tools-launch" "jalt-2026-participation" "icqe-2026-chapter-published" -}}
 {{- $avatar := $profile.avatar -}}
 
-<div class="v4-home">
+<div class="v4-home ce-home">
 
   {{ partial "seasonal-intro.html" . }}
 
-  {{/* ================= 1. MASTHEAD ================= */}}
-  <section class="v4-masthead" id="home-content">
-    {{/* Signature visual (review brief, 2026-11-19): a faint, purely
-         decorative ENA-style network motif behind the masthead. It is
-         an abstract graphic, not a plot of anyone's research data, and
-         it is hidden from assistive technology. */}}
-    <svg class="v4-ena-motif" viewBox="0 0 640 560" aria-hidden="true" focusable="false">
-      <g fill="none" stroke="currentColor">
-        <path stroke-width="3" d="M90 90 L170 130 L260 210 L350 270 L500 300"/>
-        <path stroke-width="2" d="M90 90 L150 60 L170 130 M170 130 L110 180 L60 150 M110 180 L90 90"/>
-        <path stroke-width="1.5" d="M150 60 L260 210 M170 130 L320 160 M260 210 L215 290 L350 270 M260 210 L300 330"/>
-        <path stroke-width="2.5" d="M350 270 L430 330 L500 300 M430 330 L480 420 L545 445 M500 300 L560 360 L545 445"/>
-        <path stroke-width="1.5" d="M430 330 L415 400 L480 420 M300 330 L430 330 M320 160 L350 270 M215 290 L300 330"/>
-      </g>
-      <g fill="currentColor">
-        <circle cx="90" cy="90" r="8"/><circle cx="150" cy="60" r="5"/><circle cx="170" cy="130" r="10"/>
-        <circle cx="110" cy="180" r="5"/><circle cx="60" cy="150" r="4"/><circle cx="260" cy="210" r="7"/>
-        <circle cx="320" cy="160" r="4"/><circle cx="215" cy="290" r="4"/><circle cx="350" cy="270" r="6"/>
-        <circle cx="300" cy="330" r="4"/><circle cx="430" cy="330" r="7"/><circle cx="500" cy="300" r="10"/>
-        <circle cx="560" cy="360" r="5"/><circle cx="480" cy="420" r="8"/><circle cx="545" cy="445" r="4"/>
-        <circle cx="415" cy="400" r="5"/>
-      </g>
-    </svg>
+  {{/* Claude menu: replaces top links on homepage */}}
+  <div class="ce-menu-dock" id="ceMenuDock">
+    <button type="button" class="ce-menu-btn" id="ceMenuBtn" aria-expanded="false" aria-controls="ceMenuSheet">
+      <svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path class="l1" d="M1 3h18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path class="l2" d="M1 11h18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <span id="ceMenuWord">{{ i18n "ce_menu" }}</span>
+    </button>
+  </div>
+  <div class="ce-menu-sheet" id="ceMenuSheet" hidden role="dialog" aria-modal="true" aria-label="{{ i18n "ce_menu" }}">
+    <div class="ce-menu-in">
+      <ul class="ce-menu-list">
+        <li><a href="#research"><b>{{ i18n "ce_m_research" }}</b><span>{{ i18n "ce_m_research_n" }}</span></a></li>
+        <li><a href="{{ "publications/" | relLangURL }}"><b>{{ i18n "ce_m_pubs" }}</b><span>{{ i18n "ce_m_pubs_n" }}</span></a></li>
+        <li><a href="#map"><b>{{ i18n "ce_m_map" }}</b><span>{{ i18n "ce_m_map_n" }}</span></a></li>
+        <li><a href="{{ "speaking/" | relLangURL }}"><b>{{ i18n "ce_m_speaking" }}</b><span>{{ i18n "ce_m_speaking_n" }}</span></a></li>
+        <li><a href="#teaching"><b>{{ i18n "ce_m_teaching" }}</b><span>{{ i18n "ce_m_teaching_n" }}</span></a></li>
+        <li><a href="#tools"><b>{{ i18n "ce_m_tools" }}</b><span>{{ i18n "ce_m_tools_n" }}</span></a></li>
+        <li><a href="#news"><b>{{ i18n "ce_m_news" }}</b><span>{{ i18n "ce_m_news_n" }}</span></a></li>
+        <li><a href="#passages"><b>{{ i18n "ce_m_passages" }}</b><span>{{ i18n "ce_m_passages_n" }}</span></a></li>
+      </ul>
+      <div class="ce-menu-foot">
+        <a href="mailto:tianshihao@hiroshima-u.ac.jp">Email</a>
+        <a href="{{ "uploads/resume.pdf" | relURL }}">{{ i18n "ce_cv" }}</a>
+        <a href="https://scholar.google.com/citations?user=WKM1Nq8AAAAJ" target="_blank" rel="noopener">Google Scholar</a>
+        <a href="https://orcid.org/0000-0003-2456-0953" target="_blank" rel="noopener">ORCID</a>
+        <a href="https://www.linkedin.com/in/tianshihao" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+
+  {{/* ================= A OPENING (photo block as is) ================= */}}
+  <section class="v4-masthead ce-opening" id="home-content">
     <div class="v4-wrap">
       <div class="v4-masthead-grid">
         <div class="v4-masthead-text">
           <p class="v4-kicker v4-hero-item">
             {{- with $profile.affiliations }}{{ (index . 0).name }}{{ end -}}
-            {{- with $profile.name_alternate }} · <span class="v4-name-alt">{{ . }}</span>{{ end -}}
           </p>
           <h1 class="v4-name">{{ $profile.title }}</h1>
+          {{ partial "claude-name.html" . }}
           <p class="v4-role v4-hero-item">{{ $profile.role }}{{ with $profile.postnominals }}, {{ delimit . ", " }}{{ end }}</p>
-          <p class="v4-tagline v4-hero-item">{{ site.Params.hugoblox.identity.tagline }}</p>
           <p class="v4-hero-question v4-hero-item">{{ i18n "site_hero_question" }}</p>
           <blockquote class="v4-finding v4-hero-item">{{ i18n "site_finding_line" }}</blockquote>
-          <ul class="v5-research-lines v4-hero-item"><li>AI feedback in L2 writing</li><li>Authorship &amp; judgment</li><li>Quantitative ethnography</li><li>Tools for novice researchers</li></ul>
           <div class="v4-hero-actions v4-hero-item">
-            {{/* Contact row. History: the 2026-11-19 brief made
-                 Download CV the single filled pill with "Discuss a
-                 research idea" as a quiet text link beside it. Owner
-                 round (2026-11-21, option B): the emphasis flips -
-                 "Discuss a research idea" is now the single filled
-                 pill, deep-linking to the Research collaboration
-                 section of /speaking/ (id added to that section in
-                 layouts/speaking/list.html), and Download CV leaves
-                 the hero for the top of /experience/, where it belongs
-                 with the record it summarises.
-                 The two e-mail links (envelope = personal Gmail,
-                 academic cap = university address) now carry visible
-                 text labels, "Email" and "University email": as bare
-                 glyphs they were too easy to confuse. They render as
-                 labelled chips in the same row family (same height,
-                 radius and hover wash); the four profile links stay
-                 icon-only. Icon names and hrefs come from
-                 data/authors/me.yaml, unchanged. */}}
-            <a class="v4-pill v4-pill--filled" href="{{ "publications/" | relLangURL }}">{{ i18n "site_selected_research" }}</a>
-            <a class="v4-pill" href="{{ "uploads/resume.pdf" | relURL }}">{{ i18n "site_download_cv" }}</a>
-            <a class="v4-pill v4-pill" href="{{ "speaking/#research-collaboration" | relLangURL }}">{{ i18n "site_discuss_idea" }}</a>
-            <nav class="v4-icon-row" aria-label="{{ i18n "site_contact_profiles" }}">
-              {{- range $profile.links }}
-              {{- $isUni := strings.Contains .url "hiroshima-u.ac.jp" }}
-              {{- $isMail := hasPrefix .url "mailto:" }}
-              {{- $iconName := .icon }}
-              {{- if $isUni }}{{ $iconName = "academic-cap" }}
-              {{- else if $isMail }}{{ $iconName = "envelope" }}{{ end }}
-              {{- if $isMail }}
-              <a class="v4-icon-link v4-icon-link--labeled" href="{{ .url }}" aria-label="{{ .label }}" title="{{ .label }}">
-                {{- partial "functions/get_icon" (dict "name" $iconName "attributes" "class=\"v4-icon-svg\" aria-hidden=\"true\"") -}}
-                <span class="v4-icon-label">{{ if $isUni }}{{ i18n "site_university_email" }}{{ else }}{{ i18n "site_email" }}{{ end }}</span>
-              </a>
-              {{- else }}
-              <a class="v4-icon-link" href="{{ .url }}"{{ if hasPrefix .url "http" }} target="_blank" rel="noopener"{{ end }} aria-label="{{ .label }}" title="{{ .label }}">
-                {{- partial "functions/get_icon" (dict "name" $iconName "attributes" "class=\"v4-icon-svg\" aria-hidden=\"true\"") -}}
-              </a>
-              {{- end }}
-              {{- end }}
-            </nav>
+            <a class="v4-pill v4-pill--filled ce-pill-gold" href="{{ "speaking/" | relLangURL }}">{{ i18n "ce_invite_btn" }}</a>
+            <a class="v4-pill" href="{{ "uploads/resume.pdf" | relURL }}">{{ i18n "ce_cv" }}</a>
           </div>
         </div>
         {{- with $avatar }}
@@ -150,241 +70,198 @@
         </figure>
         {{- end }}
       </div>
+    </div>
+  </section>
 
-      {{/* Trajectory: Beijing -> Los Angeles -> Hiroshima, one thin rule.
-           v5: the rule is a gently wobbling path (a hand-drawn irregularity
-           of about +/-2.5 units) that still passes exactly through the
-           three city dots at (60,18), (500,18) and (940,18). */}}
-      <div class="v4-path">
-        {{/* The viewBox carries 12 units of horizontal padding on both
-             sides (-12 to 1012) and the Hiroshima caption is end-anchored
-             at x=1000: centered at its dot (940) the ~191-unit caption
-             reached x≈1036 and painted past the screen edge (fifth
-             review, 2026-11-19). All paint now stays inside the box. */}}
-        <svg class="v4-path-svg" viewBox="-12 0 1024 94" role="img" aria-label="{{ i18n "site_path_aria" }}">
-          <path class="path-base" fill="none" d="M 60 18 C 200 15.6, 360 20.4, 500 18 C 640 15.8, 800 20.2, 940 18"/>
-          <path class="path-draw" fill="none" d="M 60 18 C 200 15.6, 360 20.4, 500 18 C 640 15.8, 800 20.2, 940 18" pathLength="1"/>
-          <g class="path-dot"><circle class="halo" cx="60" cy="18" r="11"/><circle class="core" cx="60" cy="18" r="5.5"/></g>
-          <g class="path-dot"><circle class="halo" cx="500" cy="18" r="11"/><circle class="core" cx="500" cy="18" r="5.5"/></g>
-          <g class="path-dot"><circle class="halo" cx="940" cy="18" r="11"/><circle class="core" cx="940" cy="18" r="5.5"/></g>
-          <text x="60" y="54" text-anchor="middle">{{ i18n "site_city_beijing" }}</text>
-          <text x="500" y="54" text-anchor="middle">{{ i18n "site_city_la" }}</text>
-          <text x="940" y="54" text-anchor="middle">{{ i18n "site_city_hiroshima" }}</text>
-          {{/* One-line story under each city (review brief, 2026-11-19),
-               set in the serif body font. */}}
-          <text class="path-cap" x="60" y="82" text-anchor="middle">{{ i18n "site_cap_born" }}</text>
-          <text class="path-cap" x="500" y="82" text-anchor="middle">{{ i18n "site_cap_la" }}</text>
-          <text class="path-cap" x="1000" y="82" text-anchor="end">{{ i18n "site_cap_hiroshima" }}</text>
+  {{/* ================= INTRO / METHODS / NAME / LINKS / ROUTE ================= */}}
+  <section class="ce-section ce-intro">
+    <div class="v4-wrap">
+      <p class="ce-lead v4-reveal">{{ i18n "ce_intro1" }}</p>
+      <p class="ce-body v4-reveal">{{ i18n "ce_intro2" }}</p>
+      <p class="ce-body ce-name-note v4-reveal">{{ i18n "ce_name_note" }}</p>
+      <nav class="ce-links v4-reveal" aria-label="{{ i18n "site_contact_profiles" }}">
+        <a href="mailto:tianshihao@hiroshima-u.ac.jp">Email</a>
+        <a href="https://scholar.google.com/citations?user=WKM1Nq8AAAAJ" target="_blank" rel="noopener">Google Scholar</a>
+        <a href="https://orcid.org/0000-0003-2456-0953" target="_blank" rel="noopener">ORCID</a>
+        <a href="https://www.researchgate.net/profile/Tianshi-Hao" target="_blank" rel="noopener">ResearchGate</a>
+        <a href="https://www.linkedin.com/in/tianshihao" target="_blank" rel="noopener">LinkedIn</a>
+      </nav>
+      <div class="ce-route v4-reveal">
+        <ol>
+          <li><b>{{ i18n "site_city_beijing" }}</b><span>{{ i18n "ce_beijing" }}</span></li>
+          <li><b>{{ i18n "site_city_la" }}</b><span>{{ i18n "ce_la" }}</span></li>
+          <li class="now"><b>{{ i18n "site_city_hiroshima" }}</b><span>{{ i18n "ce_hiro" }}</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  {{/* ================= RESEARCH RIVER: five lines, 40 works ================= */}}
+  <section class="ce-section ce-research" id="research">
+    <div class="v4-wrap">
+      <h2 class="ce-h v4-reveal">{{ i18n "ce_research_head" }}</h2>
+      <p class="ce-question v4-reveal">{{ i18n "ce_research_q" }}</p>
+      {{- $lines := slice
+        (dict "key" "ai-l2-writing" "title" (i18n "site_group_ai") "desc" (i18n "ce_line_ai"))
+        (dict "key" "qe-learning-analytics" "title" (i18n "site_group_qe") "desc" (i18n "ce_line_qe"))
+        (dict "key" "game-based-language-learning" "title" (i18n "site_group_games") "desc" (i18n "ce_line_games"))
+        (dict "key" "evidence-synthesis" "title" (i18n "site_group_es") "desc" (i18n "ce_line_es"))
+        (dict "key" "other-collaborations" "title" (i18n "site_group_other") "desc" (i18n "ce_line_other")) -}}
+      <div class="ce-river">
+        {{- range $li, $line := $lines }}
+        <article class="ce-river-row v4-reveal">
+          <div class="ce-river-text">
+            <h3>{{ $line.title }}</h3>
+            <p>{{ $line.desc }}</p>
+          </div>
+          <div class="ce-river-track" aria-hidden="false">
+            {{- range $bi, $pub := where $pubs "Params.research_line" $line.key }}
+              {{- $yr := int ((time (.Params.event_start | default .Date)).Format "2006") -}}
+              {{- $col := sub $yr 2019 -}}
+              {{- if and (ge $col 0) (le $col 8) }}
+              {{- $journal := in (.Params.publication_types | default slice) "article-journal" }}
+              <a class="ce-bead{{ if $journal }} full{{ end }}" style="--col:{{ $col }};--pop:{{ $li }};--dy:{{ index (slice -11 0 11 -6 6) (mod $bi 5) }}px;--dx:{{ index (slice -9 0 9 -5 5) (mod $bi 5) }}px" href="{{ .RelPermalink }}" title="{{ .Title }} ({{ $yr }})" aria-label="{{ .Title }} ({{ $yr }})"></a>
+              {{- end }}
+            {{- end }}
+          </div>
+        </article>
+        {{- end }}
+        <div class="ce-axis" aria-hidden="true">
+          <span></span><div class="ce-axis-years">{{ range seq 2019 2027 }}<span>{{ . }}</span>{{ end }}</div>
+        </div>
+      </div>
+      <p class="ce-legend v4-reveal">
+        <span class="ce-bead full static"></span> {{ i18n "ce_legend_journal" }}
+        <span class="ce-bead static"></span> {{ i18n "ce_legend_other" }}
+      </p>
+      <p class="v4-reveal"><a class="ce-more" href="{{ "publications/" | relLangURL }}">{{ i18n "ce_browse40" }} <span aria-hidden="true">→</span></a></p>
+    </div>
+  </section>
+
+  {{/* ================= CITATION MAP ================= */}}
+  <section class="ce-section ce-map on-dark" id="map">
+    <div class="ce-snow ce-snow-a" aria-hidden="true"></div>
+    <div class="v4-wrap">
+      <p class="ce-cites v4-reveal">{{ i18n "ce_cites" (dict "Works" $totals.citing_papers "Places" $totals.institutions "Lands" $totals.countries) }}</p>
+      <div class="ce-years v4-reveal" role="group" aria-label="Year">
+        <button type="button" data-year="2024" aria-pressed="false">2024</button>
+        <button type="button" data-year="2025" aria-pressed="false">2025</button>
+        <button type="button" data-year="2026" aria-pressed="true">2026</button>
+      </div>
+      <div class="ce-world v4-reveal" id="ceWorld">
+        <svg viewBox="0 0 1000 500" role="img" aria-label="{{ i18n "ce_map_note" }}">
+          {{/* latitude line: Hiroshima / Los Angeles, about 34.4 N */}}
+          <line class="ce-lat" x1="0" x2="1000" y1="154" y2="154"/>
+          {{- range site.Data.citations.institutions }}
+          {{- $x := mul (div (add .lng 180.0) 360.0) 1000.0 -}}
+          {{- $y := mul (div (sub 90.0 .lat) 180.0) 500.0 -}}
+          <circle class="ce-spot" data-year="{{ .year_min }}" cx="{{ printf "%.1f" $x }}" cy="{{ printf "%.1f" $y }}" r="{{ add 2.2 (mul .citing_papers 0.7) }}"><title>{{ .name }}, {{ .city }}</title></circle>
+          {{- end }}
+          <circle class="ce-city" cx="888" cy="154" r="5"/><text class="ce-city-label" x="888" y="140" text-anchor="middle">{{ i18n "site_city_hiroshima" }}</text>
+          <circle class="ce-city" cx="169" cy="154" r="5"/><text class="ce-city-label" x="169" y="140" text-anchor="middle">{{ i18n "site_city_la" }}</text>
         </svg>
-        {{/* Narrow screens (fifth review, 2026-11-19): the horizontal
-             strip shrinks until the captions clip, so under 640px the
-             timeline stacks vertically instead — three stops down the
-             left, city name and caption beside each stop. Purely a
-             visual duplicate of the SVG (which keeps the accessible
-             label), so it is hidden from assistive technology. */}}
-        <div class="v4-path-v" aria-hidden="true">
-          <div class="v4-path-stop">
-            <span class="v4-path-vdot"></span>
-            <p class="v4-path-vcity">{{ i18n "site_city_beijing" }}</p>
-            <p class="v4-path-vcap">{{ i18n "site_cap_born" }}</p>
-          </div>
-          <div class="v4-path-stop">
-            <span class="v4-path-vdot"></span>
-            <p class="v4-path-vcity">{{ i18n "site_city_la" }}</p>
-            <p class="v4-path-vcap">{{ i18n "site_cap_la" }}</p>
-          </div>
-          <div class="v4-path-stop">
-            <span class="v4-path-vdot"></span>
-            <p class="v4-path-vcity">{{ i18n "site_city_hiroshima" }}</p>
-            <p class="v4-path-vcap">{{ i18n "site_cap_hiroshima" }}</p>
-          </div>
-        </div>
       </div>
-      {{/* Bio + rail (interests, education). */}}
-      <div class="v4-bio">
-        <div class="v4-bio-text">{{ $profile.bio | markdownify }}</div>
-        <aside class="v4-bio-rail">
-          {{- with $profile.interests }}
-          <h2 class="v4-rail-title">{{ i18n "site_interests" }}</h2>
-          <ul class="v4-rail-list">
-            {{- range . }}<li>{{ . }}</li>{{ end }}
-          </ul>
-          {{- end }}
-          {{/* Education intentionally not repeated in the homepage rail
-               (third review round): the bio above already gives both
-               degrees, and the full education history lives on
-               /experience/. */}}
-        </aside>
+      <p class="ce-map-lat v4-reveal">{{ i18n "ce_latitude" }}</p>
+      <p class="ce-map-note v4-reveal">{{ i18n "ce_map_note" }}</p>
+      <p class="ce-map-nums v4-reveal" aria-hidden="true">
+        <span><b>{{ $totals.citing_papers }}</b></span><span><b>{{ $totals.institutions }}</b></span><span><b>{{ $totals.countries }}</b></span><span><b>45</b></span>
+      </p>
+      <p class="v4-reveal"><a class="ce-more ce-more-dark" href="{{ "impact/" | relLangURL }}">{{ i18n "ce_open_map" }} <span aria-hidden="true">→</span></a></p>
+    </div>
+  </section>
+
+  {{/* ================= NOW ================= */}}
+  <section class="ce-section" id="now">
+    <div class="v4-wrap">
+      <h2 class="ce-h v4-reveal">{{ i18n "ce_now" }}</h2>
+      <div class="ce-list">
+        <article class="ce-item v4-reveal"><h3>{{ i18n "ce_now1_t" }}</h3><p>{{ i18n "ce_now1" }}</p><em>{{ i18n "ce_now1_s" }}</em></article>
+        <article class="ce-item v4-reveal"><h3>{{ i18n "ce_now2_t" }}</h3><p>{{ i18n "ce_now2" }}</p><em>{{ i18n "ce_now2_s" }}</em></article>
+        <article class="ce-item v4-reveal"><h3>{{ i18n "ce_now3_t" }}</h3><p>{{ i18n "ce_now3" }}</p><em>{{ i18n "ce_now3_s" }}</em></article>
+        <article class="ce-item v4-reveal"><h3>{{ i18n "ce_now4_t" }}</h3><p>{{ i18n "ce_now4" }}</p><em>{{ i18n "ce_now4_s" }}</em></article>
       </div>
     </div>
   </section>
 
-  {{/* ================= 2. NUMBERS BAND ================= */}}
-  <div class="v4-wrap">
-    <a class="v4-band v4-reveal" href="{{ "publications/" | relLangURL }}#impact" aria-label="{{ i18n "site_band_aria" }}">
-      <div class="v4-band-inner">
-        <div class="v4-fig"><span class="v4-num" data-count="{{ $totals.citing_papers }}">{{ $totals.citing_papers }}</span><span class="v4-fig-label">{{ i18n "site_citing_papers" }}</span></div>
-        <div class="v4-fig"><span class="v4-num" data-count="{{ $totals.institutions }}">{{ $totals.institutions }}</span><span class="v4-fig-label">{{ i18n "site_institutions" }}</span></div>
-        <div class="v4-fig"><span class="v4-num" data-count="{{ $totals.countries }}">{{ $totals.countries }}</span><span class="v4-fig-label">{{ i18n "site_countries" }}</span></div>
-        {{/* 45 = completed manuscripts reviewed; kept in step with the
-             Peer Review stats on /impact/. It is a service metric, not a
-             citation metric, so the figure is visually separated from
-             the three citation figures (review brief, 2026-11-19). */}}
-        <div class="v4-fig v4-fig--service"><span class="v4-num" data-count="45">45</span><span class="v4-fig-label">{{ i18n "site_manuscripts_reviewed" }}</span></div>
-      </div>
-    </a>
-    <p class="v4-band-asof">{{ i18n "site_asof" }}</p>
-  </div>
-
-
-  {{/* Claude redesign below opening: findings first, now, invite, tools, write */}}
-  <section class="claude-section" id="findings"><div class="v4-wrap">
-    <p class="v4-kicker">Findings first</p>
-    <h2 class="claude-h">What held them back was not willingness. It was access.</h2>
-    <div class="claude-grid">
-      <article class="claude-card v4-reveal"><span>01</span><h3>Students can produce more with AI than alone</h3><p>What learning still happens on their side? That question runs through the work below.</p><a href="{{ "publications/" | relLangURL }}">Browse all 40 publications →</a></article>
-      <article class="claude-card v4-reveal"><span>02</span><h3>Across games, simulation, and generative AI</h3><p>In a designed learning environment, what does the learner still do, decide, and learn?</p><a href="#research">Research lines →</a></article>
-      <article class="claude-card v4-reveal"><span>03</span><h3>Beijing · Los Angeles · Hiroshima</h3><p>BA Beijing 2019 · MAT USC 2020 · PhD Pepperdine 2024 · Hiroshima since April 2026.</p><a href="{{ "experience/" | relLangURL }}">Experience →</a></article>
-    </div></div></section>
-  <section class="claude-section" id="now"><div class="v4-wrap">
-    <p class="v4-kicker">What I am working on now</p>
-    <div class="claude-grid">
-      <article class="claude-card v4-reveal"><h3>How L2 writers engage with LLM feedback</h3><p>How second-language writers take up, resist, and revise with AI feedback. Pilot at ICQE 2026.</p><em>Main study in preparation</em></article>
-      <article class="claude-card v4-reveal"><h3>Generative AI guidelines for university English</h3><p>I lead the evidence review behind guidelines being developed at Hiroshima University.</p><em>Ongoing</em></article>
-      <article class="claude-card v4-reveal"><h3>CALIBRA-Q</h3><p>How researchers calibrate, validate, and report generative AI in qualitative coding.</p><em>Registered on OSF</em></article>
-      <article class="claude-card v4-reveal"><h3>Who owns AI-assisted writing?</h3><p>Interviews about writing that feels like theirs, and writing they declare as theirs.</p><em>In ethics review</em></article>
-    </div></div></section>
-
-  {{/* ================= 3. RESEARCH ================= */}}
-  <section class="v4-section" id="research">
+  {{/* ================= NEWS ================= */}}
+  <section class="ce-section ce-pale" id="news">
     <div class="v4-wrap">
-      <header class="v4-sec-head v4-reveal">
-        <p class="v4-kicker">{{ i18n "site_kicker_research" }}</p>
-        {{- if $rOK }}<p class="v4-sec-intro">{{ $rIntro | markdownify }}</p>{{ end }}
-      </header>
-      {{- if $rOK }}
-      <div class="v4-rlist">
-        {{- range $i, $item := $rItems }}
-        <article class="v4-rrow v4-reveal">
-          <span class="v4-rnum" aria-hidden="true">{{ printf "%02d" (add $i 1) }}</span>
-          <h3 class="v4-rtitle">{{ $item.title }}</h3>
-          <div class="v4-rbody">{{ $item.body | markdownify }}</div>
-        </article>
+      <h2 class="ce-h v4-reveal">{{ i18n "ce_news" }}</h2>
+      <div class="ce-news-list">
+        {{- range $newsSlugs }}
+          {{- with site.GetPage (printf "/blog/%s" .) }}
+          <article class="ce-news-row v4-reveal">
+            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format (i18n "site_date_format") }}</time>
+            <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+          </article>
+          {{- end }}
         {{- end }}
       </div>
-      {{- else }}
-      <div class="v4-prose">{{ $researchText | markdownify }}</div>
-      {{- end }}
     </div>
   </section>
 
-  {{/* ================= 4. SPEAKING & COLLABORATION ================= */}}
-  {{- with $speakingText }}
-  <section class="v4-section" id="speaking">
+  {{/* ================= INVITE ================= */}}
+  <section class="ce-section ce-invite" id="invite">
     <div class="v4-wrap">
-      <header class="v4-sec-head v4-reveal">
-        <p class="v4-kicker">{{ i18n "site_kicker_speaking" }}</p>
-      </header>
-      <div class="v4-prose v4-reveal">{{ . | markdownify }}</div>
-      <p class="v4-reveal"><a class="v4-more" href="{{ "speaking/" | relLangURL }}">{{ i18n "site_speaking_more" }} <span aria-hidden="true">→</span></a></p>
+      <h2 class="ce-h v4-reveal">{{ i18n "ce_invite" }}</h2>
+      <p class="ce-body v4-reveal">{{ i18n "ce_invite_desc" }}</p>
+      <div class="ce-list">
+        <article class="ce-item v4-reveal"><h3>{{ i18n "ce_topic1" }}</h3><p>{{ i18n "ce_topic1_m" }}</p></article>
+        <article class="ce-item v4-reveal"><h3>{{ i18n "ce_topic2" }}</h3><p>{{ i18n "ce_topic2_m" }}</p></article>
+        <article class="ce-item v4-reveal"><h3>{{ i18n "ce_topic3" }}</h3><p>{{ i18n "ce_topic3_m" }}</p></article>
+        <article class="ce-item v4-reveal"><h3>{{ i18n "ce_topic4" }}</h3><p>{{ i18n "ce_topic4_m" }}</p></article>
+      </div>
+      <p class="v4-reveal"><a class="ce-more" href="{{ "speaking/" | relLangURL }}">{{ i18n "ce_invite_link" }} <span aria-hidden="true">→</span></a></p>
     </div>
   </section>
-  {{- end }}
 
-  {{/* ================= 5. FEATURED PUBLICATIONS ================= */}}
-  {{- if $featured }}
-  <section class="v4-section" id="papers">
+  {{/* ================= TEACHING ================= */}}
+  <section class="ce-section ce-pale" id="teaching">
     <div class="v4-wrap">
-      <header class="v4-sec-head v4-reveal">
-        <p class="v4-kicker">{{ i18n "site_kicker_featured" }}</p>
-      </header>
-      {{/* Every featured publication gets the same full text card
-           (venue, title, authors, summary, link); the typographic cover
-           images were dropped in the third review round because they
-           merely repeated the titles. */}}
-      {{- range $featured }}
-      <article class="v4-feature v4-feature--text v4-reveal">
-        <div class="v4-feature-text">
-          <p class="v4-feature-meta">
-            {{- with .Params.publication }}{{ .name }} · {{ end }}{{ .Date.Year -}}
-          </p>
-          <h3 class="v4-feature-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
-          <p class="v4-feature-authors">
-            {{- range $i, $a := .Params.authors }}{{ if $i }}, {{ end }}{{ if eq $a "me" }}Tianshi Hao{{ else }}{{ $a }}{{ end }}{{ end -}}
-          </p>
-          {{- with (.Params.summary | default .Params.abstract) }}
-          <p class="v4-feature-summary">{{ . }}</p>
-          {{- end }}
-          <a class="v4-more" href="{{ .RelPermalink }}">{{ i18n "site_read_more" }} <span aria-hidden="true">→</span></a>
-        </div>
+      <p class="ce-kicker v4-reveal">{{ i18n "ce_teaching" }}</p>
+      <blockquote class="ce-quote v4-reveal">{{ i18n "ce_teach_quote" }}</blockquote>
+      <article class="ce-course v4-reveal">
+        <h3><a href="{{ "teaching/writing-english-with-ai-on-your-own-terms/" | relLangURL }}">{{ i18n "ce_course" }}</a></h3>
+        <p>{{ i18n "ce_course_desc" }}</p>
+        <p><a class="ce-more" href="{{ "uploads/syllabus-writing-english-with-ai.pdf" | relURL }}">{{ i18n "ce_syllabus" }} <span aria-hidden="true">→</span></a></p>
       </article>
-      {{- end }}
-      <p class="v4-allpubs v4-reveal"><a class="v4-more" href="{{ "publications/" | relLangURL }}">{{ i18n "site_all_publications" }} <span aria-hidden="true">→</span></a></p>
     </div>
   </section>
-  {{- end }}
 
-  {{/* ================= 6. NEWS ================= */}}
-  {{- if $news }}
-  <section class="v4-section" id="news">
+  {{/* ================= TOOLS ================= */}}
+  <section class="ce-section" id="tools">
     <div class="v4-wrap">
-      <header class="v4-sec-head v4-reveal">
-        <p class="v4-kicker">{{ i18n "site_kicker_news" }}</p>
-      </header>
-      <div class="v4-nlist">
-        {{- range $news }}
-        <article class="v4-nrow v4-reveal">
-          <time class="v4-ndate" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format (i18n "site_date_format") }}</time>
-          <h3 class="v4-ntitle"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
-        </article>
-        {{- end }}
-      </div>
-    </div>
-  </section>
-  {{- end }}
-
-  {{/* ================= 7. TEACHING + CONTACT ================= */}}
-  <section class="v4-section v4-closing">
-    <div class="v4-wrap">
-      <div class="v4-closing-grid">
-        <div class="v4-reveal">
-          <p class="v4-kicker">{{ i18n "site_kicker_teaching" }}</p>
-          <div class="v4-prose">{{ index $md "teaching" | markdownify }}</div>
-        </div>
-        <div class="v4-reveal">
-          <p class="v4-kicker">{{ i18n "site_kicker_contact" }}</p>
-          <div class="v4-prose">{{ index $md "contact" | markdownify }}</div>
-        </div>
+      <h2 class="ce-h v4-reveal">{{ i18n "ce_tools" }}</h2>
+      <p class="ce-body v4-reveal">{{ i18n "ce_tools_desc" }}</p>
+      <div class="ce-list ce-list-3">
+        <article class="ce-item v4-reveal"><h3><a href="{{ "/coder/" | relURL }}">Transcript Coder</a></h3><p>{{ i18n "ce_tool1" }}</p></article>
+        <article class="ce-item v4-reveal"><h3><a href="{{ "/review/" | relURL }}">Review Kit</a></h3><p>{{ i18n "ce_tool2" }}</p></article>
+        <article class="ce-item v4-reveal"><h3><a href="{{ "/peer-review/" | relURL }}">Peer Review Desk</a></h3><p>{{ i18n "ce_tool3" }}</p></article>
       </div>
     </div>
   </section>
 
+  {{/* ================= PASSAGES ================= */}}
+  <section class="ce-section ce-passages on-dark" id="passages">
+    <div class="ce-snow ce-snow-b" aria-hidden="true"></div>
+    <div class="v4-wrap">
+      <h2 class="ce-h v4-reveal">{{ i18n "site_kicker_journey" }}</h2>
+      <p class="ce-body v4-reveal">{{ i18n "ce_passages_desc" }}</p>
+      <p class="ce-route-line v4-reveal" aria-hidden="true"><span></span><span></span><span class="now"></span></p>
+      <p class="v4-reveal"><a class="ce-more ce-more-dark" href="#journeyFilmSection">{{ i18n "ce_take_journey" }} <span aria-hidden="true">→</span></a></p>
+    </div>
+  </section>
 
-  <section class="claude-section claude-invite" id="invite"><div class="v4-wrap claude-door-wrap">
-    <div class="claude-door" aria-hidden="true"><span></span></div>
-    <div><p class="v4-kicker">Invite me to speak</p><h2 class="claude-h">The red door is open.</h2>
-    <p>Keynotes, guest lectures, workshops, and faculty development, in English or Chinese, online or in person.</p>
-    <ul class="claude-topics"><li>Writing with AI without losing the learner</li><li>Designing AI guidelines for university language programs</li><li>A practical introduction to quantitative ethnography and ENA</li><li>AI-supported systematic reviews, and what still needs a human</li></ul>
-    <a class="v4-more" href="{{ "speaking/" | relLangURL }}">Topics and how to invite me →</a></div>
-  </div></section>
-  <section class="claude-section" id="tools"><div class="v4-wrap">
-    <p class="v4-kicker">Free research tools</p><h2 class="claude-h">They run in your browser, and nothing is uploaded.</h2>
-    <div class="claude-grid">
-      <article class="claude-card v4-reveal"><h3>Transcript Coder</h3><p>Code interviews sentence by sentence, then export for thematic analysis or ENA.</p></article>
-      <article class="claude-card v4-reveal"><h3>Review Kit</h3><p>Screen studies, extract data, and draw a PRISMA 2020 flow diagram.</p></article>
-      <article class="claude-card v4-reveal"><h3>Peer Review Desk</h3><p>Anchor each concern to a passage, then write up comments.</p></article>
-    </div><p><a class="v4-more" href="{{ "tools/" | relLangURL }}">All tools →</a></p></div></section>
-  <section class="claude-section claude-write" id="write"><div class="v4-wrap claude-door-wrap">
-    <div class="claude-window" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-    <div><p class="v4-kicker">Write to me</p><h2 class="claude-h">The lit window.</h2>
-    <p>About a talk, a collaboration, or interview and process data you would like to model.</p>
-    <a class="v4-more" href="mailto:tianshihao@hiroshima-u.ac.jp">tianshihao@hiroshima-u.ac.jp →</a></div>
-  </div></section>
+  {{/* ================= WRITE ================= */}}
+  <section class="ce-section ce-write" id="write">
+    <div class="v4-wrap">
+      <h2 class="ce-h v4-reveal">{{ i18n "ce_write" }}</h2>
+      <p class="ce-body v4-reveal">{{ i18n "ce_write_desc" }}</p>
+      <p class="v4-reveal"><a class="ce-mail" href="mailto:tianshihao@hiroshima-u.ac.jp">tianshihao@hiroshima-u.ac.jp</a></p>
+    </div>
+  </section>
 
-  {{/* ================= 8. NOTES BY EMAIL =================
-       The Notes subscribe block (shared partial, also on note
-       singles, /notes/, the Publications hub and News pages) closes
-       the homepage, after Contact. */}}
+  {{/* ================= NOTES ================= */}}
   <section class="v4-section">
     <div class="v4-wrap">
       {{ partial "notes_subscribe.html" . }}
@@ -472,7 +349,89 @@
   })();
   </script>
 
+
 </div>
+<script>
+(function () {
+  /* Claude menu overlay */
+  var btn = document.getElementById('ceMenuBtn'), sheet = document.getElementById('ceMenuSheet'),
+      word = document.getElementById('ceMenuWord'), dock = document.getElementById('ceMenuDock');
+  if (btn && sheet) {
+    var open = false, lastY = window.scrollY;
+    function setOpen(v) {
+      open = v; sheet.hidden = !v;
+      btn.setAttribute('aria-expanded', v ? 'true' : 'false');
+      if (word) word.textContent = v ? {{ i18n "ce_close" | jsonify }} : {{ i18n "ce_menu" | jsonify }};
+      document.documentElement.style.overflow = v ? 'hidden' : '';
+      dock.classList.toggle('ce-menu-open', v);
+      var el = v ? sheet.querySelector('a') : btn;
+      if (el) setTimeout(function () { el.focus({ preventScroll: true }); }, 30);
+    }
+    btn.addEventListener('click', function () { setOpen(!open); });
+    sheet.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && open) setOpen(false); });
+    window.addEventListener('scroll', function () {
+      var y = window.scrollY;
+      if (!open) dock.classList.toggle('ce-menu-away', y > 600 && y > lastY);
+      lastY = y;
+    }, { passive: true });
+  }
+  /* Hear the name: characters write themselves, gold line sweeps */
+  var name = document.getElementById('ceName');
+  if (name) {
+    var chars = ['郝', '天', '时'], timer = null;
+    function speak(text, cls, ms) {
+      name.classList.remove('go', 'all', 'intro', 'one0', 'one1', 'one2');
+      void name.offsetWidth;
+      name.classList.add('go', cls);
+      clearTimeout(timer);
+      timer = setTimeout(function () { name.classList.remove('go', cls); }, ms);
+      try {
+        if (window.speechSynthesis) {
+          speechSynthesis.cancel();
+          var u = new SpeechSynthesisUtterance(text);
+          u.lang = 'zh-CN'; u.rate = 0.7; speechSynthesis.speak(u);
+        }
+      } catch (e) {}
+    }
+    name.querySelectorAll('.zi').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var i = parseInt(b.getAttribute('data-say'), 10);
+        speak(chars[i], 'one' + i, [1300, 1050, 1400][i]);
+      });
+    });
+    var hear = document.getElementById('ceHear');
+    if (hear) hear.addEventListener('click', function () { speak('郝天时', 'all', 4900); });
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (en) {
+          if (en.isIntersecting) {
+            name.classList.add('go', 'intro');
+            setTimeout(function () { name.classList.remove('go', 'intro'); }, 3000);
+            io.disconnect();
+          }
+        });
+      }, { threshold: 0.4 });
+      io.observe(name);
+    }
+  }
+  /* Citation map years 2024-2026 */
+  var world = document.getElementById('ceWorld');
+  if (world) {
+    document.querySelectorAll('.ce-years button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var y = parseInt(b.getAttribute('data-year'), 10);
+        document.querySelectorAll('.ce-years button').forEach(function (o) {
+          o.setAttribute('aria-pressed', o === b ? 'true' : 'false');
+        });
+        world.querySelectorAll('.ce-spot').forEach(function (s) {
+          s.style.opacity = parseInt(s.getAttribute('data-year'), 10) <= y ? '1' : '0.08';
+        });
+      });
+    });
+  }
+})();
+</script>
 {{- else -}}
   {{ partial "landing_page.html" . }}
 {{- end -}}
