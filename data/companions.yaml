@@ -151,6 +151,9 @@ icqe-2026-genai-writing:
     head: Nobody checked.
     sub: In 20,827 coded moments from 16 students, not one checked AI output against the source text.
   figures:
+  - img: fig1.jpg
+    caption: Figure 1 · Aggregate network
+    look: All 11 activities in one network. The thickest link joins revision_polishing and uncritical_uptake.
   - img: fig2a.jpg
     caption: Figure 2a · Higher-quality writers
     look: Thinking support sits at the centre of this map.
@@ -186,6 +189,8 @@ icqe-2026-genai-writing:
       head: 没有人核对。
       sub: 在来自16名学生的20,827个标记时刻中，没有一个人将AI生成的内容与源文本进行核对。
     figures:
+    - caption: 图1 · 聚合网络
+      look: 11 项活动同在一个网络中，最粗的连线连接 revision_polishing 与 uncritical_uptake。
     - caption: 图2a · 写作水平更高的作者
       look: “思维支持”位于这张地图的中心位置。
     - caption: 图2b · 写作水平较低的作者
@@ -218,6 +223,8 @@ icqe-2026-genai-writing:
       head: 誰も確認しなかった。
       sub: 16人の学生から得られた20,827件の記録された場面において、AIの出力を原文と照らし合わせた学生は一人もいなかった。
     figures:
+    - caption: 図1・集約ネットワーク
+      look: 11の活動が一つのネットワークに収まり、最も太い線は revision_polishing と uncritical_uptake を結ぶ。
     - caption: 図2a・より質の高いライター
       look: このマップの中心には、「思考のサポート」が位置しています。
     - caption: 図2b・執筆能力の低いライター

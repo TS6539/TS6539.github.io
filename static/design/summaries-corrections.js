@@ -1,8 +1,8 @@
 /* Corrections to summaries.js, checked against the articles in January 2027.
-   Each entry replaces only the fields it names. "hide" leaves out one figure: Figure 1 of the ICQE chapter is cut off halfway down. Delete "hide": 0 when a full picture is in place. summaries.js itself stays as it is on the site, with its full-size pictures.
+   Each entry replaces only the fields it names. Figure 1 of the ICQE chapter was restored in full on 2027-01-02 (hide removed). summaries.js itself stays as it is on the site, with its full-size pictures.
    To make these permanent, copy the values into summaries.js and delete this file together with its name in site.js. */
 window.TH_FIX = {
-"icqe-2026-genai-writing": {"hide": 0,
+"icqe-2026-genai-writing": {
   "zh": {"slips": [["思路与推理支持", "语言支持", "内容生成", "来源文本解读", "评估与反馈"], ["改写 AI 的输出", "照原样接受", "没有人把 AI 的输出与原文核对!"], ["修改与润色", "移入写作", "代替写作", "整合来源", "组间差异：d = 2.53!"]], "find": "没有人核对。", "tags": [["功能性使用", "5"], ["如何处理 AI 的输出", "2"], ["与写作的关系", "4"]]},
   "ja": {"slips": [["アイデアと論の支援", "言語面の支援", "内容の生成", "資料の解釈", "評価とフィードバック"], ["AIの出力を書き換える", "そのまま受け入れる", "AIの出力を資料と照合した例は0件!"], ["修正と推敲", "文章に取り込む", "執筆の代わりにする", "資料の統合", "群間の差：d = 2.53!"]], "tags": [["GenAIの機能的な使用", "5"], ["出力への関わり方", "2"], ["執筆との関係", "4"]]}
 },
