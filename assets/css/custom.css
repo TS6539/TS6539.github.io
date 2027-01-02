@@ -1529,3 +1529,15 @@ main h3{font-size:20px;margin-top:1.4rem}
 .spk-anchors{display:flex;flex-wrap:wrap;gap:1rem;margin:1rem 0 0}.spk-anchors a{color:#3f5a7a}
 .ci-stat b{font-size:30px}
 @media(min-width:900px){.blog-grid,.news-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}}
+
+/* A middle hero 2027-01-02: designed, not theatrical; Claude below retained */
+.v5-research-lines{list-style:none;padding:0;margin:1rem 0;display:grid;gap:.35rem}
+.v5-research-lines li{padding-left:1.1rem;position:relative}
+.v5-research-lines li::before{content:"";position:absolute;left:0;top:.55em;width:.5rem;height:.5rem;border-radius:50%;background:#b8432f}
+.v5-portrait-gold{position:relative}
+.v5-portrait-gold img{border-radius:6px;box-shadow:14px 14px 0 rgba(173,130,68,.28);animation:v5fade .9s ease both}
+.v5-places-strip{display:flex;justify-content:space-between;gap:1rem;margin:1.5rem 0;padding:.9rem 1.1rem;background:#3f5a7a;color:#fff;border-radius:8px;text-decoration:none;animation:v5fade 1s ease both}
+.v5-places-strip span{color:#f0d9a8}
+@keyframes v5fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(max-width:640px){.v5-places-strip{flex-direction:column}.v5-portrait-gold img{box-shadow:8px 8px 0 rgba(173,130,68,.28)}}
+@media(prefers-reduced-motion:reduce){.v5-portrait-gold img,.v5-places-strip{animation:none}}

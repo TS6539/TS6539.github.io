@@ -100,6 +100,7 @@
           <p class="v4-tagline v4-hero-item">{{ site.Params.hugoblox.identity.tagline }}</p>
           <p class="v4-hero-question v4-hero-item">{{ i18n "site_hero_question" }}</p>
           <blockquote class="v4-finding v4-hero-item">{{ i18n "site_finding_line" }}</blockquote>
+          <ul class="v5-research-lines v4-hero-item"><li>AI feedback in L2 writing</li><li>Authorship &amp; judgment</li><li>Quantitative ethnography</li><li>Tools for novice researchers</li></ul>
           <div class="v4-hero-actions v4-hero-item">
             {{/* Contact row. History: the 2026-11-19 brief made
                  Download CV the single filled pill with "Discuss a
@@ -144,9 +145,8 @@
           </div>
         </div>
         {{- with $avatar }}
-        <figure class="v4-portrait v4-hero-item">
-          {{- $img := .Fill "760x950 webp q88" -}}
-          <img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ i18n "site_portrait_alt" (dict "Name" $profile.title) }}" loading="eager">
+        <figure class="v4-portrait v5-portrait-gold v4-hero-item">
+          <img src="{{ "images/portrait-hawaiian.jpg" | relURL }}" width="637" height="869" alt="{{ i18n "site_portrait_alt" (dict "Name" $profile.title) }}" loading="eager">
         </figure>
         {{- end }}
       </div>
@@ -201,6 +201,7 @@
         </div>
       </div>
 
+      <a class="v5-places-strip v4-hero-item" href="{{ "journey/" | relLangURL }}">Beijing · Los Angeles · Hiroshima <span>Journey →</span></a>
       {{/* Bio + rail (interests, education). */}}
       <div class="v4-bio">
         <div class="v4-bio-text">{{ $profile.bio | markdownify }}</div>
