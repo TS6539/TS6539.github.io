@@ -37,7 +37,6 @@
 {{ if eq $lang "zh" }}<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;600&family=Noto+Serif+SC:wght@500&display=swap">{{ else if eq $lang "ja" }}<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600&family=Shippori+Mincho:wght@500&family=Yuji+Syuku&display=swap">{{ end }}
 <link rel="preload" as="font" type="font/woff2" href="/design/fonts/gentium-book-plus-latin-400-normal.woff2" crossorigin>
 <link rel="stylesheet" href="/design/site.css?v={{ now.Unix }}">
-<noscript><style>.pt{background:url(/design/img/portrait-cutout.webp) 50% 100%/auto 100% no-repeat}</style></noscript>
 {{ if templates.Exists "_partials/blox-analytics/index.html" }}{{ partialCached "blox-analytics/index" . }}{{ end }}
 {{ partial "finished/head-extra.html" . }}
 </head>

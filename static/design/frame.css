@@ -30,7 +30,7 @@ html:lang(ja){--serif:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif
 @font-face{font-family:"Serif G";src:local("Georgia");size-adjust:92%}@font-face{font-family:"Serif T";src:local("Times New Roman"),local("Liberation Serif");size-adjust:101%}@font-face{font-family:"Serif N";src:local("Noto Serif");size-adjust:87%}
 .pill{transition:transform .15s}.pill:hover{transform:translateY(-1px)}
 .bar-in{box-sizing:border-box;padding-right:var(--dock-wide,146px)}
-@media (max-width:700px){.bar-in{padding-right:var(--dock,92px)}.mark{width:54px;height:22px}.langs{font-size:16px;gap:11px!important}}
+@media (max-width:700px){.bar-in{padding-right:var(--dock,92px)}.mark{width:50px;height:26px}.langs{font-size:16px;gap:11px!important}}
 .langs{display:flex;align-items:center;gap:clamp(12px,1.5vw,22px);white-space:nowrap}
 .langs a,.langs a:hover,.on-dark .langs a:not(.pill){display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:none}.langs a:hover,.on-dark .langs a:not(.pill):hover{text-decoration:underline;text-decoration-color:currentColor;text-underline-offset:7px;text-decoration-thickness:1.5px}
 .langs a[aria-current],.on-dark .langs a[aria-current]:not(.pill){text-decoration:underline;text-decoration-color:currentColor;text-underline-offset:7px;text-decoration-thickness:1.5px}

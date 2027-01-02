@@ -1,7 +1,7 @@
 {{- /* The header and menu for pages that are not finished pages. Turned on with hugoblox.header.style: tianshi */ -}}
 {{- $lang := .Language.Lang -}}{{- $page := . -}}
 <div class="th-bar" lang="{{ if eq $lang "zh" }}zh-Hans{{ else }}{{ $lang }}{{ end }}"><div class="bar-in">
-<a class="home pill" href="{{ .Site.Home.RelPermalink }}" aria-label="Tianshi Hao"><svg class="mark" aria-hidden="true" width="78" height="32" viewBox="0 0 78 32" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" style="display: block"><path d="M3 20C9 23 13 29 20 29 27 29 28 5 35 4L46 4C53 4 51 21 57 21 64 21 69 12 75 4"></path></svg></a>
+<a class="home pill" href="{{ .Site.Home.RelPermalink }}" aria-label="Tianshi Hao"><svg class="mark" aria-hidden="true" width="70" height="36" viewBox="0 0 70 36" fill="currentColor" stroke="currentColor" stroke-width="3" stroke-linecap="round" style="display: block"><path fill="none" d="M7 26L33 9L62 23"></path><g stroke="none"><circle cx="7" cy="26" r="6"></circle><circle cx="33" cy="9" r="7.5"></circle><circle cx="62" cy="23" r="6"></circle></g></svg></a>
 <div class="langs">
 {{- range slice (dict "l" "en" "t" "English" "c" "en") (dict "l" "zh" "t" "中文" "c" "zh-Hans") (dict "l" "ja" "t" "日本語" "c" "ja") -}}
   {{- $url := cond (eq .l "en") "/" (printf "/%s/" .l) -}}{{- $l := .l -}}
