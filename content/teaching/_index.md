@@ -1,4 +1,6 @@
 ---
+layout: finished
+finished: teaching
 title: Teaching
 summary: "Teaching by Tianshi Hao at Hiroshima University: writing with AI courses, English communication curriculum development, and faculty development."
 

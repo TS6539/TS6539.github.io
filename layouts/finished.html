@@ -1,6 +1,6 @@
 {{- /* One layout for all finished pages. In the front matter of a page:
        layout: finished
-       finished: home | publications | paper | speaking
+       finished: home | publications | paper | speaking | teaching | projects
      It shows layouts/_partials/finished/<finished>.<language>.html */ -}}
 {{- $lang := .Language.Lang -}}{{- $key := .Params.finished | default "home" -}}
 {{- $body := printf "finished/%s.%s.html" $key $lang -}}
@@ -12,6 +12,8 @@
   {{- $meta = merge $meta (dict "publications.en" (dict "title" "Publications | Tianshi Hao" "description" "Forty works by Tianshi Hao on generative AI, second language writing, quantitative ethnography, games, and evidence synthesis.")) -}}
   {{- $meta = merge $meta (dict "paper.en" (dict "title" "Patterns of Generative AI Use Associated with Higher- and Lower-Quality Source-Based English Writing | Tianshi Hao" "description" "How sixteen first-year students in Japan used ChatGPT while writing from sources, and what went with stronger and weaker essays.")) -}}
   {{- $meta = merge $meta (dict "speaking.en" (dict "title" "Talks and workshops | Tianshi Hao" "description" "Talks and workshops by Tianshi Hao on writing with AI, AI guidelines for universities, quantitative ethnography, and AI-supported systematic reviews.")) -}}
+  {{- $meta = merge $meta (dict "teaching.en" (dict "title" "Teaching | Tianshi Hao" "description" "How Tianshi Hao teaches writing with AI at Hiroshima University: the course, its ten sessions, and the Displacement Log.")) -}}
+  {{- $meta = merge $meta (dict "projects.en" (dict "title" "Projects and tools | Tianshi Hao" "description" "Current research projects by Tianshi Hao, and free browser tools for coding interviews, systematic reviews, and peer review.")) -}}
 {{- $m := index $meta (printf "%s.%s" $key $lang) | default dict -}}
 {{- $title := $m.title | default .Title -}}{{- $desc := $m.description | default .Description -}}
 <!doctype html>

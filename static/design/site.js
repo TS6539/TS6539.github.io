@@ -87,16 +87,49 @@ all('[data-focus]').forEach((box) => all('[data-focus-to]', box).forEach((b) => 
   all('[data-focus-to]', box).forEach((x) => x.setAttribute('aria-pressed', x.dataset.focusTo === now));
 })));
 
+/* ---- publications: the numbers count up, and the works appear year by year ---- */
+const playTimeline = (box, out) => {
+  const wide = box.querySelector('.tl'), tall = box.querySelector('.tlv');
+  box.classList.remove('run'); box.eye?.disconnect();
+  if (!wide.offsetWidth) { // on a phone the years run down the page, and each one fills in when you reach it
+    box.classList.add('wait'); const rows = tall.querySelectorAll('.tv-y'); rows.forEach((r) => r.classList.remove('seen'));
+    box.eye = new IntersectionObserver((all) => all.forEach((e) => { if (e.isIntersecting) { box.eye.unobserve(e.target); e.target.classList.add('seen'); } }), { rootMargin: '0px 0px -12% 0px' }); rows.forEach((r) => box.eye.observe(r)); return;
+  }
+  const T = 8000, due = [...wide.querySelectorAll('[data-d]')].map((e) => e.dataset.d * 1000), inside = wide.firstElementChild, me = box.turn = (box.turn || 0) + 1, t0 = performance.now(); let hand = false;
+  ['pointerdown', 'wheel', 'touchstart'].forEach((k) => wide.addEventListener(k, () => { hand = true; }, { once: true, passive: true })); // once you move it yourself, it stops following the years
+  box.classList.remove('wait'); void box.offsetWidth; box.classList.add('run');
+  const step = (now) => {
+    if (box.turn !== me || !box.isConnected) return; const t = now - t0, room = inside.offsetWidth - wide.clientWidth;
+    out.textContent = due.filter((d) => d <= t).length; if (room > 4 && !hand) wide.scrollLeft = Math.max(0, Math.min(room, inside.offsetWidth * t / T - wide.clientWidth * 0.62));
+    if (t < T + 900) requestAnimationFrame(step); else box.classList.remove('run');
+  };
+  requestAnimationFrame(step);
+};
+const countUp = (box) => box.querySelectorAll('[data-to]').forEach((el) => {
+  const to = +el.dataset.to, t0 = performance.now(), step = (now) => { const k = Math.min(1, Math.max(0, now - t0) / 1600); el.textContent = Math.round(to * (1 - (1 - k) ** 3)); if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+});
+const line40 = one('[data-timeline]'), counted = one('[data-tl-count]');
+if (line40) {
+  one('[data-replay]').addEventListener('click', () => playTimeline(line40, counted));
+  if (!calm && window.IntersectionObserver) {
+    line40.classList.add('wait');
+    const eye = new IntersectionObserver((seen) => seen.forEach((e) => { if (!e.isIntersecting) return; eye.unobserve(e.target); if (e.target === line40) playTimeline(line40, counted); else countUp(e.target); }), { threshold: 0.08 });
+    eye.observe(line40); eye.observe(one('[data-stats]'));
+  }
+  if (innerWidth < 700) { const g = one('[data-group="2025"]'); g.dataset.old = ''; g.hidden = true; one('[data-heading]').textContent = 'The latest 6 works'; one('[data-older]').textContent = 'Show 34 earlier works'; } // a shorter list to start with on a phone
+}
+
 /* ---- the list of publications ---- */
-const picks = all('.pick[data-line]');
+const picks = all('[data-line]');
 if (picks.length) {
   const works = all('[data-work]'), groups = all('[data-group]'), head = one('[data-heading]'), clear = one('[data-clear]'), older = one('[data-older]'); let line = null, open = false;
   const show = () => {
-    picks.forEach((p) => p.setAttribute('aria-pressed', p.dataset.line === line)); picks[0].parentElement.classList.toggle('picked', line !== null);
+    picks.forEach((p) => p.setAttribute('aria-pressed', p.dataset.line === line)); 
     works.forEach((w) => { w.hidden = line !== null && w.dataset.work !== line; });
     groups.forEach((g) => { g.hidden = !all('[data-work]', g).some((w) => !w.hidden) || (line === null && !open && 'old' in g.dataset); });
     const n = works.filter((w) => !w.hidden && !w.closest('[data-group]').hidden).length; clear.hidden = line === null; older.hidden = open || line !== null;
-    head.textContent = line !== null ? one('span', picks[line]).firstChild.textContent.trim() + ', ' + n + ' works' : open ? 'All ' + n + ' works' : 'The latest ' + n + ' works';
+    head.textContent = line !== null ? picks[line].childNodes[1].textContent.trim() + ', ' + n + ' works' : open ? 'All ' + n + ' works' : 'The latest ' + n + ' works';
   };
   picks.forEach((p) => p.addEventListener('click', () => { line = line === p.dataset.line ? null : p.dataset.line; show(); }));
   clear.addEventListener('click', () => { line = null; show(); }); older.addEventListener('click', () => { open = true; show(); });
