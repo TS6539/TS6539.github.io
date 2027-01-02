@@ -135,6 +135,62 @@ if (picks.length) {
   clear.addEventListener('click', () => { line = null; show(); }); older.addEventListener('click', () => { open = true; show(); });
 }
 
+/* ---- a cover opens the summary of its work; the texts are in summaries.js ---- */
+const openSummary = (d, page, from, lang) => {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, root = document.documentElement, tip = [-1.1, 0.7, -0.5, 1.2, -0.8, 0.9, -1.3, 0.5];
+  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+  const pic = ([src, w, h], alt) => { const i = el('img'); i.src = src; i.width = w; i.height = h; i.alt = alt; return i; };
+  const press = (cls, label) => { const b = el('button', cls); b.type = 'button'; if (label) b.setAttribute('aria-label', label); return b; };
+  const words = { en: ['Close', 'Read the paper', 'More about this work', 'First page', 'Close picture'], zh: ['关闭', '阅读论文', '了解这项研究', '论文首页', '关闭图片'], ja: ['閉じる', '論文を読む', 'この研究について', '論文の1ページ目', '画像を閉じる'] };
+  const box = el('dialog', 'sum'), inside = el('div', 'sum-in'), top = el('div', 'sum-top'), close = press('sum-x'), title = el('h2', '', d.title), by = el('p', 'sum-by'), body = el('div', 'sum-body'), side = el('div', 'sum-side'), sheet = press('sum-page'), go = el('div', 'sum-go'), main = el('div', 'sum-main');
+  box.style.setProperty('--c', d.hue); title.id = 'sum-title'; box.setAttribute('aria-labelledby', 'sum-title');
+  close.innerHTML = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 4L16 16M16 4L4 16"></path></svg>';
+  by.append(d.by[0], el('b', '', 'Tianshi Hao'), d.by[1] + ' (' + d.year + '). ', el('i', '', d.venue), d.pages);
+  const zoom = (p, text, say) => {
+    const z = el('dialog', 'sum-zoom'), row = el('div'), b = press('', ''); b.textContent = say; z.setAttribute('aria-label', text); row.append(el('span', '', text), b); z.append(pic(p, text), row);
+    z.addEventListener('click', () => z.close()); z.addEventListener('close', () => z.remove()); document.body.append(z); z.showModal(); b.focus({ preventScroll: true }); z.scrollTop = 0;
+  };
+  const fill = (l) => {
+    const t = d[l], w = words[l]; box.lang = { en: 'en', zh: 'zh-Hans', ja: 'ja' }[l]; close.setAttribute('aria-label', w[0]); main.textContent = ''; go.textContent = '';
+    const tags = el('ul', 'sum-tags'), slips = el('div', 'sum-slips'), find = el('p', 'sum-find'); let k = 0;
+    t.tags.forEach(([name, n]) => { const li = el('li', '', name); li.append(el('b', '', n)); tags.append(li); });
+    t.slips.forEach((col) => { const ul = el('ul'); col.forEach((s) => { const li = el('li', s.endsWith('!') ? 'hi' : '', s.replace(/!$/, '')); li.style.setProperty('--r', tip[k++ % 8] + 'deg'); ul.append(li); }); slips.append(ul); });
+    find.append(el('strong', '', t.find), el('span', '', t.note)); main.append(el('h3', '', t.head), tags, slips, find);
+    if (d.figs.length) { const row = el('div', 'sum-figs'); row.style.setProperty('--n', Math.max(3, d.figs.length)); d.figs.forEach((f, i) => { const fig = el('figure'), b = press('', t.figs[i]); b.append(pic(f, '')); b.addEventListener('click', () => zoom(f, t.figs[i], w[4])); fig.append(b, el('figcaption', '', t.figs[i])); row.append(fig); }); main.append(row); }
+    sheet.setAttribute('aria-label', w[3]); sheet.onclick = () => zoom(d.page, d.title, w[4]);
+    const link = (href, text) => { const a = el('a', '', text); a.href = href; go.append(a); }; if (d.doi) link('https://doi.org/' + d.doi, w[1]); link(page, w[2]);
+  };
+  const langs = ['en', 'zh', 'ja'].filter((l) => d[l]); lang = langs.includes(lang) ? lang : 'en';
+  if (langs.length > 1) { // shows by itself once a summary has Chinese or Japanese text
+    box.classList.add('has-lang'); const row = el('div', 'sum-lang'); langs.forEach((l) => { const b = press('', ''); b.textContent = { en: 'EN', zh: '中文', ja: '日本語' }[l]; b.setAttribute('aria-pressed', l === lang); b.addEventListener('click', () => { [...row.children].forEach((x) => x.setAttribute('aria-pressed', x === b)); fill(l); fly(0); }); row.append(b); }); top.append(row);
+  }
+  sheet.append(pic(d.page, '')); side.append(sheet, go); top.append(close); body.append(side, main); inside.append(title, by, body); box.append(top, inside); fill(lang);
+  const put = (n, frames, ms, wait) => n.animate(frames, { duration: ms, delay: wait, easing: 'cubic-bezier(.2,.85,.25,1)', fill: 'backwards' });
+  const fly = (wait) => { // every slip comes out of the first page
+    if (calm) return; const p = sheet.getBoundingClientRect(), all = [...main.querySelectorAll('.sum-tags li, .sum-slips li')], at = all.map((n) => n.getBoundingClientRect());
+    all.forEach((n, i) => put(n, [{ transform: 'translate(' + (p.x + p.width / 2 - at[i].x - at[i].width / 2) + 'px,' + (p.y + p.height / 2 - at[i].y - at[i].height / 2) + 'px) scale(.5) rotate(' + tip[i % 8] * 9 + 'deg)', opacity: 0 }, { opacity: 1, offset: 0.35 }, { transform: 'none', opacity: 1 }], 680, wait + i * 42));
+    const end = wait + all.length * 42 + 120; [...main.querySelectorAll('.sum-find, .sum-figs figure')].forEach((n, i) => put(n, [{ transform: 'translateY(26px)', opacity: 0 }, { transform: 'none', opacity: 1 }], 460, end + i * 80));
+  };
+  const small = innerWidth <= 700, away = () => { const b = box.getBoundingClientRect(), f = (from.querySelector('img') || from).getBoundingClientRect(); return small || !f.width ? 'translateY(' + b.height + 'px)' : 'translate(' + (f.x + f.width / 2 - b.x - b.width / 2) + 'px,' + (f.y + f.height / 2 - b.y - b.height / 2) + 'px) scale(' + f.width / b.width + ')'; };
+  let leaving = false; const leave = () => {
+    if (leaving) return; leaving = true; if (calm) return box.close();
+    box.animate([{ transform: 'none', opacity: 1 }, { transform: away(), opacity: small ? 1 : 0 }], { duration: 240, easing: 'cubic-bezier(.5,0,.8,.4)', fill: 'forwards' }).finished.then(() => box.close(), () => box.close());
+  };
+  close.addEventListener('click', leave); box.addEventListener('cancel', (e) => { if (e.target === box) { e.preventDefault(); leave(); } }); box.addEventListener('click', (e) => { if (e.target === box) leave(); });
+  box.addEventListener('close', (e) => { if (e.target !== box) return; root.style.overflow = ''; box.remove(); from.focus({ preventScroll: true }); });
+  document.body.append(box); root.style.overflow = 'hidden'; box.showModal(); close.focus({ preventScroll: true }); box.scrollTop = 0;
+  if (innerHeight > 2200) { box.style.margin = '0 auto'; box.style.top = Math.max(20, from.getBoundingClientRect().top - 260) + 'px'; box.style.maxHeight = 'none'; } // on the design canvas the whole page is one tall window
+  if (!calm) { const f = away(); fly(250); box.animate([{ transform: f, opacity: small ? 1 : 0 }, { opacity: 1, offset: 0.5 }, { transform: 'none', opacity: 1 }], { duration: 400, easing: 'cubic-bezier(.2,.85,.25,1)' }); }
+};
+all('[data-summary]').forEach((b) => {
+  const key = b.dataset.summary, ready = () => load('summaries.js'), page = (b.closest('article')?.querySelector('h3 a') || {}).href; b.addEventListener('pointerenter', ready, { once: true }); b.addEventListener('focus', ready, { once: true });
+  b.addEventListener('click', async () => {
+    try { await ready(); } catch (e) { location.href = page; return; }
+    const d = TH_SUMMARIES[key], at = ([file, w, h]) => [HERE + 'img/' + file, w, h], lang = document.documentElement.lang.slice(0, 2); if (!d) { location.href = page; return; }
+    if (!document.querySelector('.sum')) openSummary({ ...d, page: at(d.page), figs: d.figs.map(at) }, page, b, lang);
+  });
+});
+
 /* ---- copy buttons ---- */
 all('[data-copy]').forEach((b) => b.addEventListener('click', () => {
   const say = one('span', b), done = (t) => { say.textContent = t; };
