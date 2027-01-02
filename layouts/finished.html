@@ -1,0 +1,49 @@
+{{- /* One layout for all finished pages. In the front matter of a page:
+       layout: finished
+       finished: home | publications | paper | speaking
+     It shows layouts/_partials/finished/<finished>.<language>.html */ -}}
+{{- $lang := .Language.Lang -}}{{- $key := .Params.finished | default "home" -}}
+{{- $body := printf "finished/%s.%s.html" $key $lang -}}
+{{- if not (templates.Exists (printf "_partials/%s" $body)) }}{{ errorf "No finished page for %q in %q. Remove `layout: finished` from %s, or add layouts/_partials/%s" $key $lang .Path $body }}{{ end -}}
+{{- $meta := dict -}}
+  {{- $meta = merge $meta (dict "home.en" (dict "title" "AI in Language Education | Tianshi Hao" "description" "Tianshi Hao studies what learners still do, decide, and learn when they write with generative AI. Specially Appointed Assistant Professor, Hiroshima University.")) -}}
+  {{- $meta = merge $meta (dict "home.zh" (dict "title" "语言教育中的人工智能 | Tianshi Hao" "description" "郝天時研究学习者在使用生成式人工智能写作时，仍然亲自做什么、决定什么、学到什么。广岛大学特任助理教授。")) -}}
+  {{- $meta = merge $meta (dict "home.ja" (dict "title" "言語教育におけるAI | Tianshi Hao" "description" "生成AIと書くとき、学習者はなお何を行い、何を決め、何を学ぶのか。広島大学 特任助教 郝天時の研究サイト。")) -}}
+  {{- $meta = merge $meta (dict "publications.en" (dict "title" "Publications | Tianshi Hao" "description" "Forty works by Tianshi Hao on generative AI, second language writing, quantitative ethnography, games, and evidence synthesis.")) -}}
+  {{- $meta = merge $meta (dict "paper.en" (dict "title" "Patterns of Generative AI Use Associated with Higher- and Lower-Quality Source-Based English Writing | Tianshi Hao" "description" "How sixteen first-year students in Japan used ChatGPT while writing from sources, and what went with stronger and weaker essays.")) -}}
+  {{- $meta = merge $meta (dict "speaking.en" (dict "title" "Talks and workshops | Tianshi Hao" "description" "Talks and workshops by Tianshi Hao on writing with AI, AI guidelines for universities, quantitative ethnography, and AI-supported systematic reviews.")) -}}
+{{- $m := index $meta (printf "%s.%s" $key $lang) | default dict -}}
+{{- $title := $m.title | default .Title -}}{{- $desc := $m.description | default .Description -}}
+<!doctype html>
+<html lang="{{ if eq $lang "zh" }}zh-Hans{{ else }}{{ $lang }}{{ end }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $desc }}">
+<link rel="canonical" href="{{ .Permalink }}">
+{{ range .AllTranslations }}<link rel="alternate" hreflang="{{ if eq .Language.Lang "zh" }}zh-Hans{{ else }}{{ .Language.Lang }}{{ end }}" href="{{ .Permalink }}">
+{{ end -}}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tianshi Hao">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $desc }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:image" content="{{ "design/img/share.jpg" | absURL }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2149B4">
+{{ with .OutputFormats.Get "RSS" }}<link rel="alternate" type="application/rss+xml" href="{{ .RelPermalink }}" title="Tianshi Hao">{{ end }}
+{{ if templates.Exists "_partials/functions/get_site_icon.html" }}{{ with (partial "functions/get_site_icon" 32).resource }}<link rel="icon" href="{{ .RelPermalink }}">{{ end }}{{ end }}
+{{ if eq $lang "zh" }}<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;600&family=Noto+Serif+SC:wght@500&display=swap">{{ else if eq $lang "ja" }}<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600&family=Shippori+Mincho:wght@500&family=Yuji+Syuku&display=swap">{{ end }}
+<link rel="preload" as="font" type="font/woff2" href="/design/fonts/gentium-book-plus-latin-400-normal.woff2" crossorigin>
+<link rel="stylesheet" href="/design/site.css?v={{ now.Unix }}">
+<noscript><style>.pt{background:url(/design/img/portrait-cutout.webp) 50% 100%/auto 100% no-repeat}</style></noscript>
+{{ if templates.Exists "_partials/blox-analytics/index.html" }}{{ partialCached "blox-analytics/index" . }}{{ end }}
+{{ partial "finished/head-extra.html" . }}
+</head>
+<body class="page-{{ $key }}" data-season="{{ .Site.Params.season | default "new-year" }}">
+<a class="skip" href="#main-content">{{ if eq $lang "zh" }}跳到主要内容{{ else if eq $lang "ja" }}本文へスキップ{{ else }}Skip to content{{ end }}</a>
+{{ partial $body . }}
+<script src="/design/site.js?v={{ now.Unix }}" defer></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{{- /* The footer for pages that are not finished pages. Turned on with hugoblox.footer.style: tianshi */ -}}
+<div class="th-foot">
+{{ if eq .Language.Lang "zh" }}<div class="row1"><div><h2 class="t-md">写信给我</h2><p>关于演讲、合作，或你想建模的访谈与过程数据。</p></div><a class="mail" href="mailto:tianshihao@hiroshima-u.ac.jp">tianshihao@hiroshima-u.ac.jp</a></div>
+<nav class="more"><a href="/zh/projects/">研究项目</a><a href="/zh/experience/">经历</a><a href="/zh/notes/">笔记</a><a href="/zh/blog/">全部新闻</a><a href="/zh/impact/">引用与审稿</a></nav>
+<div class="legal">© {{ now.Year }} Tianshi Hao. 许可协议： <a href="https://creativecommons.org/licenses/by-nc-nd/4.0">CC BY-NC-ND 4.0</a></div>
+{{ else if eq .Language.Lang "ja" }}<div class="row1"><div><h2 class="t-md">メールをください</h2><p>講演、共同研究、あるいはモデル化したいインタビューやプロセスデータについて。</p></div><a class="mail" href="mailto:tianshihao@hiroshima-u.ac.jp">tianshihao@hiroshima-u.ac.jp</a></div>
+<nav class="more"><a href="/ja/projects/">プロジェクト</a><a href="/ja/experience/">経歴</a><a href="/ja/notes/">ノート</a><a href="/ja/blog/">ニュース一覧</a><a href="/ja/impact/">引用と査読</a></nav>
+<div class="legal">© {{ now.Year }} Tianshi Hao. ライセンス： <a href="https://creativecommons.org/licenses/by-nc-nd/4.0">CC BY-NC-ND 4.0</a></div>
+{{ else }}<div class="row1"><div><h2 class="t-md">Write to me</h2><p>About a talk, a collaboration, or interview and process data you would like to model.</p></div><a class="mail" href="mailto:tianshihao@hiroshima-u.ac.jp">tianshihao@hiroshima-u.ac.jp</a></div>
+<nav class="more"><a href="/projects/">Projects</a><a href="/experience/">Experience</a><a href="/notes/">Notes</a><a href="/blog/">All news</a><a href="/impact/">Citations and peer review</a></nav>
+<div class="legal">© {{ now.Year }} Tianshi Hao. Licensed under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0">CC BY-NC-ND 4.0</a></div>
+{{ end }}</div>

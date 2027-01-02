@@ -1,0 +1,5 @@
+{{- /* Loads the new colors, type, header and menu on every page that uses the theme's own layout. */ -}}
+{{ if eq .Language.Lang "zh" }}<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;600&family=Noto+Serif+SC:wght@500&display=swap">{{ else if eq .Language.Lang "ja" }}<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600&family=Shippori+Mincho:wght@500&family=Yuji+Syuku&display=swap">{{ end }}
+<link rel="stylesheet" href="/design/frame.css?v={{ now.Unix }}">
+<script>try{localStorage.setItem("wc-color-theme","light")}catch(e){}document.documentElement.classList.remove("dark");document.documentElement.style.colorScheme="light"</script>
+<script src="/design/site.js?v={{ now.Unix }}" defer></script>

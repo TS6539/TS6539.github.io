@@ -1,4 +1,6 @@
 ---
+layout: finished
+finished: home
 # Leave the homepage title empty to use the site title
 title: '语言教育中的人工智能'
 summary: ''

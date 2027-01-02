@@ -37,7 +37,7 @@ hugoblox:
     pack: "default"
     # Optional: Override theme pack colors
     colors:
-      primary: "" # Tailwind palette name or hex (e.g., "indigo" or "#6366f1")
+      primary: "#2149B4" # Tailwind palette name or hex (e.g., "indigo" or "#6366f1")
       secondary: ""
       neutral: "stone" # Affects gray utilities (text-gray-*, bg-gray-*) — warm grays for the v5 paper palette
     # Optional: Mode-specific color overrides
@@ -88,16 +88,16 @@ hugoblox:
   header:
     enable: true
     # Header style variant
-    style: navbar # navbar | navbar-simple | minimal
+    style: tianshi # navbar | navbar-simple | minimal
     # Stick to top on scroll
-    sticky: true
+    sticky: false
     # Menu alignment
     align: center # left | center | right
     # Feature toggles
     search: true
-    theme_toggle: true
+    theme_toggle: false
     theme_picker: false
-    language_switcher: true
+    language_switcher: false
     # Call-to-action button
     cta:
       enable: false
@@ -110,7 +110,7 @@ hugoblox:
   # ────────────────────────────────────────────────────────────────────────────
   footer:
     # Footer style variant
-    style: minimal # minimal | columns | centered
+    style: tianshi # minimal | columns | centered
     language_switcher: false
     # Custom footer text (HTML supported)
     text: ""

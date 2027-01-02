@@ -1,4 +1,6 @@
 ---
+layout: finished
+finished: paper
 title: "Patterns of Generative AI Use Associated with Higher- and Lower-Quality Source-Based English Writing"
 authors:
   - me

@@ -1,4 +1,6 @@
 ---
+layout: finished
+finished: home
 # Leave the homepage title empty to use the site title
 title: '言語教育におけるAI'
 summary: ''

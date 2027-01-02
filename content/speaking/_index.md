@@ -1,4 +1,6 @@
 ---
+layout: finished
+finished: speaking
 title: "Speaking & Collaboration"
 summary: "Talks, guest lectures, workshops and research collaborations with Tianshi Hao on generative AI in language education, quantitative ethnography, and AI-supported evidence synthesis."
 date: 2026-11-19
