@@ -1541,3 +1541,22 @@ main h3{font-size:20px;margin-top:1.4rem}
 @keyframes v5fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media(max-width:640px){.v5-places-strip{flex-direction:column}.v5-portrait-gold img{box-shadow:8px 8px 0 rgba(173,130,68,.28)}}
 @media(prefers-reduced-motion:reduce){.v5-portrait-gold img,.v5-places-strip{animation:none}}
+
+/* Claude redesign below opening */
+.v4-home{font-family:"Source Sans 3","Source Sans Pro",-apple-system,"Segoe UI",sans-serif}
+.v4-home h1,.v4-home h2,.v4-home h3,.claude-h{font-family:Gentium,"Gentium Plus",Georgia,"Songti SC",serif}
+.claude-section{padding:64px 0;border-top:1px solid rgba(182,154,96,.35)}
+.claude-h{font-size:clamp(28px,4vw,44px);line-height:1.15;margin:.2em 0 .6em;color:#263139}
+.claude-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.claude-card{background:#fcfdfe;border:1px solid #e3e0d5;border-radius:10px;padding:24px;transition:transform .35s ease,box-shadow .35s ease}
+.claude-card:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(38,49,57,.12)}
+.claude-card span{color:#b8432f;font-weight:700}.claude-card em{color:#8a6d2f}
+.claude-door-wrap{display:grid;grid-template-columns:140px 1fr;gap:36px;align-items:center}
+.claude-door{width:120px;height:220px;background:#b8432f;border-radius:6px 6px 0 0;position:relative;box-shadow:inset 0 0 0 6px rgba(0,0,0,.12)}
+.claude-door span{position:absolute;right:16px;top:110px;width:12px;height:12px;border-radius:50%;background:#d9a84a}
+.claude-window{width:140px;height:170px;background:#263139;display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:10px;border-radius:6px}
+.claude-window span{background:#f2c96b;animation:claudeGlow 3s ease-in-out infinite alternate}
+@keyframes claudeGlow{from{opacity:.75}to{opacity:1}}
+.claude-topics{line-height:1.9}
+@media(max-width:640px){.claude-door-wrap{grid-template-columns:1fr}.claude-door{height:120px}.claude-section{padding:40px 0}}
+@media(prefers-reduced-motion:reduce){.claude-card,.claude-window span{animation:none;transition:none}}
