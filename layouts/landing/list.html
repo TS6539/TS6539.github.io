@@ -155,7 +155,7 @@
           {{- range site.Data.citations.institutions }}
           {{- $x := mul (div (add .lng 180.0) 360.0) 1000.0 -}}
           {{- $y := mul (div (sub 90.0 .lat) 180.0) 500.0 -}}
-          <circle class="ce-spot" data-year="{{ .year_min }}" cx="{{ printf "%.1f" $x }}" cy="{{ printf "%.1f" $y }}" r="{{ add 2.2 (mul .citing_papers 0.7) }}"><title>{{ .name }}, {{ .city }}</title></circle>
+          <path class="ce-arc" data-year="{{ .year_min }}" d="M888 154 Q{{ printf "%.0f" (div (add 888.0 $x) 2.0) }} {{ printf "%.0f" (sub (div (add 154.0 $y) 2.0) 70.0) }} {{ printf "%.1f" $x }} {{ printf "%.1f" $y }}"/><circle class="ce-spot" data-year="{{ .year_min }}" cx="{{ printf "%.1f" $x }}" cy="{{ printf "%.1f" $y }}" r="{{ add 2.2 (mul .citing_papers 0.7) }}"><title>{{ .name }}, {{ .city }}</title></circle>
           {{- end }}
           <circle class="ce-city" cx="888" cy="154" r="5"/><text class="ce-city-label" x="888" y="140" text-anchor="middle">{{ i18n "site_city_hiroshima" }}</text>
           <circle class="ce-city" cx="169" cy="154" r="5"/><text class="ce-city-label" x="169" y="140" text-anchor="middle">{{ i18n "site_city_la" }}</text>

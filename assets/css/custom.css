@@ -1720,3 +1720,23 @@ body:has(.ce-home) #nav-menu,body:has(.ce-home) label[for="nav-toggle"]{display:
 .ce-snow,.ce-bead,.ce-river-track::before,.ce-menu-dock{animation:none;transition:none}
 .ce-name .zi svg,.ce-hear i,.ce-menu-btn{transition:none}
 }
+
+/* PDF match 2027-01-02: Claude blue hero, mustard invite, paired columns */
+.ce-opening{background:#2149B4;color:#fff;margin:0 calc(50% - 50vw);padding:3.5rem calc(50vw - 50%) 0}
+.ce-opening .v4-name{color:#fff;font-size:clamp(3.2rem,7vw,5.6rem);line-height:1.02}
+.ce-opening .v4-kicker,.ce-opening .v4-role,.ce-opening .v4-hero-question{color:#dbe6ff}
+.ce-opening .ce-name{color:#fff;width:min(560px,100%)}
+.ce-opening .ce-name .ink{stroke:#fff}
+.ce-opening .ce-hear{color:#fff}
+.ce-opening .ce-pill-gold{background:#F6C36F;color:#14245A;border-color:#F6C36F}
+.ce-opening .v4-pill{color:#fff;border-color:#fff}
+.ce-invite{background:#F6C36F;margin:0 calc(50% - 50vw);padding-left:calc(50vw - 50%);padding-right:calc(50vw - 50%)}
+.ce-map{background:#0F1C4D;color:#fff}
+.ce-arc{fill:none;stroke:rgba(246,195,111,.35);stroke-width:1}
+.ce-world{background:radial-gradient(circle at 88% 31%,rgba(246,195,111,.25),transparent 18%),repeating-linear-gradient(0deg,transparent 0 9px,rgba(120,150,220,.12) 9px 10px)}
+@media(min-width:900px){
+ #now,#news{display:inline-block;vertical-align:top;width:57%}
+ #news{width:40%;margin-left:2%}
+ #teaching,#tools{display:inline-block;vertical-align:top;width:48%}
+ #tools{margin-left:3%}
+}
