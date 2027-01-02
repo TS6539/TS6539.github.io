@@ -19,7 +19,7 @@ last-to-get-a-bit-ets-2026:
     - Skepticism
     - Perceived usefulness
     - Perception change
-    - t: 7 negative to 8 positive
+    - t: From 3 positive to 8 positive
       stat: true
   - - Academic support
     - Career development
@@ -34,8 +34,8 @@ last-to-get-a-bit-ets-2026:
     - t: 8 of 10 ended as frequent users
       stat: true
   hero:
-    head: What held them back was not willingness. It was access.
-    sub: Digital skills, resources, and nobody to teach them.
+    head: They were reluctant at first. By the end, most saw how it could help and used it often.
+    sub: Ten pre-service teachers in northwest Mississippi, three rounds of interviews in one semester. They named a lack of resources and digital literacy as the main obstacles.
   figures:
   - img: fig1.jpg
     caption: Figure 1 · Codes and themes
@@ -54,27 +54,27 @@ last-to-get-a-bit-ets-2026:
     - 挑战
     - 建议
     scraps:
-    - - 意识缺失
-      - 怀疑主义
-      - 感知效用
-      - 观念的转变
-      - t: 7负到8正
+    - - 缺乏了解
+      - 怀疑
+      - 感知有用性
+      - 看法的转变
+      - t: 持正面态度者从 3 人增至 8 人
         stat: true
     - - 学业支持
       - 职业发展
       - 行为改变
       - 理解有限
-      - t: 10人中有7人从未使用过生成式人工智能
+      - t: 10 人中有 7 人从未用过 GenAI
         stat: true
     - - 数字素养障碍
-      - 成本问题
-      - 伦理问题
+      - 费用顾虑
+      - 伦理顾虑
       - 思维方式
-      - t: 10人中有8人最终成为频繁使用者
+      - t: 10 人中有 8 人最终经常使用
         stat: true
     hero:
-      head: 阻碍他们的并不是意愿，而是获取渠道。
-      sub: 数字技能和资源都有，却没人来教。
+      head: 他们起初有所抗拒。到学期末，多数人看到了它的用处，并经常使用。
+      sub: 密西西比州西北部的十名职前教师，一个学期内接受了三轮访谈。他们提到的主要障碍是缺乏资源和数字素养。
     figures:
     - caption: 图1 · 代码与主题
       look: 三轮访谈共涉及四个主题。仅“感知”这一项就包含九个编码。
@@ -85,32 +85,32 @@ last-to-get-a-bit-ets-2026:
   ja:
     tags_label: コーディングツリーにおけるテーマ（図1）
     tags:
-    - 知覚
-    - 利用体験
+    - 認識
+    - 利用経験
     - 課題
-    - ご提案
+    - 提案
     scraps:
-    - - 認識の欠如
-      - 懐疑主義
+    - - 認知の不足
+      - 懐疑
       - 有用性の認識
       - 認識の変化
-      - t: マイナス7からプラス8
+      - t: 肯定的な学生は3人から8人へ
         stat: true
-    - - 学業支援
+    - - 学業の支援
       - キャリア開発
       - 行動の変化
-      - 理解が不十分
-      - t: 10人のうち7人は、GenAIを使ったことがなかった
+      - 限られた理解
+      - t: 10人中7人はGenAIを使ったことがなかった
         stat: true
-    - - デジタルリテラシーにおける障壁
-      - コストに関する懸念
-      - 倫理上の懸念
+    - - デジタルリテラシーの壁
+      - 費用への懸念
+      - 倫理的な懸念
       - マインドセット
-      - t: 10人のうち8人が頻繁に使うようになった
+      - t: 10人中8人が頻繁に使うようになった
         stat: true
     hero:
-      head: 彼らを阻んでいたのは、意欲の欠如ではなく、機会の欠如だった。
-      sub: デジタルスキルやリソースはあるのに、それを教えてくれる人がいない。
+      head: はじめは消極的だったが、学期の終わりには多くの学生が有用性を認め、頻繁に使うようになった。
+      sub: ミシシッピ州北西部の教員志望学生10名に、1学期のあいだに3回インタビューした。主な障壁として挙がったのは、リソースとデジタルリテラシーの不足だった。
     figures:
     - caption: 図1・コードとテーマ
       look: 3回のインタビューラウンドにわたる4つのテーマ。認識だけで9つのコードが抽出された。
@@ -151,9 +151,6 @@ icqe-2026-genai-writing:
     head: Nobody checked.
     sub: In 20,827 coded moments from 16 students, not one checked AI output against the source text.
   figures:
-  - img: fig1.jpg
-    caption: Figure 1 · Aggregate network
-    look: 'The whole class in one map. The thickest tie: polishing linked to taking AI text as-is (0.25).'
   - img: fig2a.jpg
     caption: Figure 2a · Higher-quality writers
     look: Thinking support sits at the centre of this map.
@@ -166,31 +163,29 @@ icqe-2026-genai-writing:
   zh:
     tags_label: 学生如何运用生成式人工智能：3大类共11项活动
     tags:
-    - 通用人工智能（GenAI）的实际应用
-    - 对产出的参与
+    - 功能性使用
+    - 如何处理 AI 的输出
     - 与写作的关系
     scraps:
     - - 思路与推理支持
       - 语言支持
       - 内容生成
-      - 源文本解读
+      - 来源文本解读
       - 评估与反馈
-    - - 转换 AI 生成的内容
+    - - 改写 AI 的输出
       - 照原样接受
-      - t: 0 次核对了 AI 生成的内容与原始来源是否一致
+      - t: 没有人把 AI 的输出与原文核对
         stat: true
-    - - 修订与润色
-      - 转向写作
-      - 取代书写
-      - 源集成
+    - - 修改与润色
+      - 移入写作
+      - 代替写作
+      - 整合来源
       - t: 组间差异：d = 2.53
         stat: true
     hero:
-      head: 没人检查。
+      head: 没有人核对。
       sub: 在来自16名学生的20,827个标记时刻中，没有一个人将AI生成的内容与源文本进行核对。
     figures:
-    - caption: 图1 · 聚合网络
-      look: 整个班级都在一张图上。关联度最高的是：润色与直接采用AI生成的文本（0.25）。
     - caption: 图2a · 写作水平更高的作者
       look: “思维支持”位于这张地图的中心位置。
     - caption: 图2b · 写作水平较低的作者
@@ -200,31 +195,29 @@ icqe-2026-genai-writing:
   ja:
     tags_label: 学生たちがGenAIを使って行ったこと：3つのカテゴリーに分類された11の活動
     tags:
-    - GenAIの実用的な活用
-    - 成果物への関与
-    - 文章との関連性
+    - GenAIの機能的な使用
+    - 出力への関わり方
+    - 執筆との関係
     scraps:
-    - - アイデアと論拠のサポート
-      - 言語対応
-      - コンテンツ生成
-      - 出典の解釈
+    - - アイデアと論の支援
+      - 言語面の支援
+      - 内容の生成
+      - 資料の解釈
       - 評価とフィードバック
-    - - AIの出力を変換する
+    - - AIの出力を書き換える
       - そのまま受け入れる
-      - t: 0件のAI出力をソースと照合した
+      - t: AIの出力を資料と照合した例は0件
         stat: true
-    - - 推敲・推敲
-      - 執筆へと移行する
-      - 書き込みに代わる
-      - ソースの統合
+    - - 修正と推敲
+      - 文章に取り込む
+      - 執筆の代わりにする
+      - 資料の統合
       - t: 群間の差：d = 2.53
         stat: true
     hero:
       head: 誰も確認しなかった。
       sub: 16人の学生から得られた20,827件の記録された場面において、AIの出力を原文と照らし合わせた学生は一人もいなかった。
     figures:
-    - caption: 図1・集約ネットワーク
-      look: クラス全体を1枚の地図に。最も太い結びつきは、推敲とAIの文章をそのまま取り込むことの間にある（0.25）。
     - caption: 図2a・より質の高いライター
       look: このマップの中心には、「思考のサポート」が位置しています。
     - caption: 図2b・執筆能力の低いライター
@@ -262,7 +255,7 @@ aera-2025-last-to-get-a-bit:
     - Ethical concerns
     - No challenges
   hero:
-    head: They began the semester never having heard of GenAI, and ended it wanting to keep it.
+    head: They began unfamiliar with GenAI and hesitant to use it. By the end, they saw its academic and professional benefits.
     sub: Ten Mississippi Delta undergraduates, interviewed before and after a semester with GenAI; the ENA shift was d = 2.91.
   figures:
   - img: fig1.jpg
@@ -279,26 +272,26 @@ aera-2025-last-to-get-a-bit:
     - 用法
     - 挑战与支持
     scraps:
-    - - 理解有限/不理解
+    - - 理解有限或不了解
       - 需要支持
-      - 被认为具有负面影响
-      - t: ENA位移：d = 2.91
+      - 感知到的负面影响
+      - t: ENA 前后变化：d = 2.91
         stat: true
     - - 感知到的益处
-      - 学术用法
-      - 更深入的理解
-      - t: 10人中有5人从未听说过GenAI
+      - 学业用途
+      - 更多的理解
+      - t: 10 人中有 5 人从未听说过 GenAI
         stat: true
-    - - 专业用途
-      - 伦理问题
-      - 没有挑战
+    - - 职业用途
+      - 伦理顾虑
+      - 没有困难
     hero:
-      head: 他们开学时对生成式人工智能（GenAI）一无所知，而学期结束时却希望继续使用它。
+      head: 他们起初对 GenAI 感到陌生，也不太愿意使用。到学期末，他们看到了它在学业和职业上的好处。
       sub: 对十名密西西比三角洲地区的本科生进行了访谈，访谈时间分别在他们使用生成式人工智能（GenAI）一个学期之前和之后；其ENA变化量为 d = 2.91。
     figures:
-    - caption: 图1 · ENA图表（治疗前与治疗后）
+    - caption: 图1 · ENA 图，前测与后测
       look: 红色让位于蓝色：毕业后的社交网络依赖于“感知效益”和“学术用途”。
-    - caption: 附录 C · 减法 ENA 图
+    - caption: 附录 C · ENA 差值图
       look: 这些粗粗的蓝色边框从“更深入的理解”延伸至“感知到的益处”，再延伸至“学术用途”。
   ja:
     tags_label: コードブック：インタビューから抽出した10のコード（付録B）
@@ -322,7 +315,7 @@ aera-2025-last-to-get-a-bit:
       - 倫理上の懸念
       - 課題なし
     hero:
-      head: 彼らは、この学期が始まるまではGenAIという言葉を聞いたこともなかったが、学期が終わる頃には、それを手放したくないと思うようになっていた。
+      head: はじめはGenAIになじみがなく、使うことにもためらいがあった。学期の終わりには、学業と仕事の両面での利点を認めるようになった。
       sub: ミシシッピ・デルタ地域の大学生10名を対象に、GenAIを用いた1学期の前後でインタビューを実施した。ENAのシフトは d = 2.91 であった。
     figures:
     - caption: 図1・ENAグラフ（実施前と実施後）
@@ -351,12 +344,12 @@ building-pathways-female-leaders-2024:
     - Patrons, not only mentors
     - Networking
     - Retention in academic medicine
-  - - t: Women hold about 5% of CEO positions
+  - - t: Women hold about 5% of CEO positions worldwide
       stat: true
-    - t: 'Guinea: 25.6 vs 7.2 weekly hours of domestic labor, women vs men'
+    - t: 'Rural Guinea: 25.6 vs 7.2 weekly hours of domestic labor, women vs men'
       stat: true
   hero:
-    head: 'Two barriers recur in country after country, and one way through: mentors.'
+    head: The review names two barriers, unpaid labor and harassment at work, and one enabler that works across cultures, which is mentoring.
     sub: A literature analysis of female leaders' economic empowerment. Unpaid labor and workplace harassment block the path in Western and non-Western societies alike.
   figures: []
   zh:
@@ -367,42 +360,42 @@ building-pathways-female-leaders-2024:
     - 制度与法律
     scraps:
     - - 无偿劳动
-      - 性骚扰
+      - 性别骚扰
       - 玻璃天花板
       - 缺乏法律保护
-    - - 导师制
-      - 赞助人，而不仅仅是导师
+    - - 导师指导
+      - 需要提携者，也需要导师
       - 人际网络
-      - 医学教育领域的留任率
-    - - t: 女性担任首席执行官的比例约为5%
+      - 学术医学领域的留任
+    - - t: 全球女性约占 CEO 职位的 5%
         stat: true
-      - t: 几内亚：女性与男性每周家务劳动时间分别为25.6小时和7.2小时
+      - t: 几内亚农村：每周家务劳动，女性 25.6 小时，男性 7.2 小时
         stat: true
     hero:
-      head: 在许多国家，有两个障碍反复出现，而突破的途径只有一个：导师。
+      head: 综述指出两个障碍，即无偿劳动和职场骚扰，以及一个在不同文化中都有效的助力，即导师指导。
       sub: 关于女性领导者经济赋权的文献综述。无论在西方还是非西方社会，无偿劳动和职场骚扰都阻碍了女性的进步。
     figures: []
   ja:
     tags_label: 女性の経済的エンパワーメント：3つのレベルにおける変化（Pereznieto & Taylor, 2014）
     tags:
-    - その人物
+    - 個人
     - コミュニティ
     - 制度と法律
     scraps:
     - - 無償労働
-      - セクシャルハラスメント
+      - ジェンダーハラスメント
       - ガラスの天井
-      - 法的保護の欠如
-    - - メンターシップ
-      - メンターだけでなく、支援者たち
-      - ネットワーキング
-      - 医学教育分野における人材定着
-    - - t: CEOのポストのうち、女性が占める割合は約5％である
+      - 法的保護の不足
+    - - メンタリング
+      - メンターに加えて後援者
+      - ネットワーク
+      - 学術医療での定着
+    - - t: 世界のCEO職に占める女性は約5％
         stat: true
-      - t: ギニア：家事労働の週当たりの労働時間、女性25.6時間、男性7.2時間
+      - t: ギニア農村部の家事労働は週に女性25.6時間、男性7.2時間
         stat: true
     hero:
-      head: 国を問わず、2つの障壁が繰り返し現れますが、それを乗り越える方法はただ一つ、メンターの存在です。
+      head: レビューが挙げる障壁は無償労働と職場でのハラスメントの二つ。文化を問わず支えになるのはメンタリングである。
       sub: 女性リーダーの経済的エンパワーメントに関する文献分析。無償労働や職場でのハラスメントは、西洋社会でも非西洋社会でも同様に、その道のりを阻んでいる。
     figures: []
 critical-questions-2023-blended-learning:
@@ -435,7 +428,7 @@ critical-questions-2023-blended-learning:
     sub: 'The device problem dissolves: by 2020 the average US household already had 2.27 mobile devices and 2.12 computers (Laricchia, 2022).'
   figures: []
   zh:
-    tags_label: 引用的研究指出的益处（每项研究均附有引用文献）
+    tags_label: 所引研究指出的益处（数字为引用的研究数）
     tags:
     - 动机
     - 知识转移
@@ -455,7 +448,7 @@ critical-questions-2023-blended-learning:
       sub: 设备问题已不复存在：到2020年，美国家庭平均已拥有2.27台移动设备和2.12台电脑（Laricchia，2022）。
     figures: []
   ja:
-    tags_label: 引用された研究が指摘する利点（各研究の引用元）
+    tags_label: 引用した研究が示す利点（数字は引用研究の数）
     tags:
     - 動機
     - 知識の移転
@@ -497,60 +490,60 @@ cultural-influences-leadership-2024:
     - Growth mindset
     - Emotional intelligence
   - - Fusion leadership
-    - t: Arab programs blend 80% Western and 20% Arab practice
+    - t: Arab executives favored a mix of about 80% Western and 20% Arab practice
       stat: true
     - t: 29 Eastern vs 173 Western reviews under the same search
       stat: true
   hero:
-    head: The East borrowed the West's leadership curriculum, then found it did not quite fit.
+    head: One leadership curriculum does not fit every culture. Programs in the East draw heavily on Western practice, and it does not always match local needs.
     sub: A literature analysis with a scoping review. Eastern programs lean theoretical, and Chinese principals report too little practice-based learning.
   figures: []
   zh:
-    tags_label: 该评论中提到的、位于两侧的文化标志
+    tags_label: 综述中东西方各自的文化特征
     tags:
-    - 东方标志
-    - 西方标志
-    - 仆人式领导力研究对象国
+    - 东方特征
+    - 西方特征
+    - 仆人式领导研究涉及的国家
     scraps:
-    - - 等级制度与权力距离
+    - - 等级与权力距离
       - 儒家渊源
       - 集体主义
-      - 避免了冲突
-    - - 变革性的
+      - 回避冲突
+    - - 变革型
       - 共同决策
       - 成长型思维
-      - 情商
-    - - Fusion 领导层
-      - t: 阿拉伯课程融合了80%的西方做法和20%的阿拉伯做法
+      - 情绪智力
+    - - 融合式领导
+      - t: 阿拉伯地区的高管偏好约 80% 西方、20% 阿拉伯做法的组合
         stat: true
-      - t: 同一检索下：东方综述29篇，西方173篇
+      - t: 同一检索式：东方综述 29 篇，西方 173 篇
         stat: true
     hero:
-      head: 东方借鉴了西方的领导力课程，随后发现它并不完全适用。
+      head: 一套领导力课程无法适用于所有文化。东方的课程大量借鉴西方做法，但未必符合当地的需要。
       sub: 一项结合范围综述的文献分析。东方的课程项目偏重理论，而中国校长反映实践性学习内容过少。
     figures: []
   ja:
-    tags_label: レビューで挙げられている、両側に記された文化的特徴
+    tags_label: レビューが挙げる東西それぞれの文化的特徴
     tags:
-    - 東方の目印
-    - 西洋式のマーカー
-    - サーバント・リーダーシップに関する調査対象国
+    - 東洋の特徴
+    - 西洋の特徴
+    - サーバント・リーダーシップ研究の対象国
     scraps:
-    - - 階層構造と権力距離
-      - 儒教のルーツ
+    - - 階層と権力格差
+      - 儒教の影響
       - 集団主義
-      - 紛争を回避した
-    - - 変革的な
-      - 共同意思決定
-      - 成長志向
+      - 対立を避ける
+    - - 変革型
+      - 共同の意思決定
+      - 成長マインドセット
       - 感情知能
-    - - フュージョンのリーダーシップ
-      - t: アラブのプログラムは、80％が西洋式、20％がアラブ式の実践を組み合わせたものである
+    - - 融合型リーダーシップ
+      - t: アラブ諸国の幹部は西洋約80％、アラブ約20％の組み合わせを好んだ
         stat: true
-      - t: 同じ検索で「東部 29件」と「西部 173件」のレビューが表示される
+      - t: 同じ検索式で東洋29件、西洋173件のレビュー
         stat: true
     hero:
-      head: 東洋は西洋のリーダーシップ教育カリキュラムを取り入れたが、それが必ずしも適合しないことに気づいた。
+      head: 一つのリーダーシップ教育がすべての文化に合うわけではない。東洋の課程は西洋の実践を多く取り入れているが、現地の必要に合わないこともある。
       sub: スコーピングレビューを伴う文献分析。東アジアのプログラムは理論重視の傾向があり、中国の校長たちは実践に基づく学習が不十分であると報告している。
     figures: []
 female-leadership-development-2024:
@@ -581,9 +574,9 @@ female-leadership-development-2024:
     - Achievement-oriented
     - Task-oriented
     - Caring and nurturing
-  - - t: MENA female labor force participation is 18.61%, the world's lowest
+  - - t: MENA female labor force participation is 18.61%, against about 46.3% worldwide
       stat: true
-    - t: US women held 25.1% of senior executive roles in 2017
+    - t: US women held 25.1% of senior executive positions at S&P 500 companies in 2017
       stat: true
   hero:
     head: Family first is the expectation placed on women; leadership has to wait.
@@ -602,22 +595,22 @@ female-leadership-development-2024:
     - 中国：领导职务
     scraps:
     - - 性别歧视
-      - 以家庭为重的期望
-      - 女性榜样寥寥无几
-      - 缺乏平等法律
-    - - 注重关系且包容的风格
-      - 以成就为导向
-      - 以任务为导向
-      - 关爱与呵护
-    - - t: 中东和北非（MENA）地区女性劳动力参与率为18.61%，为全球最低
+      - 以家庭为先的期待
+      - 女性榜样少
+      - 缺少平等法律
+    - - 重视关系与包容
+      - 成就导向
+      - 任务导向
+      - 关怀与培育
+    - - t: 中东和北非女性劳动参与率为 18.61%，全球约为 46.3%
         stat: true
-      - t: 2017年，美国女性担任的高级管理职位占比为25.1%
+      - t: 2017 年，女性占标普 500 公司高级管理职位的 25.1%
         stat: true
     hero:
       head: “家庭第一”是社会对女性的期望；领导力则只能暂且搁置。
       sub: 一项基于二手数据的比较研究，对比了中东和北非（MENA）地区、亚洲与西方国家的情况。在多个国家中，女性在领导层中所占的比例仍仅为个位数。
     figures:
-    - caption: 图1 · 全球女性劳动力参与率（LFPR）
+    - caption: 图1 · 全球女性劳动参与率
       look: 请往下看最下方的数据条：中东和北非地区为18.61%，而全球平均水平为46.3%（国际劳工组织，2021年）。
   ja:
     tags_label: 本レビューで報告されている、指導的役職に占める女性の割合（％）
@@ -628,17 +621,17 @@ female-leadership-development-2024:
     - 日本：リーダーの役割
     - 中国：指導的役割
     scraps:
-    - - 性別による差別
-      - 「家族第一」という期待
-      - 女性のロールモデルが少ない
-      - 平等に関する法律の欠如
-    - - 関係性を重視し、包摂的なスタイル
-      - 成果志向
-      - タスク志向
+    - - 性差別
+      - 家族優先の期待
+      - 女性の手本が少ない
+      - 平等に関する法律の不足
+    - - 関係を重んじる包摂的なスタイル
+      - 達成志向
+      - 課題志向
       - 思いやりと育成
-    - - t: MENA地域の女性の労働力参加率は18.61％で、世界最低水準となっている
+    - - t: 中東・北アフリカの女性の労働参加率は18.61％、世界全体では約46.3％
         stat: true
-      - t: 2017年、米国では上級管理職の25.1％を女性が占めていた
+      - t: 2017年、S&P 500企業の上級管理職に占める女性は25.1％
         stat: true
     hero:
       head: 「家族が最優先」というのは、女性に課せられた期待であり、リーダーシップは後回しにされなければならない。
@@ -666,57 +659,57 @@ gamification-leadership-competencies-2024:
   - - Points
     - Levels
     - Leaderboards
-  - - t: Only 10.2% of instructors use games or simulation in leadership programs
+  - - t: Only 10.2% of instructors would consider role play, games, or simulation in leadership programs (Jenkins, 2013)
       stat: true
     - The Honeymoon Effect
   - - U-shaped effect over time
     - Novelty effect, then familiarity
     - ELESS design model
   hero:
-    head: Gamification is proven in other classrooms, but leadership training has barely tested it.
-    sub: 'A literature review: strong results in teacher training, e-learning and workplaces, while leadership models still lack empirical validation.'
+    head: Gamification is well established in other subjects, but leadership training has used and tested it far less.
+    sub: A literature review. The authors see gamification in leadership curricula as possible, and call for more study of how well it works.
   figures: []
   zh:
-    tags_label: 本综述所依据的框架中的部分内容
+    tags_label: 本综述所依据的理论框架
     tags:
     - 盖洛普领导力维度
-    - 自决需求
-    - 博亚齐斯智能
-    - Day等人提出的胜任力类型
+    - 自我决定理论的需求
+    - Boyatzis 的智能类型
+    - Day 等人的胜任力类型
     scraps:
-    - - 要点
-      - 级别
+    - - 积分
+      - 等级
       - 排行榜
-    - - t: 在领导力培训项目中，仅有10.2%的讲师使用游戏或模拟教学法
+    - - t: 仅 10.2% 的教师会考虑在领导力课程中使用角色扮演、游戏或模拟（Jenkins, 2013）
         stat: true
       - “蜜月效应”
-    - - 随时间变化的U型效应
-      - 新奇效应，随后是熟悉感
+    - - 随时间呈 U 形变化
+      - 先有新奇效应，再到熟悉
       - ELESS 设计模型
     hero:
-      head: 游戏化在其他课堂上已被证明行之有效，但在领导力培训中却几乎未曾尝试过。
-      sub: 文献综述：在教师培训、在线学习和职场领域取得了显著成果，而领导力模型仍缺乏实证验证。
+      head: 游戏化在其他学科已相当成熟，但在领导力培训中的应用和检验还少得多。
+      sub: 一篇文献综述。作者认为在领导力课程中使用游戏化是可行的，并呼吁进一步研究其效果。
     figures: []
   ja:
-    tags_label: 本レビューの基礎となっているフレームワークに含まれる要素
+    tags_label: このレビューがもとにした枠組み
     tags:
-    - ギャラップのリーダーシップ・ディメンション
-    - 自己決定のニーズ
-    - ボヤツィスの知能理論
-    - Dayらによるコンピテンシーの類型
+    - ギャラップのリーダーシップ領域
+    - 自己決定理論の欲求
+    - Boyatzisの知能
+    - Dayらのコンピテンシー類型
     scraps:
     - - ポイント
       - レベル
       - ランキング
-    - - t: リーダーシップ研修において、ゲームやシミュレーションを活用している講師はわずか10.2％にとどまっている
+    - - t: リーダーシップ教育でロールプレイ、ゲーム、シミュレーションを検討する教員は10.2％のみ（Jenkins, 2013）
         stat: true
       - ハネムーン効果
-    - - 経時的なU字型効果
-      - 新鮮さによる効果、そして慣れ
-      - ELESSデザインモデル
+    - - 時間とともにU字型の効果
+      - 新奇性の効果、その後の慣れ
+      - ELESS設計モデル
     hero:
-      head: ゲーミフィケーションは他の教室ではその効果が実証されているが、リーダーシップ研修ではほとんど試されていない。
-      sub: 文献レビュー：教員養成、eラーニング、職場における成果は顕著である一方、リーダーシップモデルについては依然として実証的な裏付けが不足している。
+      head: ゲーミフィケーションは他の教科では定着しているが、リーダーシップ研修での活用と検証はまだ少ない。
+      sub: 文献レビュー。著者らはリーダーシップ教育への導入は可能だとし、効果についてのさらなる研究を求めている。
     figures: []
 genai-academia-autoethnography-2025:
   page1: page1.jpg
@@ -765,10 +758,10 @@ genai-academia-autoethnography-2025:
       - 数据分析
       - 文献综述
       - 教学设计
-    - - “伟大的平等者”
+    - - “伟大的均衡器”
       - 过度依赖
       - 幻觉
-      - 对剽窃的担忧
+      - 对抄袭的担忧
     hero:
       head: 对于两位博士生，GenAI 抹平了语言差距；对于两位教授，它满足了好奇心。
       sub: 四位学者（其中两位为非英语母语者，两位为英语母语者）通过“技术接受模型”对自身使用生成式人工智能的情况进行了记录和分析。
@@ -783,18 +776,18 @@ genai-academia-autoethnography-2025:
     scraps:
     - - 言語の壁
       - 好奇心
-      - 学術的イノベーション
-    - - 校正・推敲
+      - 学術的な革新
+    - - 校正と推敲
       - データ分析
       - 文献レビュー
-      - 教育設計
-    - - 「偉大なる平等化者」
+      - 授業設計
+    - - 「偉大な平等化装置」
       - 過度な依存
-      - 幻覚
-      - 盗作への懸念
+      - ハルシネーション
+      - 剽窃への懸念
     hero:
       head: 2人の博士課程の学生にとって、GenAIは言語の壁を取り払った。2人の教授にとっては、好奇心を掻き立てた。
-      sub: 4人の研究者（非母語話者2名、母語話者2名）が、テクノロジー受容モデルを用いて、自身のジェネレーティブAIの利用状況について記述し、分析を行った。
+      sub: 4人の研究者（英語非母語話者2名、母語話者2名）が、自身の生成AIの利用について記述し、技術受容モデルを用いて分析した。
     figures: []
 hice-2024-unpacking-success-moocs:
   page1: page1.jpg
@@ -826,7 +819,7 @@ hice-2024-unpacking-success-moocs:
     - Individualized course design
     - Learning analytics
   hero:
-    head: Instructor presence, course design, motivation and digital literacy decide whether a MOOC works.
+    head: Instructor presence, course design, motivation, and digital literacy stand out as the key determinants of success in a MOOC.
     sub: 'PRISMA systematic review: 29 studies kept from 607 records, published 2012 to 2023.'
   figures:
   - img: fig1.jpg
@@ -838,25 +831,25 @@ hice-2024-unpacking-success-moocs:
   zh:
     tags_label: PRISMA漏斗模型，分阶段解析
     tags:
-    - 已识别的记录
-    - 已筛除重复项
-    - 已评估的全文
-    - 纳入的研究
+    - 检得记录
+    - 去重后筛选
+    - 评估全文
+    - 纳入研究
     scraps:
-    - - 教师在场情况
+    - - 教师临场感
       - 课程设计
-      - 学生的学习动机
+      - 学习动机
       - 数字素养
-    - - t: 超过90%的学员从未完成过一门MOOC课程
+    - - t: 超过 90% 的学习者没有完成 MOOC
         stat: true
-      - t: 一门课程有12,000人报名；535人完成课程
+      - t: 一门课有 12,000 人注册，535 人完成
         stat: true
     - - 参与度低
       - 时间限制
       - 个性化课程设计
       - 学习分析
     hero:
-      head: 教师的参与度、课程设计、学习动机以及数字素养，共同决定了MOOC能否取得成功。
+      head: 教师临场感、课程设计、学习动机和数字素养，是 MOOC 成功的关键因素。
       sub: PRISMA系统综述：从607篇文献中筛选出29项研究，发表于2012年至2023年。
     figures:
     - caption: 图A · PRISMA图表
@@ -867,25 +860,25 @@ hice-2024-unpacking-success-moocs:
     tags_label: PRISMAファネル：各段階ごとに
     tags:
     - 特定された記録
-    - 重複を除いて抽出
-    - 評価対象となった全文
-    - 対象となった研究
+    - 重複除去後のスクリーニング
+    - 評価した全文
+    - 採用した研究
     scraps:
-    - - 講師の立ち会い
+    - - 教員の存在感
       - コース設計
-      - 学生の学習意欲
+      - 学習動機
       - デジタルリテラシー
-    - - t: 学習者の90％以上がMOOCを最後まで修了しない
+    - - t: 90％以上の学習者がMOOCを修了しない
         stat: true
-      - t: ある講座の受講者数は12,000人、修了者は535人
+      - t: ある講座では登録12,000人、修了535人
         stat: true
-    - - エンゲージメントが低い
+    - - 低いエンゲージメント
       - 時間の制約
-      - 個別対応型のカリキュラム設計
+      - 個別化されたコース設計
       - ラーニング・アナリティクス
     hero:
-      head: MOOCが成功するかどうかは、講師の存在感、コースの設計、受講生の意欲、そしてデジタルリテラシーによって決まります。
-      sub: PRISMAシステマティックレビュー：2012年から2023年までに発表された607件の文献から、29件の研究が選定された。
+      head: 教員の存在感、コース設計、学習動機、デジタルリテラシーが、MOOCの成否を左右する主な要因として挙がった。
+      sub: PRISMAに基づくシステマティックレビュー。607件の記録から、2012年から2023年に発表された29件を採用した。
     figures:
     - caption: 図A・PRISMAチャート
       look: 607件の記録が上位にランクインし、最終段階まで残ったのはわずか29件の研究のみである。
@@ -934,10 +927,10 @@ ila-2024-sustainability-business-education:
   zh:
     tags_label: 这80项研究是如何进行的（表2）
     tags:
-    - 质性
-    - 理论上的
-    - 混合研究方法
-    - 定量
+    - 质性研究
+    - 理论研究
+    - 混合方法
+    - 量化研究
     scraps:
     - - 体验式学习
       - 可持续发展目标（SDG）的整合
@@ -953,30 +946,30 @@ ila-2024-sustainability-business-education:
       head: 可持续发展理念已融入商科课程，但大多只是作为补充内容，而非核心内容。
       sub: 对80项研究（2013年至2023年）的系统性综述：其中仅有20项研究考察了学生实际学到了什么。
     figures:
-    - caption: 图1 · PRISMA图表
+    - caption: 图1 · PRISMA 流程图
       look: 476条记录筛选为80项研究；首先剔除了273条重复记录。
-    - caption: 图1 · 按年份划分的出版物
+    - caption: 图1 · 各年发表数量
       look: 2021年的峰值（17）远超其他年份；趋势线仍在攀升。
-    - caption: 图2 · 框架的百分比
+    - caption: 图2 · 理论框架的使用比例
       look: 采用框架的研究占比最大；34%的研究完全未采用任何框架。
   ja:
     tags_label: 80件の研究の実施方法（表2）
     tags:
-    - 定性的
-    - 理論的
-    - 混合手法
-    - 定量的
+    - 質的研究
+    - 理論研究
+    - 混合研究法
+    - 量的研究
     scraps:
     - - 体験型学習
       - SDGsの統合
       - シミュレーションとゲーム
-    - - t: 80件の研究のうち、学生の学習成果を測定したのはわずか20件のみであった
+    - - t: 学生の学習成果を測定したのは80件中20件のみ
         stat: true
       - スキルの向上
-      - 認識
-    - - t: 2021年は17件の論文が発表され、ピークの年となりました
+      - 意識
+    - - t: 最多は2021年の17件
         stat: true
-      - 教育の重点分野：研究の55％
+      - 教え方に焦点：研究の55％
     hero:
       head: サステナビリティはビジネスコースにも取り入れられつつあるが、その多くは本筋ではなく、あくまで付加的な要素として扱われている。
       sub: 80件の研究（2013年から2023年）を対象としたシステマティック・レビュー：そのうち、学生が実際に何を学んだかを確認していたのはわずか20件だった。
@@ -1034,11 +1027,11 @@ leadership-styles-virtual-teams-wam-2024:
   zh:
     tags_label: 39项研究中按提及次数排序的领导风格（表2）
     tags:
-    - 变革性的
-    - 事务性
-    - 已分享
-    - 自由放任
-    - 新兴领导力
+    - 变革型
+    - 交易型
+    - 共享型
+    - 放任型
+    - 涌现型
     scraps:
     - - 信任
       - 技术应用
@@ -1064,23 +1057,23 @@ leadership-styles-virtual-teams-wam-2024:
   ja:
     tags_label: 39件の研究における言及回数別のリーダーシップ・スタイル（表2）
     tags:
-    - 変革的な
-    - トランザクション型
-    - 共有済み
-    - 自由放任
-    - 創発的リーダーシップ
+    - 変革型
+    - 交流型
+    - 共有型
+    - 放任型
+    - 創発型
     scraps:
     - - 信頼
       - テクノロジーの活用
       - 感情知能
       - コミュニケーション
-    - - t: 17のデータベースから226件のレコードが特定されました
+    - - t: 17のデータベースから226件の記録
         stat: true
-      - t: 本レビューには39件の研究が対象となった
+      - t: 39件の研究を採用
         stat: true
-    - - 万人に合うスタイルなどない
+    - - 万能のスタイルはない
       - 適応力
-      - 状況に応じた対応力
+      - 状況に応じた対応
     hero:
       head: 研究分野では変革型リーダーシップが主流となっているが、本総説の結論としては、あらゆるバーチャルチームに通用する単一のリーダーシップスタイルは存在しないということである。
       sub: 2013年から2023年にかけての17のデータベースからPRISMA基準に基づいて選定された39件の査読済み研究。信頼が最も多く言及された媒介変数であり、7件の研究で挙げられていた。
@@ -1115,48 +1108,48 @@ lingering-effects-class-ceiling-2024:
       stat: true
     - Parenting and self-esteem in between
   hero:
-    head: Class quietly blocks the road to leadership, and it can also sharpen the leaders who break through.
-    sub: 'A literature review: lower-class Americans are 32% less likely to reach management, a bigger penalty than gender (27%) or race (25%).'
+    head: Family background shapes who gets to develop as a leader, well before anyone applies for the job.
+    sub: A literature review. It cites research in which people from a lower social class were 32% less likely to hold a managerial position, compared with 27% for gender and 25% for race.
   figures: []
   zh:
-    tags_label: 由于处于不利地位，在美国更难晋升至管理层（Ingram & Oh，2022）
+    tags_label: 在美国进入管理层的可能性降低多少，按不利因素（Ingram & Oh, 2022）
     tags:
     - 社会阶层
     - 性别
     - 种族
     scraps:
-    - - t: 可能性降低32%：基层员工和管理层
+    - - t: 出身较低阶层者担任管理职务的可能性低 32%
         stat: true
-      - 阶级上限
-    - - 财政资源
-      - 特权信息
-      - 通过网络获取的信息
-    - - t: 692名青少年：家庭社会经济地位可预测领导潜力
+      - 阶级天花板
+    - - 经济资源
+      - 特权知识
+      - 来自人脉的信息
+    - - t: 692 名青少年：家庭社会经济地位可预测领导潜力
         stat: true
-      - 育儿与自尊之间的关系
+      - 教养方式与自尊起中介作用
     hero:
-      head: 阶级在悄无声息中阻断了通往领导地位的道路，但它也能磨砺那些成功突围的领导者。
-      sub: 文献综述：美国底层人群晋升管理层的可能性比其他群体低32%，这一差距比性别（27%）或种族（25%）带来的影响更为显著。
+      head: 早在求职之前，家庭背景就已影响谁有机会成长为领导者。
+      sub: 一篇文献综述。文中引用的研究显示，出身较低社会阶层的人担任管理职务的可能性低 32%，性别为 27%，种族为 25%。
     figures: []
   ja:
-    tags_label: 不利な立場にあるため、米国では管理職に就く可能性が低い（Ingram & Oh, 2022）
+    tags_label: 米国で管理職に就く可能性の低さ、不利な要因別（Ingram & Oh, 2022）
     tags:
     - 社会階級
     - 性別
-    - レース
+    - 人種
     scraps:
-    - - t: 管理職に就く確率が32%低い：下位階層出身者
+    - - t: 低い階級の出身者は管理職に就く可能性が32％低い
         stat: true
       - 階級の天井
-    - - 財源
+    - - 経済的資源
       - 特権的な知識
-      - ネットワークを通じた情報
-    - - t: 692人の青少年：家庭の社会経済的地位（SES）がリーダーシップの潜在能力を予測した
+      - 人脈から得る情報
+    - - t: 青少年692名：家庭の社会経済的地位がリーダーシップの可能性を予測
         stat: true
-      - 子育てと自尊心の狭間で
+      - 養育態度と自尊感情が媒介
     hero:
-      head: 階級という壁は、リーダーシップへの道を静かに塞ぐ一方で、その壁を打ち破るリーダーたちをさらに鍛え上げることもある。
-      sub: 文献レビューによると、低所得層のアメリカ人は管理職に就く可能性が32％低く、この差は性別（27％）や人種（25％）による差よりも大きい。
+      head: 誰がリーダーとして育つかには、就職よりずっと前から、家庭の背景が影響している。
+      sub: 文献レビュー。引用された研究では、低い社会階級の出身者が管理職に就く可能性は32％低く、性別では27％、人種では25％だった。
     figures: []
 metaverse-campus-ilrn-2023:
   page1: page1.jpg
@@ -1243,9 +1236,12 @@ pathway-forward-women-police-chiefs-2023:
   - name: Overthinking
     count: '1'
     tint: '#ecd9d2'
-  - name: Role-related stress
+  - name: Introversion
     count: '1'
     tint: '#e8e4f0'
+  - name: Role-related stress
+    count: '1'
+    tint: '#d9e8e4'
   scraps:
   - - Improve communication
     - Quiet time to think
@@ -1269,27 +1265,28 @@ pathway-forward-women-police-chiefs-2023:
     caption: Table 2 · Summary of Strategies
     look: Improving communication tops the strategies too, named by half the chiefs; quiet time to think is second.
   zh:
-    tags_label: 从访谈中编码的挑战（表 1，数字为提及该项的警察局长人数）
+    tags_label: 访谈中编码的挑战（表1，数字为提到该项的局长人数）
     tags:
     - 沟通
     - 进入新部门
-    - 任务过载
-    - 过度思考
-    - 角色相关压力
+    - 任务过多
+    - 想得过多
+    - 性格内向
+    - 职务压力
     scraps:
     - - 改善沟通
-      - 静下心来思考的时光
-      - 情商
+      - 安静思考的时间
+      - 情绪智力
     - - 一致性
-      - 代表团
+      - 授权
       - 玻璃天花板
       - 玻璃悬崖
-    - - t: 在联系的200多位酋长中，有6位接受了采访
+    - - t: 联系了 200 多位局长，6 位接受访谈
         stat: true
-      - t: 沟通：首要挑战与首要策略，各占50%
+      - t: 沟通是首要挑战，也是首要策略，各占 50%
         stat: true
     hero:
-      head: 沟通是首长们面临的最大挑战，也是他们克服这一挑战的主要途径。
+      head: 沟通是这些局长最大的挑战，也是她们应对挑战的主要方式。
       sub: 六位女警察局长，每人均拥有至少15年的执法经验和4年的局长任职经历，通过Zoom进行了访谈，并使用NVivo Pro 12进行了数据编码。
     figures:
     - caption: 表1 · 挑战概览
@@ -1297,28 +1294,29 @@ pathway-forward-women-police-chiefs-2023:
     - caption: 表 2 · 策略汇总
       look: 改善沟通同样位居策略之首，一半的警察局长都提到；其次是留出安静思考的时间。
   ja:
-    tags_label: インタビューから抽出された課題（表1、各課題を挙げた首長名）
+    tags_label: インタビューから抽出した課題（表1、数字は挙げた署長の人数）
     tags:
     - コミュニケーション
-    - 新しい部署に配属されること
-    - 過度な業務負担
+    - 新しい部署
+    - 業務の抱え込み
     - 考えすぎ
-    - 職務に起因するストレス
+    - 内向性
+    - 職務上のストレス
     scraps:
     - - コミュニケーションの改善
-      - 静かに物思いにふける時間
+      - 静かに考える時間
       - 感情知能
     - - 一貫性
-      - 代表団
+      - 権限委譲
       - ガラスの天井
       - ガラスの崖
-    - - t: 連絡を取った200人以上の首長のうち、6人にインタビューを行った
+    - - t: 200名以上の署長に連絡し、6名にインタビュー
         stat: true
-      - t: コミュニケーション：最大の課題であり、最大の戦略でもある（それぞれ50％）
+      - t: 最大の課題も最大の対策もコミュニケーション、各50％
         stat: true
     hero:
-      head: コミュニケーションは、リーダーたちにとって最大の課題であると同時に、その課題を乗り越えるための主な手段でもある。
-      sub: それぞれ15年以上の法執行機関での勤務経験と4年以上の警察局長としての経験を持つ6人の女性警察局長を対象に、Zoomを通じてインタビューを行い、NVivo Pro 12を用いてデータコーディングを行った。
+      head: 署長たちにとって、コミュニケーションは最大の課題であり、それを乗り越える主な方法でもある。
+      sub: 法執行の経験15年以上、署長経験4年以上の女性警察署長6名にZoomでインタビューし、NVivo Pro 12でコーディングした。
     figures:
     - caption: 表1・課題の概要
       look: 「コミュニケーション」が50.00％で首位を占め、次いで「部署に新しく配属されたこと」が33.33％となっています。
@@ -1357,42 +1355,42 @@ play-to-learn-catesol-poster-2020:
     sub: A poster board sharing a group flipped lesson plan, criteria for choosing games, and classroom-ready game ideas.
   figures: []
   zh:
-    tags_label: 谁在场上：球队的主要数据
+    tags_label: 谁在玩游戏，海报上的主要数据
     tags:
-    - 美国成年游戏玩家
-    - 家中有一名游戏玩家的美国家庭
+    - 美国成年人中的玩家
+    - 至少有一名玩家的美国家庭
     - 拥有游戏设备的家庭
-    - 将游戏视为教育工具的家长
-    - 全球游戏玩家，2019年底
+    - 认为游戏有教育意义的家长
+    - 全球玩家，2019 年底
     scraps:
     - - 翻转课堂教案模板
-      - 选择游戏：六大标准
-    - - PLD提供的游戏创意、适用年龄段、游戏类型
-      - 课堂中的实际应用
-    - - t: 中国约有3亿英语学习者
+      - 选择游戏的六个标准
+    - - 按语言水平、年龄和游戏类型分类的活动
+      - 课堂中的实际做法
+    - - t: 中国约有 3 亿英语学习者
         stat: true
-      - t: 美国公立学校中有近500万名英语学习者（2015年）
+      - t: 美国公立学校有近 500 万英语学习者（2015）
         stat: true
     hero:
       head: 电子游戏应当纳入ESOL课堂，作为翻转课堂的一部分。
-      sub: 一张海报板，上面分享了一个小组设计的翻转课堂教案、游戏选择标准以及可直接用于课堂的游戏创意。
+      sub: 一张海报，分享小组设计的翻转课堂教案、选择游戏的标准，以及可直接用于课堂的游戏活动。
     figures: []
   ja:
-    tags_label: 出場選手：理事会の主要統計データ
+    tags_label: ゲームをするのは誰か、ポスターの主な数字
     tags:
-    - ゲーマーである米国の成人
-    - ゲーマーがいる米国の世帯
-    - ゲーム機を所有している世帯
-    - ゲームを教育的なものと捉える保護者
-    - 世界中のゲーマー、2019年末時点
+    - 米国の成人のうちゲームをする人
+    - ゲームをする人がいる米国の世帯
+    - ゲーム機を持つ世帯
+    - ゲームを教育的と考える保護者
+    - 世界のゲーム人口、2019年末
     scraps:
-    - - 反転授業の授業計画テンプレート
-      - ゲームの選び方：6つの基準
-    - - PLDによるゲームのアイデア、対象年齢、ゲームの種類
-      - 実際の授業での実践例
-    - - t: 中国には約3億人の英語学習者がいる
+    - - 反転授業の授業案テンプレート
+      - ゲーム選びの六つの基準
+    - - 習熟度、年齢、ジャンル別のゲーム活動
+      - 教室での実践例
+    - - t: 中国の英語学習者は約3億人
         stat: true
-      - t: 米国の公立学校には約500万人の英語学習者（ELL）がいる（2015年）
+      - t: 米国の公立学校の英語学習者は約500万人（2015年）
         stat: true
     hero:
       head: ビデオゲームは、反転授業の一環として、ESOLの教室に取り入れるべきです。
@@ -1426,37 +1424,37 @@ press-start-to-play-2022:
     sub: A proposed qualitative, phenomenological study of alliance leaders' in-game experience, in the IOSSBR Fall 2022 proceedings (p. 23).
   figures: []
   zh:
-    tags_label: 如摘要中所述，该研究统计了
+    tags_label: 摘要中提出的研究设计
     tags:
-    - 领导力的核心：特征、风格、策略
-    - 作者均来自佩珀代因大学
-    - 被称为“定性、现象学”的研究取向
+    - 领导力的三个方面：特征、风格、策略
+    - 作者，均来自佩珀代因大学
+    - 研究取向：质性、现象学
     - 参考文献
     scraps:
-    - - 联盟领导人
+    - - 联盟领袖
       - 即时战略（RTS）游戏
-      - 电子竞技观众人数
-    - - 领导者在游戏中的亲身经历
-      - 面向玩家和开发者的见解
-      - 培养领导能力的游戏
+      - 电竞观赛
+    - - 领袖在游戏中的亲身经历
+      - 给玩家和开发者的启示
+      - 用游戏培养领导能力
     hero:
       head: 联盟的领队在即时战略游戏中指挥着真实的队伍，但他们的领导方式至今尚未被研究。
       sub: 一项关于联盟领导者游戏内体验的定性、现象学研究提案，载于《IOSSBR 2022年秋季会议论文集》（第23页）。
     figures: []
   ja:
-    tags_label: 要旨で提案されている研究では、以下の数を集計した。
+    tags_label: 要旨で提案された研究の構成
     tags:
-    - リーダーシップの焦点：特性、スタイル、戦略
-    - 著者らは全員、ペパーダイン大学の所属である
-    - 「定性的」「現象学的」と呼ばれるアプローチ
-    - 引用文献
+    - リーダーシップの三つの側面：特性、スタイル、戦略
+    - 著者、全員ペパーダイン大学所属
+    - 研究方法：質的、現象学的
+    - 参考文献
     scraps:
-    - - 同盟の指導者たち
+    - - アライアンスのリーダー
       - リアルタイムストラテジー（RTS）ゲーム
-      - eスポーツの視聴者数
-    - - ゲーム内でのリーダーの個人的な体験
-      - プレイヤーと開発者のための知見
-      - リーダーシップスキルを養うゲーム
+      - eスポーツの観戦
+    - - リーダー自身のゲーム内経験
+      - プレイヤーと開発者への示唆
+      - リーダーシップを育てるゲーム
     hero:
       head: アライアンスのリーダーたちは、RTSゲーム内で実際のチームを率いているが、そのリーダーシップについてはまだ研究が進んでいない。
       sub: IOSSBR 2022年秋大会の議事録（p. 23）に掲載された、アライアンスリーダーのゲーム内体験に関する定性的・現象学的研究の提案。
@@ -1468,14 +1466,14 @@ redefining-searching-systematic-reviews-2025:
   - name: Reviews compared
     count: '16'
     tint: '#dbe4ee'
-  - name: Databases searched by hand
+  - name: Database searches, all reviews together
     count: '276'
     tint: '#e3e8d8'
   - name: Records from traditional databases
     count: 136,227
     tint: '#f0e2d0'
-  - name: Duplicates removed by hand
-    count: 70,011
+  - name: Records from Google Scholar
+    count: 50,793
     tint: '#ecd9d2'
   - name: Articles included across the reviews
     count: 1,116
@@ -1486,13 +1484,14 @@ redefining-searching-systematic-reviews-2025:
     - Video game leadership
     - t: 100% of included articles found in Scholar
       stat: true
-  - - Title-and-abstract limiters
-    - One database for everyone
-    - t: 70,011 duplicates removed by hand
+  - - Fewer differences between databases
+    - Less precise searches
+    - Limits on downloading
+    - t: 70,011 duplicates to remove (Table 1)
       stat: true
   hero:
-    head: Every article the 16 reviews kept was already sitting in Google Scholar.
-    sub: 276 databases searched by hand yielded 136,227 records; advanced Scholar searches covered all 1,116 included articles.
+    head: Every article that the 16 reviews included could be found in Google Scholar.
+    sub: Sixteen non-medical reviews, seven of them published. Traditional databases gave 136,227 records and advanced Scholar searches gave 50,793. Both led to the same 1,116 articles.
   figures:
   - img: fig1.jpg
     caption: Figure 1 · SR articles, medical and non-medical
@@ -1504,56 +1503,58 @@ redefining-searching-systematic-reviews-2025:
     caption: Figure 3 · Google Scholar advanced search
     look: 'The whole toolkit is this one form; the craft is in the ti: and ab: limiters the team typed by hand.'
   zh:
-    tags_label: 直接对比统计（表1）
+    tags_label: 逐项对比（表1）
     tags:
-    - 评论对比
-    - 手动检索的数据库
-    - 传统数据库中的记录
-    - 手动删除了重复项
-    - 各篇综述中收录的文章
+    - 对比的综述
+    - 各综述数据库检索次数合计
+    - 传统数据库检得记录
+    - Google Scholar 检得记录
+    - 各综述纳入文章合计
     scraps:
-    - - 虚拟人类
+    - - 虚拟人
       - 多族裔心理健康
-      - 电子游戏领域的领导力
-      - t: 在Scholar中检索到的收录文章占100%
+      - 电子游戏与领导力
+      - t: 纳入的文章 100% 可在 Scholar 中找到
         stat: true
-    - - 标题和摘要长度限制
-      - 一个数据库，服务于所有人
-      - t: 手动删除了 70,011 个重复项
+    - - 减少数据库之间的差异
+      - 检索不够精确
+      - 下载受限
+      - t: 需去除 70,011 条重复记录（表1）
         stat: true
     hero:
-      head: 这16篇被收录的论文，每篇此前都已收录在谷歌学术中。
-      sub: 通过手动检索276个数据库，共获得136,227条记录；通过Scholar的高级检索，涵盖了所有1,116篇纳入的文章。
+      head: 这 16 篇综述最终纳入的每一篇文章，都能在 Google Scholar 中找到。
+      sub: 16 篇非医学类综述，其中 7 篇已发表。传统数据库检得 136,227 条记录，Scholar 高级检索检得 50,793 条，两者都覆盖了同样的 1,116 篇文章。
     figures:
-    - caption: 图1 · SR文章，医学类与非医学类
+    - caption: 图1 · 医学与非医学系统综述的数量
       look: 图表中，蓝色的医疗柱状图高耸入云，但请注意，从2008年起，那些橙色的非医疗柱状图也在逐渐增长。
-    - caption: 表 1 · 16 篇综述的搜索结果
+    - caption: 表1 · 16 篇综述的检索结果
       look: 看最后两列：纳入的文章与在 Google Scholar 中检索到的文章，每一行都完全吻合。
-    - caption: 图3 · Google学术高级搜索
+    - caption: 图3 · Google Scholar 高级检索
       look: 整个工具包就是这一份表格；其中的精妙之处在于团队手工输入的“ti:”和“ab:”限制条件。
   ja:
-    tags_label: 直接対決の集計結果（表1）
+    tags_label: 検索結果の比較（表1）
     tags:
-    - レビューの比較
-    - 手作業で検索したデータベース
-    - 従来のデータベースからの記録
-    - 重複データを手作業で削除しました
-    - 各レビューに掲載された記事
+    - 比較したレビュー
+    - 全レビューのデータベース検索の合計
+    - 従来のデータベースの記録
+    - Google Scholarの記録
+    - 全レビューの採用論文
     scraps:
     - - バーチャルヒューマン
       - 多民族のメンタルヘルス
-      - ビデオゲーム業界のリーダーシップ
-      - t: Scholarで見つかった掲載論文の100％
+      - ビデオゲームとリーダーシップ
+      - t: 採用論文の100％がScholarで見つかった
         stat: true
-    - - タイトルおよび要旨の文字数制限
-      - 誰もが利用できる単一のデータベース
-      - t: 手作業で70,011件の重複を削除しました
+    - - データベース間の差が減る
+      - 検索の精度は低い
+      - ダウンロードに制限
+      - t: 重複70,011件の除去が必要（表1）
         stat: true
     hero:
-      head: 16件の査読で採用された論文はすべて、すでにGoogle Scholarに掲載されていた。
-      sub: 手作業で276のデータベースを検索した結果、136,227件の記録が得られ、Scholarでの詳細検索により、対象とした1,116編の論文すべてを網羅した。
+      head: 16件のレビューが採用した論文は、すべてGoogle Scholarで見つかった。
+      sub: 医学以外のレビュー16件（うち7件は出版済み）。従来のデータベースでは136,227件、Scholarの詳細検索では50,793件の記録が得られ、どちらも同じ1,116編を含んでいた。
     figures:
-    - caption: 図1・SR論文（医学系および非医学系）
+    - caption: 図1・システマティックレビューの件数（医学と非医学）
       look: チャート上には青い医療関連の棒グラフがひときわ目立っていますが、2008年以降、オレンジ色の医療以外の小さな棒グラフが徐々に伸びていく様子に注目してください。
     - caption: 表1・16件のレビューの検索結果
       look: 最後の2つの列を確認してください：各行ごとに、「included articles」と「Scholar match」の記事が含まれています。
@@ -1570,7 +1571,7 @@ spontaneous-genai-cet-2025:
     count: '20'
     tint: '#e3e8d8'
   - name: GenAI acceptance items
-    count: '21'
+    count: '20'
     tint: '#f0e2d0'
   - name: Questions in total
     count: '63'
@@ -1581,12 +1582,13 @@ spontaneous-genai-cet-2025:
     - Behavioral intention
     - t: 'Use vs predicted score: p = .913'
       stat: true
-  - - Intrinsic motivation pulled the other way
+  - - Higher intrinsic motivation, less use
+    - Younger students used it more
     - Listening self-efficacy lowest
-    - t: 'Users vs non-users ENA: d = 3.10'
+    - t: 'ENA, 4 users vs 4 non-users: d = 3.10'
       stat: true
   hero:
-    head: Feeling useful won users; using more moved neither scores nor self-efficacy.
+    head: Students who found GenAI useful and easy used it more. More use did not go with higher predicted scores or self-efficacy.
     sub: 595 CET-4 students surveyed and 8 interviewed at one Chinese university, in a natural setting with no assigned GenAI use.
   figures:
   - img: fig1.jpg
@@ -1599,24 +1601,25 @@ spontaneous-genai-cet-2025:
     caption: Figure 2 · ENA graphs, users and non-users
     look: In the subtracted graph (c), Usage ties strongly to positive views of the tools, and to no self-efficacy code at all.
   zh:
-    tags_label: 这份包含63个问题的调查问卷（表3）中
+    tags_label: 这份 63 题问卷的构成（表3）
     tags:
-    - 自我效能感量表项目
-    - 激励项目
-    - 生成式人工智能（GenAI）验收项目
+    - 自我效能感题项
+    - 动机题项
+    - GenAI 接受度题项
     - 题目总数
     scraps:
-    - - 感知效用
+    - - 感知有用性
       - 易用性
       - 行为意向
-      - t: 实际得分与预测得分：p = 0.913
+      - t: 使用频率与预测分数：p = .913
         stat: true
-    - - 内在动机却产生了相反的作用
+    - - 内在动机越强，使用越少
+      - 年龄越小，使用越多
       - 听力自我效能感最低
-      - t: 使用者与非使用者 ENA：d = 3.10
+      - t: ENA，4 名使用者与 4 名非使用者：d = 3.10
         stat: true
     hero:
-      head: “感到自己有所作为”赢得了用户；而“使用更多”则既未提升评分，也未增强自我效能感。
+      head: 觉得 GenAI 有用、易用的学生用得更多。但用得更多，并不伴随更高的预测分数或自我效能感。
       sub: 在一所中国大学中，对595名CET-4考生进行了问卷调查，并对其中8人进行了访谈，调查在自然环境中进行，未指定使用生成式人工智能。
     figures:
     - caption: 图1 · 变量与假设
@@ -1626,24 +1629,25 @@ spontaneous-genai-cet-2025:
     - caption: 图2 · ENA图表：用户与非用户
       look: 在减法图（c）中，使用情况与对工具的积极看法密切相关，而与自我效能感编码则毫无关联。
   ja:
-    tags_label: 63問からなるアンケート調査の内容（表3）
+    tags_label: 63問のアンケートの内訳（表3）
     tags:
     - 自己効力感の項目
-    - モチベーション向上アイテム
-    - GenAIの受入項目
+    - 動機づけの項目
+    - GenAI受容の項目
     - 質問の総数
     scraps:
     - - 有用性の認識
       - 使いやすさ
       - 行動意図
-      - t: 実測値対予測値：p = 0.913
+      - t: 使用頻度と予測得点：p = .913
         stat: true
-    - - 内発的動機付けが逆の方向に働いた
-      - 「聞くこと」に関する自己効力感が最も低い
-      - t: 使用者対非使用者 ENA：d = 3.10
+    - - 内発的動機づけが高いほど使用は少ない
+      - 若い学生ほどよく使う
+      - リスニングの自己効力感が最も低い
+      - t: ENA、使用者4名と非使用者4名：d = 3.10
         stat: true
     hero:
-      head: 「役に立っている」という感覚がユーザーの支持を得たが、利用頻度を増やしても、スコアも自己効力感も変化しなかった。
+      head: GenAIを役に立ち、使いやすいと感じる学生ほどよく使っていた。ただし使用の多さは、予測得点や自己効力感の高さとは結びつかなかった。
       sub: ある中国の大学において、595人のCET-4受験生を対象にアンケート調査を実施し、そのうち8人にインタビューを行った。調査は、生成AIの使用が特に指示されていない自然な環境下で行われた。
     figures:
     - caption: 図1・変数と仮説
@@ -1692,7 +1696,7 @@ strategies-doctoral-students-icqe-2024:
     caption: Figure 2 · ENA models for China (a) and U.S. (b) students; subtracted model below
     look: 'The thick red Synergy to Efficiency & Strategy edge dominates the subtracted model: U.S. students talked strategy and collaboration together.'
   zh:
-    tags_label: 这九名博士生按研究领域和国籍分类（表1）
+    tags_label: 九名博士生的学科与所在国家（表1）
     tags:
     - 社会科学
     - 美国
@@ -1713,14 +1717,14 @@ strategies-doctoral-students-icqe-2024:
         stat: true
     hero:
       head: 发表论文的学生们都有一个共同的流程：先设定目标，然后系统地查阅文献，最后在投稿前对稿件进行润色。
-      sub: 对九名博士生（六名来自社会科学领域，三名来自STEM领域；其中五名在美国，四名在中国）进行了访谈，并运用“认识论网络分析法”对其进行了建模。
+      sub: 九名博士生（社会科学六名，STEM 三名；五名在美国，四名在中国）接受访谈，并以认知网络分析（ENA）建模。
     figures:
-    - caption: 图1 · 针对STEM（a）和社会科学（b）学生的ENA模型；下方为减法模型
+    - caption: 图1 · STEM（a）与社会科学（b）的学生，下方为差值图
       look: 在减法模型（c）中，从“知识”到“IRB豁免/不熟悉”的那条粗蓝边就是STEM特征。
-    - caption: 图2 · 中国（a）和美国（b）学生的ENA模型；下方为减法模型
+    - caption: 图2 · 中国（a）与美国（b）的学生，下方为差值图
       look: 在“减法”模型中，那条粗粗的红色“协同、效率与战略”边线占据主导地位：美国学生们共同探讨了战略与协作。
   ja:
-    tags_label: 9名の博士課程学生の専攻分野および出身国（表1）
+    tags_label: 博士課程学生9名の分野と所在国（表1）
     tags:
     - 社会科学
     - アメリカ合衆国
@@ -1743,9 +1747,9 @@ strategies-doctoral-students-icqe-2024:
       head: 論文を発表した学生たちには、共通した流れがありました。それは、まず目標を設定し、体系的に文献を調査し、投稿前に原稿を推敲するというものです。
       sub: 9名の博士課程学生（社会科学6名、STEM分野3名；米国5名、中国4名）を対象に、エピステミック・ネットワーク分析を用いてインタビューを行い、モデル化を行った。
     figures:
-    - caption: 図1・STEM（a）および社会科学（b）の学生を対象としたENAモデル；下段は差分モデル
+    - caption: 図1・STEM（a）と社会科学（b）の学生、下段は差分モデル
       look: 差し引きモデル（c）において、「Knowledge」から「IRB exempt/unfamiliarity」へと伸びる太い青いエッジが、STEMの特徴を表しています。
-    - caption: 図2・中国（a）および米国（b）の学生を対象としたENAモデル。下段は差分モデル
+    - caption: 図2・中国（a）と米国（b）の学生、下段は差分モデル
       look: 「シナジーから効率性と戦略へ」という太い赤い線が、簡略化されたモデルの中で際立っている。米国の学生たちは、戦略と協働について共に話し合った。
 unlocking-potential-gamification-2024:
   page1: page1.jpg
@@ -1772,13 +1776,13 @@ unlocking-potential-gamification-2024:
     - Workshops
     - Game-based learning
     - Role-playing games
-  - - t: 12 of 23 never define gamification
+  - - t: 12 of 23 give no operational definition
       stat: true
     - t: 78 full texts excluded for missing the gamification-and-leadership focus
       stat: true
   hero:
-    head: Gamification lifts leadership training, but the field still cannot agree on what gamification is.
-    sub: 23 articles screened from 1,851 records; most are theoretical, and 12 never give the key term an operational definition.
+    head: Gamification looks promising for leadership training, but the field still does not agree on what gamification is.
+    sub: 23 articles from 1,851 records. Fourteen are theoretical, and 12 give no operational definition of the key term.
   figures:
   - img: fig1.jpg
     caption: Figure 1 · PRISMA chart
@@ -1802,16 +1806,16 @@ unlocking-potential-gamification-2024:
       - 商业模拟
       - 严肃游戏
     - - 游戏化讲座
-      - 研讨会
-      - 游戏化学习
+      - 工作坊
+      - 基于游戏的学习
       - 角色扮演游戏
-    - - t: 23个案例中有12个从未对“游戏化”进行定义
+    - - t: 23 篇中有 12 篇没有给出操作性定义
         stat: true
-      - t: 因未聚焦于“游戏化与领导力”主题，剔除了78篇全文
+      - t: 78 篇全文因不同时涉及游戏化与领导力而被排除
         stat: true
     hero:
-      head: 游戏化提升了领导力培训的效果，但该领域至今仍未能就“游戏化”的定义达成共识。
-      sub: 从1,851条文献记录中筛选出23篇论文；其中大部分属于理论性研究，且有12篇从未对该关键词给出操作性定义。
+      head: 游戏化在领导力培训中看起来很有前景，但学界对什么是游戏化仍未达成共识。
+      sub: 从 1,851 条记录中选出 23 篇文章。其中 14 篇为理论研究，12 篇没有给出核心术语的操作性定义。
     figures:
     - caption: 图1 · PRISMA图表
       look: 沿着筛选流程往下看：1,851条记录最终筛选出23项研究。全文筛选中最大的筛选依据是研究重点，其中78篇论文并非同时涉及游戏化与领导力这两个主题。
@@ -1823,9 +1827,9 @@ unlocking-potential-gamification-2024:
     tags_label: PRISMAファネル：検索から統合まで（図1）
     tags:
     - 特定された記録
-    - 査読済みの抄録
-    - 評価対象となった全文
-    - 対象となった研究
+    - スクリーニングした抄録
+    - 評価した全文
+    - 採用した研究
     scraps:
     - - ポイント、バッジ、ランキング
       - 脱出ゲーム
@@ -1840,8 +1844,8 @@ unlocking-potential-gamification-2024:
       - t: ゲーミフィケーションとリーダーシップという焦点から外れているため、78件の全文を除外した
         stat: true
     hero:
-      head: ゲーミフィケーションはリーダーシップ研修の効果を高めるが、この分野では依然として「ゲーミフィケーションとは何か」という点で意見が一致していない。
-      sub: 1,851件の記録から23編の論文を選定した。その多くは理論的なものであり、12編はキーワードについて操作的定義を一切示していない。
+      head: ゲーミフィケーションはリーダーシップ研修に有望だが、それが何を指すかについては、まだ合意がない。
+      sub: 1,851件の記録から23編を採用した。14編は理論研究で、12編は操作的定義を示していない。
     figures:
     - caption: 図1・PRISMAチャート
       look: ファネルを下へたどると、1,851件の記録が23件の研究に絞り込まれます。全文の選別で最も大きな割合を占めたのは「焦点」であり、78編の論文はゲーミフィケーションとリーダーシップの両方を扱ったものではありませんでした。
@@ -1890,21 +1894,21 @@ video-games-bridging-sla-catesol-2024:
     - 社区视角
     - 游戏中的英语形式
     scraps:
-    - - 最优输入假设
+    - - 最优输入假说
       - 读写俱乐部
-      - 情感过滤器
-      - 俱乐部会员资格
-    - - 文本形式的说明
+      - 情感过滤
+      - 俱乐部成员身份
+    - - 文字说明
       - 角色对话
       - 叙事元素
       - 即时反馈
-    - - t: 英语词汇量增加了40%
+    - - t: 英语词汇量增加 40%
         stat: true
-      - t: 聊天量翻了一番
+      - t: 聊天交流增加一倍
         stat: true
     hero:
       head: 游戏将玩家凝聚成一个语言共同体，因此他们在游戏过程中自然而然地掌握了语言。
-      sub: 一项基于克拉申（Krashen）“最优输入”理论和“俱乐部成员”理论的理论与证据综合研究，其中融入了第一作者在《玩中学》（2020）一书中基于游戏的自我民族志研究。
+      sub: 一项理论与证据的综合，以 Krashen 的最优输入和俱乐部成员身份为基础，并结合第一作者在 Play to Learn（2020）中的游戏自我民族志。
     figures: []
   ja:
     tags_label: 本論文の枠組みは、そこに挙げられている項目数に基づいて数えられる
@@ -1957,12 +1961,12 @@ video-games-leadership-skills-2024:
   - - Decision-making
     - Motivating others
     - Negotiation
-  - - Deeper bonds with online friends than real-life ones
-    - t: 53.3% of female players · 39.4% of male players
+  - - Players who felt a deeper connection with online friends (Yee, 2006)
+    - t: 53.3% of female players, 39.4% of male players
       stat: true
   hero:
-    head: Massive online games give players real leadership work to do, and the skills they practice there carry into real life.
-    sub: A scoping review of the video game and leadership literature; the evidence clusters in MMORPGs and MMOGs, and leadership meets games far less often than education does.
+    head: Games and simulations could help people develop leadership skills, but the evidence is still thin.
+    sub: A scoping review. Players report practicing conflict resolution, persuasion, and leading others in online games. Studies of leadership are far fewer than studies of education, and adult players have hardly been studied.
   figures: []
   zh:
     tags_label: 该评估发现游戏可带来的益处，以及各益处所引用的来源（研究结果）
@@ -1974,18 +1978,18 @@ video-games-leadership-skills-2024:
     - 概率学习
     scraps:
     - - 组织
-      - 合作
-      - 冲突解决
-      - 《劝导》
+      - 协作
+      - 解决冲突
+      - 说服
     - - 决策
       - 激励他人
       - 谈判
-    - - 与网友的感情比与现实生活中的朋友更深厚
-      - t: 53.3%的女性玩家 · 39.4%的男性玩家
+    - - 感到与网友联系更深的玩家（Yee, 2006）
+      - t: 女性玩家 53.3%，男性玩家 39.4%
         stat: true
     hero:
-      head: 大型网络游戏让玩家有机会体验真实的领导工作，而他们在游戏中锻炼的技能也能应用到现实生活中。
-      sub: 对电子游戏与领导力文献的一项范围综述；相关证据主要集中在MMORPG和MMOG领域，且领导力与游戏的结合远不如其与教育的结合常见。
+      head: 游戏和模拟或许有助于培养领导能力，但目前的证据仍然不足。
+      sub: 一项范围综述。玩家自述在网络游戏中练习了解决冲突、说服和带领他人。与教育相比，关于领导力的研究少得多，成年玩家也很少被研究。
     figures: []
   ja:
     tags_label: 本調査で明らかになった、ゲームがもたらし得るメリットと、その根拠となる出典（調査結果）
@@ -1996,19 +2000,19 @@ video-games-leadership-skills-2024:
     - スキルの転用
     - 確率的学習
     scraps:
-    - - 整理
-      - 協力
-      - 紛争解決
+    - - 組織する
+      - 協力する
+      - 対立の解決
       - 説得
     - - 意思決定
-      - 他者をやる気にさせる
+      - 他者を動機づける
       - 交渉
-    - - オンライン上の友人との絆は、現実の友人とのそれよりも深い
-      - t: 女性プレイヤーの53.3％・男性プレイヤーの39.4％
+    - - オンラインの友人とより深いつながりを感じた人（Yee, 2006）
+      - t: 女性プレイヤーの53.3％、男性プレイヤーの39.4％
         stat: true
     hero:
-      head: 大規模なオンラインゲームでは、プレイヤーは実際のリーダーシップを発揮する機会が与えられ、そこで磨いたスキルは実生活にも活かされる。
-      sub: ビデオゲームとリーダーシップに関する文献のスコーピングレビュー。エビデンスはMMORPGやMMOGに集中しており、リーダーシップとゲームの関連性は、教育との関連性に比べてはるかに少ない。
+      head: ゲームやシミュレーションはリーダーシップの育成に役立つ可能性があるが、根拠はまだ少ない。
+      sub: スコーピングレビュー。プレイヤーは、オンラインゲームで対立の解決、説得、人を率いることを練習したと報告している。教育の研究に比べてリーダーシップの研究ははるかに少なく、成人プレイヤーの研究もほとんどない。
     figures: []
 women-police-chiefs-self-perception-2024:
   page1: page1.jpg
@@ -2040,8 +2044,8 @@ women-police-chiefs-self-perception-2024:
     - t: Women were 13.3% of full-time U.S. law enforcement officers in 2021
       stat: true
   hero:
-    head: Women chiefs are prized for empathy and de-escalation, while the barriers in their path are structural, not personal.
-    sub: Six women police chiefs and sheriffs interviewed about leading in a male-dominated profession; the disadvantages they named, from childcare to the glass ceiling, are structural and, the authors argue, changeable.
+    head: The women interviewed value empathy and de-escalation in their work. The authors see the barriers they face as structural.
+    sub: Six women police chiefs and sheriffs in the U.S., interviewed over Zoom. They named limited childcare, a hyper-masculine culture, and few mentors. The authors argue that these can change with time.
   figures:
   - img: fig1.jpg
     caption: Table 1 · Themes and descriptions of the findings (first part)
@@ -2050,35 +2054,35 @@ women-police-chiefs-self-perception-2024:
     caption: Table 1 · Themes and descriptions of the findings (continued)
     look: 'The last row gathers the disadvantages: childcare support, a hyper-masculine culture, and too few mentors and role models.'
   zh:
-    tags_label: 酋长们所命名的名称，按调查结果表（表1）中的顺序排列
+    tags_label: 受访局长谈到的内容，按结果表统计（表1）
     tags:
-    - 积极的品质
-    - 特殊软技能
-    - 曾担任的领导职务
-    - 关系带来的好处
+    - 积极特质
+    - 突出的软技能
+    - 担任过的领导职务
+    - 关系层面的益处
     scraps:
     - - 共情
       - 积极倾听
-      - 冲突解决
+      - 解决冲突
       - 缓和局势
     - - 玻璃天花板
       - “老一辈”
-      - 导师或榜样寥寥无几
-      - 托儿服务受限
-    - - t: 采访了6位女性警察局长和治安官
+      - 缺少导师或榜样
+      - 托儿服务有限
+    - - t: 访谈了 6 位女性警察局长和治安官
         stat: true
-      - t: 2021年，女性占美国全职执法人员的13.3%
+      - t: 2021 年女性占美国全职执法人员的 13.3%
         stat: true
     hero:
-      head: 女性领导者因具备同理心和缓和冲突的能力而备受推崇，而她们面临的障碍是结构性的，而非个人层面的。
-      sub: 六位女性警察局长和治安官接受了采访，谈及在男性主导的职业中担任领导者的经历；她们提到的种种不利因素——从育儿问题到“玻璃天花板”——都是结构性的，而作者认为，这些情况是可以改变的。
+      head: 受访女性重视工作中的共情与缓和冲突的能力。作者认为她们面对的障碍是结构性的。
+      sub: 通过 Zoom 访谈了美国六位女性警察局长和治安官。她们提到托儿服务有限、过度男性化的文化以及缺少导师。作者认为这些都可以随时间改变。
     figures:
     - caption: 表1 · 研究结果的主题及描述（第一部分）
       look: 第一行是警察局长们最常提到的：女性在领导岗位上带来的软技能。
     - caption: 表1 · 研究结果的主题及描述（续）
       look: 最后一行总结了这些弊端：育儿支持不足、过度强调男性气概的文化，以及导师和榜样太少。
   ja:
-    tags_label: 調査結果表（表1）に基づいて、首長たちが名付けたもの
+    tags_label: 署長たちが語った内容（結果の表1から集計）
     tags:
     - 長所
     - 特別なソフトスキル
@@ -2086,20 +2090,20 @@ women-police-chiefs-self-perception-2024:
     - 関係性によるメリット
     scraps:
     - - 共感
-      - 能動的傾聴
-      - 紛争解決
+      - 積極的傾聴
+      - 対立の解決
       - 緊張緩和
     - - ガラスの天井
       - 「オールド・ガード」
-      - メンターや手本となる人物がほとんどいない
-      - 保育所への利用制限
-    - - t: 6人の女性警察局長および保安官へのインタビュー
+      - メンターや手本が少ない
+      - 保育の利用が限られる
+    - - t: 女性の警察署長と保安官6名にインタビュー
         stat: true
-      - t: 2021年、米国の常勤法執行官のうち、女性が占める割合は13.3％だった
+      - t: 2021年、米国の常勤の法執行官に占める女性は13.3％
         stat: true
     hero:
-      head: 女性リーダーは、共感力や緊張緩和能力が高く評価されている一方で、彼女たちの前に立ちはだかる障壁は、個人的なものではなく、構造的なものである。
-      sub: 男性優位の職業におけるリーダーシップについて、6人の女性警察局長および保安官にインタビューを行った。彼女たちが挙げた、育児から「ガラスの天井」に至るまでの不利益は構造的なものであり、著者らは、これらは変えられるものであると主張している。
+      head: インタビューを受けた女性たちは、共感と緊張緩和の力を重んじている。著者らは、彼女たちが直面する障壁を構造的なものと見る。
+      sub: 米国の女性警察署長と保安官6名にZoomでインタビューした。限られた保育、男性中心の文化、メンターの少なさが挙がった。著者らは、これらは時間とともに変えられると論じている。
     figures:
     - caption: 表1・調査結果のテーマと説明（前半）
       look: 首長たちが最も頻繁に挙げたのは、最初の項目、すなわち女性がリーダーシップの役割において発揮するソフトスキルでした。

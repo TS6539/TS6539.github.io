@@ -65,18 +65,55 @@ all('.season').forEach((x) => x.setAttribute('aria-pressed', document.body.datas
 
 /* ---- the map: years, and a start at Hiroshima on a phone ---- */
 const COUNTS = { 2024: { works: 11, places: 9, lands: 8 }, 2025: { works: 57, places: 44, lands: 22 }, 2026: { works: 113, places: 93, lands: 36 } };
-const world = one('[data-world]'); let tour;
+const world = one('[data-world]');
 if (world) {
-  const map = world.firstElementChild, year = (y) => { map.className = 'world y' + y; all('[data-year]').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.year === y)); all('[data-n]').forEach((n) => { n.textContent = COUNTS[y][n.dataset.n]; }); };
+  const map = world.firstElementChild, svg = one('svg', map), NS = 'http://www.w3.org/2000/svg', flies = all('.fly', svg), spots = all('.spot', svg), at = one('[data-map-at]'), play = one('[data-map-play]');
+  let turn = 0, live = [];
+  const say = (n) => all('[data-n]').forEach((x) => { x.textContent = Math.round(n[x.dataset.n]); });
+  const press = (y) => all('[data-year]').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.year === y));
+  const halt = () => { turn++; live.forEach((a) => a.cancel()); live = []; all('.run-line,.ring', svg).forEach((n) => n.remove()); [...flies, ...spots].forEach((n) => n.classList.remove('out')); map.classList.remove('play'); at.classList.remove('on'); play.classList.remove('on'); one('span', play).textContent = play.dataset.play; };
+  const year = (y) => { halt(); map.className = 'world y' + y; press(y); say(COUNTS[y]); };
   if (map.offsetWidth > world.clientWidth + 4) world.scrollLeft = map.offsetWidth * 0.4457 - world.clientWidth * 0.5;
-  all('[data-year]').forEach((b) => b.addEventListener('click', () => { clearTimeout(tour); one('.cites').setAttribute('aria-live', 'polite'); year(+b.dataset.year); }));
+  all('[data-year]').forEach((b) => b.addEventListener('click', () => { one('.cites').setAttribute('aria-live', 'polite'); year(+b.dataset.year); }));
+
+  /* one line after another leaves Hiroshima: by year, and from near to far inside a year */
+  const yearOf = (g) => 2000 + +g.getAttribute('class').match(/p(\d\d)/)[1], dot = (g) => { const c = one('circle', g); return [+c.getAttribute('cx'), +c.getAttribute('cy')]; };
+  const trips = spots.map((g, i) => { const [x, y] = dot(g); return { g, f: flies[i], y: yearOf(g), x, v: y, far: Math.hypot(x - 641.8, y - 193.1), land: one('title', g).textContent }; }).sort((a, b) => a.y - b.y || a.far - b.far);
+  const make = (tag, cls, set) => { const n = document.createElementNS(NS, tag); n.setAttribute('class', cls); for (const k in set) n.setAttribute(k, set[k]); return n; };
+  const ring = (x, y, r, ms, delay) => { const c = make('circle', 'ring', { cx: x, cy: y, r }); c.style.opacity = 0; svg.append(c); live.push(c.animate([{ opacity: 0.95, transform: 'scale(.3)' }, { opacity: 0, transform: 'scale(1)' }], { duration: ms, delay, easing: 'ease-out' })); c.style.transformBox = 'fill-box'; c.style.transformOrigin = 'center'; };
+  const go = () => {
+    halt(); const me = turn, t0 = performance.now() + 250; map.className = 'world y2026 play'; play.classList.add('on'); one('span', play).textContent = play.dataset.stop; at.classList.add('on');
+    let t = 0, last = 0; const plan = trips.map((p) => { if (p.y !== last) { t += last ? 900 : 0; last = p.y; } const o = { ...p, t }; t += p.y === 2024 ? 330 : 190; return o; }), group = {};
+    plan.forEach((p) => { (group[p.y] = group[p.y] || []).push(p); });
+    [2024, 2025, 2026].forEach((y) => ring(641.8, 193.1, 60, 1300, 250 + group[y][0].t - 120));
+    plan.forEach((p) => { // a bright head runs along the line, and the light comes on when it arrives
+      const ms = 620 + p.far * 0.9, d = 250 + p.t, ease = 'cubic-bezier(.35,.1,.35,1)'; p.land_at = p.t + ms;
+      p.f.setAttribute('pathLength', 1); const run = p.f.cloneNode(); run.setAttribute('class', 'run-line'); run.removeAttribute('opacity'); run.style.opacity = 0; p.f.after(run);
+      live.push(p.f.animate([{ opacity: 1, strokeDasharray: '1 1', strokeDashoffset: 1 }, { opacity: 1, strokeDasharray: '1 1', strokeDashoffset: 0 }], { duration: ms, delay: d, easing: ease, fill: 'forwards' }));
+      live.push(run.animate([{ opacity: 1, strokeDasharray: '.07 2', strokeDashoffset: 0.07 }, { opacity: 1, offset: 0.9 }, { opacity: 0, strokeDasharray: '.07 2', strokeDashoffset: -0.97 }], { duration: ms, delay: d, easing: ease }));
+      p.g.style.transformBox = 'fill-box'; p.g.style.transformOrigin = 'center';
+      live.push(p.g.animate([{ opacity: 0, transform: 'scale(0)' }, { opacity: 1, transform: 'scale(1.7)', offset: 0.45 }, { opacity: 1, transform: 'none' }], { duration: 520, delay: d + ms * 0.9, fill: 'forwards' }));
+      ring(p.x, p.v, 24, 900, d + ms * 0.9);
+    });
+    const end = Math.max(...plan.map((p) => p.land_at)) + 500, zero = { works: 0, places: 0, lands: 0 }, [b, s] = at.children; let shown = 0;
+    const step = (now) => {
+      if (turn !== me) return; const ms = now - t0, here = plan.filter((p) => p.land_at <= ms), cur = plan.filter((p) => p.t <= ms).pop() || plan[0], y = cur.y, from = COUNTS[y - 1] || zero, k = group[y].filter((p) => p.land_at <= ms).length / group[y].length, n = {};
+      for (const q in zero) n[q] = from[q] + (COUNTS[y][q] - from[q]) * k; say(n); if (shown !== y) { shown = y; press(y); b.textContent = y; } s.textContent = here.length ? here.reduce((a, c) => (c.land_at > a.land_at ? c : a)).land : '';
+      if (ms < end) requestAnimationFrame(step); else year(2026);
+    };
+    requestAnimationFrame(step);
+  };
+  play.addEventListener('click', () => { if (play.classList.contains('on')) year(2026); else go(); });
+  if (calm) play.hidden = true;
+
+  /* point at a light to see its country and its line */
+  const pick = (g) => { const i = spots.indexOf(g); map.classList.toggle('pick', i >= 0); all('.lit', svg).forEach((n) => n.classList.remove('lit')); at.classList.toggle('on', i >= 0); if (i < 0) return; const land = one('title', g).textContent; spots.forEach((h, k) => { if (one('title', h).textContent === land && getComputedStyle(h).opacity > 0) { h.classList.add('lit'); flies[k].classList.add('lit'); } }); at.children[0].textContent = ''; at.children[1].textContent = land; };
+  svg.addEventListener('pointerover', (e) => { if (!map.classList.contains('play')) pick(e.target.closest('.spot')); }); svg.addEventListener('pointerleave', () => { if (!map.classList.contains('play')) pick(null); });
+
   const growth = one('[data-growth]');
   if (!calm && window.IntersectionObserver) {
     document.body.classList.add('moving');
-    const eye = new IntersectionObserver((seen) => seen.forEach((e) => {
-      if (!e.isIntersecting) return; eye.unobserve(e.target); e.target.classList.add('seen');
-      if (e.target === world) { const step = (y) => { year(y); if (y < 2026) tour = setTimeout(() => step(y + 1), 1500); }; step(2024); }
-    }), { threshold: 0.25 });
+    const eye = new IntersectionObserver((seen) => seen.forEach((e) => { if (!e.isIntersecting) return; eye.unobserve(e.target); e.target.classList.add('seen'); if (e.target === world) go(); }), { threshold: 0.25 });
     eye.observe(growth); eye.observe(world);
   }
 }
@@ -117,22 +154,22 @@ if (line40) {
     const eye = new IntersectionObserver((seen) => seen.forEach((e) => { if (!e.isIntersecting) return; eye.unobserve(e.target); if (e.target === line40) playTimeline(line40, counted); else countUp(e.target); }), { threshold: 0.08 });
     eye.observe(line40); eye.observe(one('[data-stats]'));
   }
-  if (innerWidth < 700) { const g = one('[data-group="2025"]'); g.dataset.old = ''; g.hidden = true; one('[data-heading]').textContent = 'The latest 6 works'; one('[data-older]').textContent = 'Show 34 earlier works'; } // a shorter list to start with on a phone
 }
 
-/* ---- the list of publications ---- */
+/* ---- the list of publications: one line of research, or journal articles only ---- */
 const picks = all('[data-line]');
 if (picks.length) {
-  const works = all('[data-work]'), groups = all('[data-group]'), head = one('[data-heading]'), clear = one('[data-clear]'), older = one('[data-older]'); let line = null, open = false;
+  const lanes = all('[data-lane]'), works = all('[data-work]'), head = one('[data-heading]'), journals = one('[data-journals]'); let line = null, only = false;
   const show = () => {
-    picks.forEach((p) => p.setAttribute('aria-pressed', p.dataset.line === line)); 
-    works.forEach((w) => { w.hidden = line !== null && w.dataset.work !== line; });
-    groups.forEach((g) => { g.hidden = !all('[data-work]', g).some((w) => !w.hidden) || (line === null && !open && 'old' in g.dataset); });
-    const n = works.filter((w) => !w.hidden && !w.closest('[data-group]').hidden).length; clear.hidden = line === null; older.hidden = open || line !== null;
-    head.textContent = line !== null ? picks[line].childNodes[1].textContent.trim() + ', ' + n + ' works' : open ? 'All ' + n + ' works' : 'The latest ' + n + ' works';
+    picks.forEach((p) => p.setAttribute('aria-pressed', p.dataset.line === line)); journals.setAttribute('aria-pressed', only);
+    works.forEach((w) => { w.hidden = only && !('journal' in w.dataset); });
+    lanes.forEach((l) => { l.hidden = (line !== null && l.dataset.lane !== line) || !all('[data-work]', l).some((w) => !w.hidden); if (line !== null || only) l.classList.add('open'); });
+    const n = works.filter((w) => !w.hidden && !w.closest('[data-lane]').hidden).length; head.textContent = n + (only ? (n === 1 ? ' journal article' : ' journal articles') : ' works');
   };
   picks.forEach((p) => p.addEventListener('click', () => { line = line === p.dataset.line ? null : p.dataset.line; show(); }));
-  clear.addEventListener('click', () => { line = null; show(); }); older.addEventListener('click', () => { open = true; show(); });
+  journals.addEventListener('click', () => { only = !only; show(); });
+  all('[data-more]').forEach((b) => b.addEventListener('click', () => { const l = b.closest('[data-lane]'); l.classList.add('open'); one('.wc:nth-child(5) h4 a', l).focus(); }));
+  addEventListener('hashchange', () => { if (lanes.some((l) => '#' + l.id === location.hash && l.hidden)) { line = null; only = false; show(); one(location.hash).scrollIntoView(); } });
 }
 
 /* ---- a cover opens the summary of its work; the texts are in summaries.js ---- */
@@ -183,13 +220,28 @@ const openSummary = (d, page, from, lang) => {
   if (!calm) { const f = away(); fly(250); box.animate([{ transform: f, opacity: small ? 1 : 0 }, { opacity: 1, offset: 0.5 }, { transform: 'none', opacity: 1 }], { duration: 400, easing: 'cubic-bezier(.2,.85,.25,1)' }); }
 };
 all('[data-summary]').forEach((b) => {
-  const key = b.dataset.summary, ready = () => load('summaries.js'), page = (b.closest('article')?.querySelector('h3 a') || {}).href; b.addEventListener('pointerenter', ready, { once: true }); b.addEventListener('focus', ready, { once: true });
+  const key = b.dataset.summary, ready = () => load('summaries.js').then(() => load('summaries-corrections.js')), page = '/publications/' + key + '/'; b.addEventListener('pointerenter', ready, { once: true }); b.addEventListener('focus', ready, { once: true });
   b.addEventListener('click', async () => {
     try { await ready(); } catch (e) { location.href = page; return; }
     const d = TH_SUMMARIES[key], at = ([file, w, h]) => [HERE + 'img/' + file, w, h], lang = document.documentElement.lang.slice(0, 2); if (!d) { location.href = page; return; }
     if (!document.querySelector('.sum')) openSummary({ ...d, page: at(d.page), figs: d.figs.map(at) }, page, b, lang);
   });
 });
+
+/* ---- two guest lecturers take turns; it stops when you choose one, point at it, or press pause ---- */
+all('[data-guests]').forEach((box) => {
+  const pics = all('.g-pics img', box), caps = all('.g-cap', box), who = all('.g-who button:not(.g-hold)', box), hold = one('.g-hold', box); let now = 0, off = calm, over = false, near = false;
+  const show = (i) => { now = i; pics.forEach((p, k) => { p.classList.toggle('on', k === i); p.toggleAttribute('aria-hidden', k !== i); if (k !== i) p.setAttribute('aria-hidden', 'true'); }); caps.forEach((c, k) => c.classList.toggle('on', k === i)); who.forEach((b, k) => b.setAttribute('aria-pressed', k === i)); };
+  const stop = (v) => { off = v; hold.classList.toggle('off', v); hold.setAttribute('aria-pressed', v); };
+  who.forEach((b, i) => b.addEventListener('click', () => { stop(true); show(i); })); hold.addEventListener('click', () => stop(!off));
+  box.addEventListener('pointerenter', () => { over = true; }); box.addEventListener('pointerleave', () => { over = false; });
+  if (window.IntersectionObserver) new IntersectionObserver((e) => { near = e[e.length - 1].isIntersecting; }, { threshold: 0.4 }).observe(box);
+  if (!calm) setInterval(() => { if (!off && !over && near && !document.hidden) show((now + 1) % pics.length); }, 6000);
+});
+
+/* ---- the film loads when you press play ---- */
+all('[data-film]').forEach((box) => one('button', box).addEventListener('click', () => { const f = document.createElement('iframe'); f.className = 'film-on'; f.src = box.dataset.src; f.title = box.dataset.title; f.allow = 'fullscreen; autoplay'; f.allowFullscreen = true; box.replaceChildren(f); f.focus(); }));
+
 
 /* ---- copy buttons ---- */
 all('[data-copy]').forEach((b) => b.addEventListener('click', () => {

@@ -3,7 +3,7 @@ title: "Unlocking potential: Systematic review of the use of gamification in lea
 authors:
   - me
   - Jade G. Winn
-  - Qianqian Qiang
+  - Qiang Qiang
 date: "2024-06-03T00:00:00Z"
 publishDate: "2024-06-03T00:00:00Z"
 publication_types: ["article-journal"]

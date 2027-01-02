@@ -3,7 +3,7 @@ title: "Gamification of Leadership Studies Curriculum: A Systematic Review (2012
 authors:
   - me
   - Jade G. Winn
-  - Qianqian Qiang
+  - Qiang Qiang
 date: "2023-10-01T00:00:00Z"
 publishDate: "2023-10-01T00:00:00Z"
 publication_types: ["paper-conference"]

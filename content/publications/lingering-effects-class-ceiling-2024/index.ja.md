@@ -2,8 +2,8 @@
 title: "Lingering effects of the class ceiling on leadership development"
 authors:
   - M. Fadel
-  - A. Yin
-  - D. Chen
+  - Z. Yin
+  - S. Chen
   - K. Zhang
   - me
   - J. Llamas

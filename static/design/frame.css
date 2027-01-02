@@ -76,3 +76,5 @@ html body{background:#fff;color:var(--navy);font-family:var(--sans);font-size:18
 .page-footer{margin-top:clamp(56px,7vw,110px);padding:clamp(44px,5vw,76px) var(--pad) 22px;background:var(--dusk);color:#fff;font-family:var(--sans)}.page-footer>footer{max-width:1264px;margin:0 auto;padding:0;color:#fff}
 .page-footer a{color:#fff;text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:.3em}
 .th-foot{display:grid;gap:22px;font-size:18px;line-height:1.55}.th-foot .row1{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 64px}.th-foot .t-md{color:#fff}.th-foot p{margin:12px 0 0}.th-foot .mail{font-size:clamp(20px,2.09vw,30px);overflow-wrap:anywhere}.th-foot .legal{padding-top:18px;border-top:1px solid #5A74AE;font-size:16px}
+/* eight lines in the menu */
+.m-list b{font-size:clamp(25px,min(3vw,4.5vh),43px)}@media (max-width:700px){.m-list b{font-size:clamp(23px,3.3vh,29px)}}
